@@ -1,0 +1,146 @@
+# APIs
+
+A (probably) exhaustive list of all Scripting APIs provided by the Engine not present in Vanilla Luau.
+
+## Globals
+
+Functions available directly from the environment not tied to any specific objects.
+
+#### `matrix_getv(Matrix: Matrix, Column: number, Row: number) : number`
+* Returns the number at the provided `Column` and `Row` of the provided `Matrix`. `Column` and `Row` should be integers within the range `0` - `3`, but no bounds checking is done.
+
+#### `matrix_setv(Matrix: Matrix, Column: number, Row: number, Value: number)`
+* Set the number at the provided `Column` and `Row` of the provided `Matrix` to `Value`. `Column` and `Row` should be integers within the range `0` - `3`, but no bounds checking is done.
+
+#### `input_keypressed(Key: string) : boolean`
+* Returns whether the `Key` provided is being held down by the Player. Only the first character of the provided `string` is checked, which *must* be lowercase in the case of a letter.
+
+Example:
+```luau
+print(`Is holding down the E key: {input_keypressed("e")}`)
+```
+
+#### `input_mouse_bdown(CheckLeftMouseButton: boolean) : boolean`
+* Returns whether the left or right Mouse button is being held. Left can be specified by having `true` as the first parameter, right with `false`.
+
+#### `input_mouse_getpos() : (number, number)`
+* Returns the X and Y position of the Mouse as a tuple of integers.
+
+#### `input_mouse_setlocked(Locked: boolean)`
+* Sets whether the Mouse should be locked to the window and made invisible
+
+#### `sleep(Seconds: number)`
+* Yields the Script for the specified number of seconds (**must be an integer**)
+
+#### `mesh_get(Path: string)`
+* Fetches the `.mesh` asset at the provided path and returns it as a dictionary:
+
+```luau
+local Mesh = {
+  Vertices = {
+    {
+      Position = Vector3,
+      Normal = Vector3,
+      Color = Color,
+      UV = { number, number}
+    }
+  },
+  
+  Indices = { number }
+}
+```
+
+#### `mesh_set(Name: string, Mesh: Dictionary)`
+* Associates, internally, the provided `Mesh` Dictionary with the provided `Name`. This is like overwriting the file, but only applies to the active session, so whenever the Engine attempts to load a mesh from the Path overridden, it find the mesh specified instead.
+
+#### `world_raycast(Origin: Vector3, Vector: Vector3, IgnoreList: { GameObject }) : { Object: GameObject, Position: Vector3, Normal: Vector3 }?`
+* Casts a ray from `Origin` in the direction and of the magnitude of `Vector`, returning the nearest `GameObject` that has `PhysicsCollisions` enabled and is not specified in the `IgnoreList`. If the ray does not intersect with *any* object, it returns `nil`.
+
+#### `model_import(Path: string): { GameObject }`
+* Imports the model at `Path + ".gltf"` and returns all the `Mesh`es in an Array.
+
+#### `scene_save(RootNodes: { GameObject }, Path: string)`
+* Serializes the provided array of `RootNodes`, including their children, and saves it to `Path`
+
+#### `scene_load(Path: string): { GameObject }`
+* Loads the Scene at `Path` and returns an array of it's Root Objects.
+
+## Datatypes
+
+Custom types with functions and properties.
+
+### `Vector3`
+* A 3D Vector
+
+#### Constructors:
+
+##### `Vector3.new(X: number, Y: number, Z: number)`
+* Constructs a new `Vector3` with the position provided
+
+#### Members:
+* `X`, `Y`, `Z`: The X, Y and Z coordinates
+* `Magnitude`: The magnitude of the Vector (i.e. it's distance from the origin)
+
+#### Methods:
+* `__tostring`: Formats the `Vector3` into the string `{X}, {Y}, {Z}`
+* `__add`: Add two Vectors together
+* `__sub`: Substract one Vector from another
+* `__mul`: Multiply a Vector with a `number`
+
+### `Color`
+* A Color stored with Red, Green, and Blue components ranging from `0` to `1`
+
+#### Constructors:
+
+##### `Color.new(R: number, G: number, B: number)`
+* Constructs a new `Color` with the values provided
+
+#### Members:
+* `R`, `G`, `B`: The Red, Green and Blue components
+
+### `Matrix`
+* A 4x4 Matrix
+
+#### Constructors:
+
+##### `Matrix.new()`
+* Constructs a new, identity Matrix without any transformations
+
+##### `Matrix.fromTranslation(X: number, Y: number, Z: number)`
+* Constructs a new Matrix at the given coordinates
+
+##### `Matrix.fromEulerAnglesXYZ(X: number, Y: number, Z: number)`
+* Constructs a new Matrix with the provided rotation in radians, rotated in the order X, Y, and then Z.
+
+##### `Matrix.lookAt(Eye: Vector3, Target: Vector3)`
+* Constructs a new Matrix at position `Eye` rotated to face toward `Target`
+
+#### Members:
+* `Position: Vector3`: The coordinates of the Matrix
+* `Forward: Vector3`: The forward vector of the Matrix
+
+#### Methods:
+* `__mul`: Transform one Matrix by another Matrix
+
+### `GameObject`
+* A Game Object
+
+#### Constructors:
+
+##### `GameObject.new(Class: string)`
+* Constructs a new GameObject with the provided `Class`.
+
+Base API - Functionality common to all Object Classes:
+
+#### Members:
+* `Name: string`: The name of the Object, usually it's `ClassName` by default
+* `ClassName: string`: The Class of the Object, specified in `GameObject.new`
+* `ObjectId: number`: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
+* `Enabled: boolean`: Whether the Engine updates and recognizes this Object, essentially freezing it if is disabled
+* `Parent: GameObject`: The hierarchal parent of the Object, or `nil` if it does not have one
+
+#### Methods:
+* `GetFullName(): string`: Returns the full, hierarchal path of the Object
+* `Destroy()`: Deletes the Object from memory. Attempting to access any members of the Object will simply result in the member being `nil`
+
+For Class-specific API, please check the *GameObject Classes* page.
