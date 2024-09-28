@@ -1,0 +1,153 @@
+# APIs of specific `GameObject` Classes
+
+Different Object Classes (usually) exist to provide different functionality by having new APIs for Scripts to use, here they all are.
+
+## `Base3D`
+*`GameObject` -> `Base3D`*
+
+* A renderable, 3D object
+
+### Members:
+* `Transform: Matrix`: Where it is in 3D space
+* `Size: Vector3`: It's size
+* `Material: string`: The name of the `.mtl` in `resources/materials` it should use
+* `ColorRGB: Color`: The Color it should be tinted with
+* `Transparency: number`: It's transparency/translucency
+* `Reflectivity: number`: How reflective it is
+* `PhysicsDynamics: boolean`: Whether the Physics Engine should apply forces to it
+* `PhysicsCollisions: boolean`: Whether other physics objects can collide with it
+* `Density: number`: It's density (`Mass = Density * Size`)
+* `Friction: number`: Fraction of Velocity it should lose per second while in contact with another object while `PhysicsDynamics` is `true`
+* `LinearVelocity: Vector3`: It's velocity
+* `FaceCulling: number`: An integer. `0` means no culling, `1` to cull it's "back" faces, and `2` to cull it's "front" faces
+
+## `Camera`
+*`GameObject` -> `Camera`*
+
+* A 3D camera
+
+### Members:
+* `GenericMovement: boolean`: Whether it is affected by the built-in controller (`W`/`A`/`S`/`D` horizontal movement, `Q`/ `E` vertical, Mouse to look around)
+* `FieldOfView: number`: The field-of-view. By default `70`
+* `Transform: Matrix`: Where it is in 3D space
+
+## `DataModel`
+*`GameObject` -> `DataModel`*
+
+* The root of the scene
+
+### Methods:
+* `Close`: Closes the application
+* `Destroy`: Throws the error `"Cannot Destroy a DataModel"`
+
+## `Model`
+*`GameObject` -> `Model`*
+
+* A container
+
+## `ParticleEmitter`
+*`GameObject` -> `ParticleEmitter`*
+
+* An emitter of 2D particles
+* Not functional
+
+### Members:
+* `EmitterEnabled: boolean`: Whether the emitter should emit new particles
+* `Rate: number`: An integer indicating how many particles should be emitted per second (must be above or equal to `0`)
+* `MaxParticles: number`: An integer indicating the maximum number of particles that can be owned by the Emitter at any given time (must be above or equal to `0`)
+* `Lifetime: Vector3`: The X and Y components act as a range of how long any particle can last, in seconds
+* `Offset: Vector3`: The position in 3D space of the Emitter
+
+## `Script`
+*`GameObject` -> `Script`*
+
+* A Luau script
+
+### Members:
+* `SourceFile: string`: The File the Script is executing. Changing this to a valid File immediately reloads the Script
+
+### Methods:
+* `Reload`: Reloads the contents of the Script and runs the code
+
+## `Light`
+*`GameObject` -> `Light`*
+
+* This is the first abstract Object in this list, meaning it has no functionality. The *actual* light sources are further down
+
+### Members:
+* `LightColor: Color`: The color of the Light
+* `Brightness: number`: How bright the Light is
+* `Shadows: boolean`: (*non-functional*) Whether the Light can render shadows
+* `Position: Vector3`: The position of the Light in 3D space
+
+## `DirectionalLight`
+*`GameObject` -> `Light` -> `DirectionalLight`*
+
+* This is the first clear example of "inheritance": `DirectionalLight` has all the properties `Light`s have because it *inherits* them
+* Intended to model a large light source infinitely far away, like the Sun
+
+### Members:
+* `Direction: Vector3`: The direction light is emitted from
+
+## `PointLight`
+*`GameObject` -> `Light` -> `PointLight`*
+
+* A light source emitting light omnidirectionally from it's `Position`
+
+### Members:
+* `Range: number`: How far light is emitted. **If `>= 0`, the `Range` is used and attenuation is linear, otherwise the formula `R = 1/D^2`, where `D` is the distance of any point in 3D space having it's lighting calculated from the `PointLight`, is used for real-world attenuation**
+
+## `SpotLight`
+*`GameObject` -> `Light` -> `SpotLight`*
+
+* A spotlight
+* Not functional
+
+### Members:
+* `Range: number`: How far light is emitted
+* `OuterCone: number`: The angle (in radians) light influence begins to fade-in
+* `InnerCone: number`: The angle (in radians) light influence is at 100% strength
+
+## `Workspace`
+*`GameObject` -> `Model` -> `Workspace`*
+
+* The container used for storing the main parts of a scene (3D objects)
+* If this is `Destroy`'d, the application closes
+
+### Members:
+* `SceneCamera: GameObject`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin.
+
+## `Primitive`
+*`GameObject` -> `Base3D` -> `Primitive`*
+
+* A simple polyhedron
+
+### Members:
+* `Shape: number`: An integer describing the desired polyhedron. `0` is Cube
+
+## `Mesh`
+*`GameObject` -> `Base3D` -> `Mesh`*
+
+* A Mesh composed of triangles
+
+### Members:
+* `Asset: string`: The path to the underlying `.mesh` file
+
+## `Example`
+*`GameObject` -> `Script` -> `Example`*
+
+* An Example Object, meant to show how `GameObject`s can be defined and created in the code
+* Not intended to have useful functionality outside of teaching the codebase
+* Represented by the  `Object_Example` class in `src/impl/gameobject/Example.hpp` and `src/decl/gameobject/Example.cpp`
+* Upon the creation of this Object, it attempts to execute the script `scripts/safe-space.luau`
+
+### Members:
+* `Value1: boolean`: A read-write `boolean`
+* `Value2: number`: A read-write integer
+* `Value3: number`: A read-write `number`
+* `Value4: string`: A read-only `string`
+* `Value5: Vector3`: A read-write `Vector3`
+
+### Methods:
+* `Greet({ string }, bool): (string, string)`: Returns two `string`s, the `Name` of the Example, and a greeting. The greeting is for people whose names are provided in the first argument, but is just the Example being sad if none are. Message is suffixed with a maniacal, evil, dastardly laugh if `true` is given as the second argument.
+* `GiveUp`: Closes the application
