@@ -138,7 +138,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 
 * An Example Object, meant to show how `GameObject`s can be defined and created in the code
 * Not intended to have useful functionality outside of teaching the codebase
-* Represented by the  `Object_Example` class in `src/impl/gameobject/Example.hpp` and `src/decl/gameobject/Example.cpp`
+* Represented by the  `Object_Example` class in `src/decl/gameobject/Example.hpp` and `src/impl/gameobject/Example.cpp`
 * Upon the creation of this Object, it attempts to execute the script `scripts/safe-space.luau`
 
 ### Members:
