@@ -2,6 +2,8 @@
 
 A (probably) exhaustive list of all Scripting APIs provided by the Engine not present in Vanilla Luau.
 
+**_NOTE:_** APIs exclusive to the `dev` branch are also listed in both this page and the *GameObject APIs* page
+
 ## Globals
 
 Functions available directly from the environment not tied to any specific objects.
