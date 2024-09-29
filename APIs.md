@@ -108,6 +108,9 @@ Custom types with functions and properties.
 ##### `Matrix.new()`
 * Constructs a new, identity Matrix without any transformations
 
+#### `Matrix.fromTranslation(Position: Vector3)`
+* Constructs a new Matrix at the position of the given `Vector3`
+
 ##### `Matrix.fromTranslation(X: number, Y: number, Z: number)`
 * Constructs a new Matrix at the given coordinates
 
