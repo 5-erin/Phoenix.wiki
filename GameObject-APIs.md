@@ -72,7 +72,8 @@ Different Object Classes (usually) exist to provide different functionality by h
 * A Luau script
 
 ### Members:
-* `SourceFile: string`: The File the Script is executing. Changing this to a valid File immediately reloads the Script
+* `SourceFile: string`: The File the Script is executing. Changing this to a valid File immediately reloads the Script *if* it is a descendant of the `DataModel` (i.e. `game`)
+* To forcefully reload it, `:Reload` should be used
 
 ### Methods:
 * `Reload`: Reloads the contents of the Script and runs the code
