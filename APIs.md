@@ -140,9 +140,9 @@ Base API - Functionality common to all Object Classes:
 
 #### Members:
 * `Name: string`: The name of the Object, usually it's `ClassName` by default
-* `ClassName: string`: The Class of the Object, specified in `GameObject.new`
+* `Class: string`: The name of the Class of the Object, specified in `GameObject.new`
 * `ObjectId: number`: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
-* `Enabled: boolean`: Whether the Engine updates and recognizes this Object, essentially freezing it if is disabled
+* `Enabled: boolean`: Whether the Engine updates and recognizes this Object, essentially freezing it if it is disabled
 * `Parent: GameObject`: The hierarchal parent of the Object, or `nil` if it does not have one
 
 #### Methods:
