@@ -60,7 +60,7 @@ local Mesh = {
 
 #### `model_import(Path: string): { GameObject }`
 * Imports the model at `Path`, and returns all the `Mesh`es in an Array
-* Mosel
+* File should be of *glTF* format, i.e. `.gltf` or `.glb`
 
 #### `scene_save(RootNodes: { GameObject }, Path: string)`
 * Serializes the provided array of `RootNodes`, including their children, and saves it to `Path`
@@ -146,8 +146,8 @@ Base API - Functionality common to all Object Classes:
 * `Parent: GameObject`: The hierarchal parent of the Object, or `nil` if it does not have one
 
 #### Methods:
-* `GetFullName(): string`: Returns the full, hierarchal path of the Object
-* `IsA(Class: string): boolean`: Returns whether the Class of the Object inherits from or is the specified Class, for example `Primitive:IsA("Base3D") -> true`, but `game:IsA("Script") -> false`
+* `GetFullName() : string`: Returns the full, hierarchal path of the Object
+* `IsA(Class: string) : boolean`: Returns whether the Class of the Object inherits from or is the specified Class, for example `Primitive:IsA("Base3D") -> true`, but `game:IsA("Script") -> false`
 * `Destroy()`: Deletes the Object from memory. Attempting to access any members of the Object will simply result in the member being `nil`
 
 For Class-specific API, please check the *GameObject Classes* page.
