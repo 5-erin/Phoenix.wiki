@@ -2,6 +2,14 @@
 
 Different Object Classes (usually) exist to provide different functionality by having new APIs for Scripts to use, here they all are.
 
+## `Attachment`
+*`GameObject` -> `Attachment`*
+
+* Moves along with it's ancestor `Base3D`, offset by it's `LocalTransform` and intermediate ancestral `Attachment`s
+
+### Members:
+* `LocalTransform: Matrix`: It's offset from it's nearest `Base3D` ancestor, further offset by intermediate `Attachment`s between them
+
 ## `Base3D`
 *`GameObject` -> `Base3D`*
 
@@ -70,7 +78,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 * `Reload`: Reloads the contents of the Script and runs the code
 
 ## `Light`
-*`GameObject` -> `Light`*
+*`GameObject` -> `Attachment` -> `Light`*
 
 * This is the first abstract Object in this list, meaning it has no functionality. The *actual* light sources are further down
 
@@ -90,7 +98,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 * `Direction: Vector3`: The direction light is emitted from
 
 ## `PointLight`
-*`GameObject` -> `Light` -> `PointLight`*
+*`GameObject` -> `Attachment` -> `Light` -> `PointLight`*
 
 * A light source emitting light omnidirectionally from it's `Position`
 
@@ -98,7 +106,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 * `Range: number`: How far light is emitted. **If `>= 0`, the `Range` is used and attenuation is linear, otherwise the formula `R = 1/D^2`, where `D` is the distance of any point in 3D space having it's lighting calculated from the `PointLight`, is used for real-world attenuation**
 
 ## `SpotLight`
-*`GameObject` -> `Light` -> `SpotLight`*
+*`GameObject` -> `Attachment` -> `Light` -> `SpotLight`*
 
 * A spotlight
 * Not functional
