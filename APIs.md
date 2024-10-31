@@ -2,7 +2,7 @@
 
 A (probably) exhaustive list of all Scripting APIs provided by the Engine not present in Vanilla Luau.
 
-**_NOTE:_** APIs exclusive to the `dev` branch are also listed in both this page and the *GameObject APIs* page
+**_NOTE:_** APIs exclusive to the `dev` branch may also listed in both this page and the *GameObject APIs* page
 
 ## Globals
 
@@ -59,7 +59,8 @@ local Mesh = {
 * Casts a ray from `Origin` in the direction and of the magnitude of `Vector`, returning the nearest `GameObject` that has `PhysicsCollisions` enabled and is not specified in the `IgnoreList`. If the ray does not intersect with *any* object, it returns `nil`.
 
 #### `model_import(Path: string): { GameObject }`
-* Imports the model at `Path + ".gltf"` and returns all the `Mesh`es in an Array.
+* Imports the model at `Path`, and returns all the `Mesh`es in an Array
+* Mosel
 
 #### `scene_save(RootNodes: { GameObject }, Path: string)`
 * Serializes the provided array of `RootNodes`, including their children, and saves it to `Path`
@@ -146,6 +147,7 @@ Base API - Functionality common to all Object Classes:
 
 #### Methods:
 * `GetFullName(): string`: Returns the full, hierarchal path of the Object
+* `IsA(Class: string): boolean`: Returns whether the Class of the Object inherits from or is the specified Class, for example `Primitive:IsA("Base3D") -> true`, but `game:IsA("Script") -> false`
 * `Destroy()`: Deletes the Object from memory. Attempting to access any members of the Object will simply result in the member being `nil`
 
 For Class-specific API, please check the *GameObject Classes* page.
