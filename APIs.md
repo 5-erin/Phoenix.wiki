@@ -59,7 +59,7 @@ local Mesh = {
 * Associates, internally, the provided `Mesh` Dictionary with the provided `Name`. This is like overwriting the file, but only applies to the active session, so whenever the Engine attempts to load a mesh from the Path overridden, it find the mesh specified instead.
 
 #### `world_raycast(Origin: Vector3, Vector: Vector3, IgnoreList: { GameObject }) : { Object: GameObject, Position: Vector3, Normal: Vector3 }?`
-* Casts a ray from `Origin` in the direction and of the magnitude of `Vector`, returning the nearest `GameObject` that has `PhysicsCollisions` enabled and is not specified in the `IgnoreList`. If the ray does not intersect with *any* object, it returns `nil`.
+* Casts a ray from `Origin` in the direction and of the magnitude of `Vector`. If no intersection is detected, it returns `nil`
 
 #### `model_import(Path: string): { GameObject }`
 * Imports the model at `Path`, and returns all the `Mesh`es in an Array
