@@ -52,6 +52,9 @@ local Mesh = {
 }
 ```
 
+* This uses the same cache as the `.Asset` property of `Mesh` Objects, so Primitive meshes can also be indexed with, for example, "!Cube" and "!Blank"
+* This *may* reload the mesh from file, if it was never used on that mesh before and if that mesh is not a Primitive mesh
+
 #### `mesh_set(Name: string, Mesh: Dictionary)`
 * Associates, internally, the provided `Mesh` Dictionary with the provided `Name`. This is like overwriting the file, but only applies to the active session, so whenever the Engine attempts to load a mesh from the Path overridden, it find the mesh specified instead.
 
