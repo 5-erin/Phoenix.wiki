@@ -58,6 +58,9 @@ local Mesh = {
 #### `mesh_set(Name: string, Mesh: Dictionary)`
 * Associates, internally, the provided `Mesh` Dictionary with the provided `Name`. This is like overwriting the file, but only applies to the active session, so whenever the Engine attempts to load a mesh from the Path overridden, it find the mesh specified instead.
 
+#### `mesh_save(Name: string, Path: string)`
+* Saves the Mesh associated with `Name` to a file at `Path`
+
 #### `world_raycast(Origin: Vector3, Vector: Vector3, IgnoreList: { GameObject }) : { Object: GameObject, Position: Vector3, Normal: Vector3 }?`
 * Casts a ray from `Origin` in the direction and of the magnitude of `Vector`. If no intersection is detected, it returns `nil`
 
@@ -70,6 +73,42 @@ local Mesh = {
 
 #### `scene_load(Path: string): { GameObject }`
 * Loads the Scene at `Path` and returns an array of it's Root Objects.
+
+#### `imgui_begin(Title: string): boolean`
+* Creates a Dear ImGui widget with `Title`, returns whether it is open
+* Still immediate-mode, refer to the Dear ImGui paradigm 
+
+#### `imgui_end()`
+* Finishes the declaration of the latest Dear ImGui widget 
+
+#### `imgui_input_text(Name: string, Value: string): string`
+* `Value` must be kept track of by the Script
+
+#### `imgui_input_float(Name: string, Value: number): number`
+* Same note as above 
+
+#### `imgui_button(Name: string): boolean
+* Returns whether the button is being held
+
+#### `file_read(Path: string): string`
+* Reads the entire file at the provided path
+
+#### `file_write(Path: string, Contents: string, PrependResourcesDirectory: boolean)`
+* Overwrites the file at the provided path with the provided contents
+* If `PrependResourcesDirectory` is `true`, the value of `ResourcesDirectory` from the Configuration File is prepended to the path 
+
+#### `file_write_rcd(Path: string, Contents: string, PrependResourcesDirectory: boolean)`
+* Same as `file_write`, but *R*ecursively *C*reates *D*irectories if they do not exist 
+
+#### `conf_get(Key: string): any`
+* Reads a value from the Configuration 
+
+#### `json_parse(Json: string): {
+[any]: any }`
+* Parses a JSON string into a Luau table
+
+#### `json_dump(Table: { [any]: any }): string`
+* Converts the provided Table into a string that encodes a JSON table
 
 ## Datatypes
 
