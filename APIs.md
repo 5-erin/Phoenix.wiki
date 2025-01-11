@@ -186,10 +186,15 @@ Base API - Functionality common to all Object Classes:
 * `ObjectId: number`: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
 * `Enabled: boolean`: Whether the Engine updates and recognizes this Object, essentially freezing it if it is disabled
 * `Parent: GameObject`: The hierarchal parent of the Object, or `nil` if it does not have one
+* `Exists: bool`: Whether or not the Object still exists. Will be `false` after calling `:Destroy`
 
 #### Methods:
 * `GetFullName() : string`: Returns the full, hierarchal path of the Object
 * `IsA(Class: string) : boolean`: Returns whether the Class of the Object inherits from or is the specified Class, for example `Primitive:IsA("Base3D") -> true`, but `game:IsA("Script") -> false`
-* `Destroy()`: Deletes the Object from memory. Attempting to access any members of the Object will simply result in the member being `nil`
+* `GetChildren() : { GameObject }`: Returns a list of the Object's direct children 
+* `GetDescendants() : { GameObject }`: Returns all descendants of the Object (i.e. it's children, and their children, etc)
+* `Clone() : GameObject`: Creates a duplicate of the Object
+* `Merge( GameObject )`: Merges the Objects together, replacing descendants with the same name
+* `Destroy()`: Deletes the Object from memory
 
 For Class-specific API, please check the *GameObject Classes* page.
