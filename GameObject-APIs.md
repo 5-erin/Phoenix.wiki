@@ -9,6 +9,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 
 ### Members:
 * `LocalTransform: Matrix`: It's offset from it's nearest `Base3D` ancestor, further offset by intermediate `Attachment`s between them
+* `WorldTransform: Matrix`: It's overall Transformation in the world (read-only)
 
 ## `Base3D`
 *`GameObject` -> `Base3D`*
@@ -19,15 +20,17 @@ Different Object Classes (usually) exist to provide different functionality by h
 * `Transform: Matrix`: Where it is in 3D space
 * `Size: Vector3`: It's size
 * `Material: string`: The name of the `.mtl` in `resources/materials` it should use
-* `ColorRGB: Color`: The Color it should be tinted with
+* Tint: Color`: The Color it should be tinted with
 * `Transparency: number`: It's transparency/translucency
-* `Reflectivity: number`: How reflective it is
+* `RoughnessFactor: number`: Roughness modifier
+* `MetallnessFactor: number`: Metallness modifier
 * `PhysicsDynamics: boolean`: Whether the Physics Engine should apply forces to it
 * `PhysicsCollisions: boolean`: Whether other physics objects can collide with it
 * `Density: number`: It's density (`Mass = Density * Size`)
 * `Friction: number`: Fraction of Velocity it should lose per second while in contact with another object while `PhysicsDynamics` is `true`
 * `LinearVelocity: Vector3`: It's velocity
 * `FaceCulling: number`: An integer. `0` means no culling, `1` to cull it's "back" faces, and `2` to cull it's "front" faces
+* `CastsShadows: book: Whether or not the Object is rendered in Shadow Maps to cast shadows 
 
 ## `Camera`
 *`GameObject` -> `Camera`*
@@ -46,7 +49,6 @@ Different Object Classes (usually) exist to provide different functionality by h
 
 ### Methods:
 * `Close`: Closes the application
-* `Destroy`: Throws the error `"Cannot Destroy a DataModel"`
 
 ## `Model`
 *`GameObject` -> `Model`*
@@ -72,8 +74,16 @@ Different Object Classes (usually) exist to provide different functionality by h
 * A Luau script
 
 ### Members:
-* `SourceFile: string`: The File the Script is executing. Changing this to a valid File immediately reloads the Script *if* it is a descendant of the `DataModel` (i.e. `game`)
-* To forcefully reload it, `:Reload` should be used
+* `SourceFile: string`: The File the Script is executing. Changing this to a valid File immediately reloads the Script *if* it is a descendant of the `DataModel` (i.e. `game`). To forcefully reload it, `:Reload` should be used
+* `:Reload()`: Re-compiles the Source file and runs it from the beginning 
+
+## `Sound`
+*`GameObject` -> `Attachment` -> `Sound`*
+
+* A sound, not functional 
+
+### Members:
+* `SoundFile: string`
 
 ### Methods:
 * `Reload`: Reloads the contents of the Script and runs the code
@@ -86,8 +96,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 ### Members:
 * `LightColor: Color`: The color of the Light
 * `Brightness: number`: How bright the Light is
-* `Shadows: boolean`: (*non-functional*) Whether the Light can render shadows
-* `Position: Vector3`: The position of the Light in 3D space
+* `Shadows: boolean`: Whether the Light can render shadows
 
 ## `DirectionalLight`
 *`GameObject` -> `Light` -> `DirectionalLight`*
@@ -97,6 +106,15 @@ Different Object Classes (usually) exist to provide different functionality by h
 
 ### Members:
 * `Direction: Vector3`: The direction light is emitted from
+
+## `ParticleEmitter`
+*`GameObject` -> `Attachment` -> `ParticleEmitter`*
+
+* Emits textures quads that fade out
+
+### Members:
+* `EmitterEnabled: bool`: Whether to actively emit particles
+* `Rate: Integer`: Frequency of particle emission 
 
 ## `PointLight`
 *`GameObject` -> `Attachment` -> `Light` -> `PointLight`*
@@ -114,8 +132,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 
 ### Members:
 * `Range: number`: How far light is emitted
-* `OuterCone: number`: The angle (in radians) light influence begins to fade-in
-* `InnerCone: number`: The angle (in radians) light influence is at 100% strength
+* Angle: number`: The Field-of-View (in radians) of light emission
 
 ## `Workspace`
 *`GameObject` -> `Model` -> `Workspace`*
@@ -125,6 +142,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 
 ### Members:
 * `SceneCamera: GameObject`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin.
+* `:ScreenPointToRay( { X: number, Y: number }, Length: number): Vector3`: Converts the provided X and Y screen coordinates to a world-space vector, with the length provided or `1` by default
 
 ## `Primitive`
 *`GameObject` -> `Base3D` -> `Primitive`*
