@@ -1,6 +1,6 @@
 # APIs
 
-A (probably) exhaustive list of all Scripting APIs provided by the Engine not present in Vanilla Luau.
+An incomplete list of all Scripting APIs provided by the Engine not present in Vanilla Luau.
 
 **_NOTE:_** APIs exclusive to the `dev` branch may also listed in both this page and the *GameObject APIs* page
 
