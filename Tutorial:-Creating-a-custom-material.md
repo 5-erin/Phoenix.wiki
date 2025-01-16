@@ -1,5 +1,3 @@
-**NOTE (12/01/2025):** This depends on features present in the `dev` branch
-
 In this tutorial, you will be instructed on how to create brand new material the Engine can render with a custom Shader Pipeline.
 
 ## Setup
