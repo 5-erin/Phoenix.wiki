@@ -56,7 +56,7 @@ Select your new Material from the "Loaded Materials" list:
 
 ![image](https://github.com/user-attachments/assets/7b04435f-e8a4-42ff-9a3b-f8b7464efdec)
 
-Uh oh! Looks like the Material Editor has assigned an invalid default texture. Instead of `textures/materials/plastic.jpg`, it has assigned `textures/materials/plastic.png`. To fix this, scroll down to the "Color Map" input box, and change the value to the correct version. Then, scroll to the bottom, and hit `Load texture and shader`:
+Uh oh! Looks like the Material Editor has assigned an invalid default texture. Instead of `textures/materials/plastic.jpg`, it has assigned `textures/materials/plastic.png`. To fix this, scroll down to the "Color Map" input box, and change the value to the correct version. Then, scroll to the bottom, and hit `Save changes`:
 
 ![image](https://github.com/user-attachments/assets/8c498714-0b1d-4043-af6b-8ec822f72585)
 
@@ -74,9 +74,7 @@ Scroll back up to the `Shader` input box, and enter in the file name of your sha
 
 ![image](https://github.com/user-attachments/assets/a00c40d6-3b18-4332-9fb7-7279fffdc90b)
 
-Then, hit `Load texture and shader` again.
-
-**If you feel like you're starting to get somewhere, be sure to hit the `Save` button at the very bottom of the Material Editor to save your work! Additionally, if you need to restart the application and have saved at some point, you can simply type in the name of the Material in the `Load Material` box and load it from there if it doesn't appear in the `Loaded materials` list.**
+Then, hit `Save changes` again.
 
 Now, if you scroll back up to the preview, you will see a magenta square:
 
@@ -173,7 +171,7 @@ That concludes this tutorial.
 ## Troubleshooting
 
 * **Cube is purple-and-black:** You have likely entered the wrong value into it's `Material` field
-* **Purple square on screen/Cube not visible:** There is likely an error with the Shader Pipeline. Make sure you have:
+* **Purple square in main viewport/Cube not visible:** There is likely an error with the Shader Pipeline. Make sure you have:
     1. Saved your code in the Text Editor
     2. Clicked the `Save & Reload` button in the Pipelines window
     3. Copied the shader code correctly
