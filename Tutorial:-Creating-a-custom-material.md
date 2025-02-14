@@ -135,7 +135,7 @@ Uh oh! Looks like the Material Editor has assigned an invalid default texture. I
 
 <hr>
 
-![image](https://github.com/user-attachments/assets/cce4aa16-7a65-4b04-86b6-8ef51b244795)
+![image](https://github.com/user-attachments/assets/7df7b555-f5ea-4af1-9279-61dea4b0e41f)
 
 <hr>
 
