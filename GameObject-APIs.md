@@ -80,10 +80,14 @@ Different Object Classes (usually) exist to provide different functionality by h
 ## `Sound`
 *`GameObject` -> `Attachment` -> `Sound`*
 
-* A sound, not functional 
+* A sound
 
 ### Members:
 * `SoundFile: string`
+* `Playing: boolean`
+* `Looped: boolean`
+* `Position: number`: Position of playback 
+* `Length: number`: Read-only
 
 ### Methods:
 * `Reload`: Reloads the contents of the Script and runs the code
