@@ -2,8 +2,6 @@
 
 An incomplete list of all Scripting APIs provided by the Engine not present in Vanilla Luau.
 
-**_NOTE:_** APIs exclusive to the `dev` branch may also listed in both this page and the *GameObject APIs* page
-
 ## Globals
 
 Functions available directly from the environment not tied to any specific objects.
@@ -74,22 +72,6 @@ local Mesh = {
 #### `scene_load(Path: string): { GameObject }`
 * Loads the Scene at `Path` and returns an array of it's Root Objects.
 
-#### `imgui_begin(Title: string): boolean`
-* Creates a Dear ImGui widget with `Title`, returns whether it is open
-* Still immediate-mode, refer to the Dear ImGui paradigm 
-
-#### `imgui_end()`
-* Finishes the declaration of the latest Dear ImGui widget 
-
-#### `imgui_input_text(Name: string, Value: string): string`
-* `Value` must be kept track of by the Script
-
-#### `imgui_input_float(Name: string, Value: number): number`
-* Same note as above 
-
-#### `imgui_button(Name: string): boolean
-* Returns whether the button is being held
-
 #### `file_read(Path: string): string`
 * Reads the entire file at the provided path
 
@@ -114,24 +96,6 @@ local Mesh = {
 
 Custom types with functions and properties.
 
-### `Vector3`
-* A 3D Vector
-
-#### Constructors:
-
-##### `Vector3.new(X: number, Y: number, Z: number)`
-* Constructs a new `Vector3` with the position provided
-
-#### Members:
-* `X`, `Y`, `Z`: The X, Y and Z coordinates
-* `Magnitude`: The magnitude of the Vector (i.e. it's distance from the origin)
-
-#### Methods:
-* `__tostring`: Formats the `Vector3` into the string `{X}, {Y}, {Z}`
-* `__add`: Add two Vectors together
-* `__sub`: Substract one Vector from another
-* `__mul`: Multiply a Vector with a `number`
-
 ### `Color`
 * A Color stored with Red, Green, and Blue components ranging from `0` to `1`
 
@@ -151,8 +115,8 @@ Custom types with functions and properties.
 ##### `Matrix.new()`
 * Constructs a new, identity Matrix without any transformations
 
-#### `Matrix.fromTranslation(Position: Vector3)`
-* Constructs a new Matrix at the position of the given `Vector3`
+#### `Matrix.fromTranslation(Position: vector)`
+* Constructs a new Matrix at the position of the given vector
 
 ##### `Matrix.fromTranslation(X: number, Y: number, Z: number)`
 * Constructs a new Matrix at the given coordinates
@@ -160,12 +124,12 @@ Custom types with functions and properties.
 ##### `Matrix.fromEulerAnglesXYZ(X: number, Y: number, Z: number)`
 * Constructs a new Matrix with the provided rotation in radians, rotated in the order X, Y, and then Z.
 
-##### `Matrix.lookAt(Eye: Vector3, Target: Vector3)`
+##### `Matrix.lookAt(Eye: vector, Target: vector)`
 * Constructs a new Matrix at position `Eye` rotated to face toward `Target`
 
 #### Members:
-* `Position: Vector3`: The coordinates of the Matrix
-* `Forward: Vector3`: The forward vector of the Matrix
+* `Position: vector`: The coordinates of the Matrix
+* `Forward: vector`: A unit vector representing the Matrix's forward basis 
 
 #### Methods:
 * `__mul`: Transform one Matrix by another Matrix
@@ -193,8 +157,8 @@ Base API - Functionality common to all Object Classes:
 * `IsA(Class: string) : boolean`: Returns whether the Class of the Object inherits from or is the specified Class, for example `Primitive:IsA("Base3D") -> true`, but `game:IsA("Script") -> false`
 * `GetChildren() : { GameObject }`: Returns a list of the Object's direct children 
 * `GetDescendants() : { GameObject }`: Returns all descendants of the Object (i.e. it's children, and their children, etc)
-* `Clone() : GameObject`: Creates a duplicate of the Object
-* `Merge( GameObject )`: Merges the Objects together, replacing descendants with the same name
+* `Duplicate() : GameObject`: Creates a duplicate of the Object
+* `MergeWith( GameObject )`: Merges the Objects together, replacing descendants with the same name
 * `Destroy()`: Deletes the Object from memory
 
 For Class-specific API, please check the *GameObject Classes* page.
