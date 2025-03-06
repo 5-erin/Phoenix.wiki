@@ -2,11 +2,9 @@ Depending on whether you are on a `Release` build or not, you will have differen
 
 * In every build configuration, the `Info` widget will list FPS, Frame time, Draw calls, and will provide a simple frame time and memory usage breakdown by category:
 
-![image](https://github.com/user-attachments/assets/2315febc-e953-43da-b1ce-832e25b7b3d4)
+![image](https://github.com/user-attachments/assets/c9cafced-431b-4030-a709-c9482f008c67)
 
-* In `Debug` and `RelTracy` builds specificlly, a button labelled "Start Profiling" will appear in the `Info` widget:
-
-![image](https://github.com/user-attachments/assets/7e1e94af-bcea-4e5a-b3ed-6251bb0e28fa)
+* The "Start Profiling" button will appear exclusively in `Debug` and `RelTracy` builds, and relates to [Tracy](https://github.com/PhoenixWhitefire/PhoenixEngine/wiki/Performance-Tools#tracy)
 
 <h2>Invariant Tools</h2>
 
@@ -15,7 +13,6 @@ These ones are in every build.
 <h3>Summary stats</h3>
 
 ![image](https://github.com/user-attachments/assets/3f27538e-7f01-4091-b1ee-f8745ed08ed8)
-
 
 * FPS and Frame time are relatively self-explanatory
 * "Draw calls" refer to individual requests sent to the GPU to render some geometry
@@ -32,17 +29,16 @@ These ones are in every build.
 
 <h3>Heap</h3>
 
-![image](https://github.com/user-attachments/assets/87dc05aa-c6c5-4f88-a78e-9196d89fbc58)
+![image](https://github.com/user-attachments/assets/96b18b10-71c4-41a2-825a-d6e354f7f6d9)
 
 * `Default` refers to memory allocations that weren't assigned a category
 * `Reflection` will most likely always be `0` unless a memory leak has occurred within the Engine
 
 <h3>Sampling</h3>
 
-![image](https://github.com/user-attachments/assets/94ea1762-3c78-4fa6-b9d0-a3b7a307f2a0)
+![image](https://github.com/user-attachments/assets/5fee39b3-7110-40c2-99df-72c4d09a4e51)
 
-* The `Begin sampling` button, while seemingly attached to the `Heap` section, samples all statistics
-* It allows you to collect the statistics per-frame over any period of time, and then save them to a CSV file
+* Allows you to collect the statistics per-frame over any period of time, and then save them to a CSV file
 
 <h2>Tracy</h2>
 
