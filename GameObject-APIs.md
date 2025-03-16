@@ -5,11 +5,11 @@ Different Object Classes (usually) exist to provide different functionality by h
 ## `Attachment`
 *`GameObject` -> `Attachment`*
 
-* Moves along with it's ancestor `Base3D`, offset by it's `LocalTransform` and intermediate ancestral `Attachment`s
+* Moves along with its ancestor `Base3D`, offset by its `LocalTransform` and intermediate ancestral `Attachment`s
 
 ### Members:
-* `LocalTransform: Matrix`: It's offset from it's nearest `Base3D` ancestor, further offset by intermediate `Attachment`s between them
-* `WorldTransform: Matrix`: It's overall Transformation in the world (read-only)
+* `LocalTransform: Matrix`: Its offset from its nearest `Base3D` ancestor, further offset by intermediate `Attachment`s between them
+* `WorldTransform: Matrix`: Its overall Transformation in the world (read-only)
 
 ## `Base3D`
 *`GameObject` -> `Base3D`*
@@ -18,18 +18,18 @@ Different Object Classes (usually) exist to provide different functionality by h
 
 ### Members:
 * `Transform: Matrix`: Where it is in 3D space
-* `Size: Vector3`: It's size
+* `Size: vector`: Its size
 * `Material: string`: The name of the `.mtl` in `resources/materials` it should use
 * Tint: Color`: The Color it should be tinted with
-* `Transparency: number`: It's transparency/translucency
+* `Transparency: number`: Its transparency/translucency
 * `RoughnessFactor: number`: Roughness modifier
 * `MetallnessFactor: number`: Metallness modifier
 * `PhysicsDynamics: boolean`: Whether the Physics Engine should apply forces to it
 * `PhysicsCollisions: boolean`: Whether other physics objects can collide with it
-* `Density: number`: It's density (`Mass = Density * Size`)
+* `Density: number`: Its density (`Mass = Density * Size`)
 * `Friction: number`: Fraction of Velocity it should lose per second while in contact with another object while `PhysicsDynamics` is `true`
-* `LinearVelocity: Vector3`: It's velocity
-* `FaceCulling: number`: An integer. `0` means no culling, `1` to cull it's "back" faces, and `2` to cull it's "front" faces
+* `LinearVelocity: vector`: Its velocity
+* `FaceCulling: number`: An integer. `0` means no culling, `1` to cull its "back" faces, and `2` to cull its "front" faces
 * `CastsShadows: book: Whether or not the Object is rendered in Shadow Maps to cast shadows 
 
 ## `Camera`
@@ -65,8 +65,8 @@ Different Object Classes (usually) exist to provide different functionality by h
 * `EmitterEnabled: boolean`: Whether the emitter should emit new particles
 * `Rate: number`: An integer indicating how many particles should be emitted per second (must be above or equal to `0`)
 * `MaxParticles: number`: An integer indicating the maximum number of particles that can be owned by the Emitter at any given time (must be above or equal to `0`)
-* `Lifetime: Vector3`: The X and Y components act as a range of how long any particle can last, in seconds
-* `Offset: Vector3`: The position in 3D space of the Emitter
+* `Lifetime: vector`: The X and Y components act as a range of how long any particle can last, in seconds
+* `Offset: vector`: The position in 3D space of the Emitter
 
 ## `Script`
 *`GameObject` -> `Script`*
@@ -109,7 +109,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 * Intended to model a large light source infinitely far away, like the Sun
 
 ### Members:
-* `Direction: Vector3`: The direction light is emitted from
+* `Direction: vector`: The direction light is emitted from
 
 ## `ParticleEmitter`
 *`GameObject` -> `Attachment` -> `ParticleEmitter`*
@@ -123,10 +123,10 @@ Different Object Classes (usually) exist to provide different functionality by h
 ## `PointLight`
 *`GameObject` -> `Attachment` -> `Light` -> `PointLight`*
 
-* A light source emitting light omnidirectionally from it's `Position`
+* A light source emitting light omnidirectionally from its `Position`
 
 ### Members:
-* `Range: number`: How far light is emitted. **If `>= 0`, the `Range` is used and attenuation is linear, otherwise the formula `R = 1/D^2`, where `D` is the distance of any point in 3D space having it's lighting calculated from the `PointLight`, is used for real-world attenuation**
+* `Range: number`: How far light is emitted. **If `>= 0`, the `Range` is used and attenuation is linear, otherwise the formula `R = 1/D^2`, where `D` is the distance of any point in 3D space having its lighting calculated from the `PointLight`, is used for real-world attenuation**
 
 ## `SpotLight`
 *`GameObject` -> `Attachment` -> `Light` -> `SpotLight`*
@@ -146,7 +146,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 
 ### Members:
 * `SceneCamera: GameObject`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin.
-* `:ScreenPointToRay( { X: number, Y: number }, Length: number): Vector3`: Converts the provided X and Y screen coordinates to a world-space vector, with the length provided or `1` by default
+* `:ScreenPointToRay( { X: number, Y: number }, Length: number): vector`: Converts the provided X and Y screen coordinates to a world-space vector, with the length provided or `1` by default
 
 ## `Primitive`
 *`GameObject` -> `Base3D` -> `Primitive`*
@@ -177,7 +177,7 @@ Different Object Classes (usually) exist to provide different functionality by h
 * `Value2: number`: A read-write integer
 * `Value3: number`: A read-write `number`
 * `Value4: string`: A read-only `string`
-* `Value5: Vector3`: A read-write `Vector3`
+* `Value5: vector`: A read-write `vector`
 
 ### Methods:
 * `Greet({ string }, bool): (string, string)`: Returns two `string`s, the `Name` of the Example, and a greeting. The greeting is for people whose names are provided in the first argument, but is just the Example being sad if none are. Message is suffixed with a maniacal, evil, dastardly laugh if `true` is given as the second argument.
