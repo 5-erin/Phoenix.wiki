@@ -78,7 +78,7 @@ local Mesh = {
 * Serializes the provided array of `RootNodes`, including their children, and saves it to `Path`
 
 #### `scene_load(Path: string): { GameObject }`
-* Loads the Scene at `Path` and returns an array of it's Root Objects.
+* Loads the Scene at `Path` and returns an array of its Root Objects.
 
 #### `imgui_begin(Title: string) : boolean`
 * Begins a Dear ImGui widget, returning whether it is expanded
@@ -209,7 +209,7 @@ Custom types with functions and properties.
 Base API - Functionality common to all Object Classes:
 
 #### Members:
-* `Name: string`: The name of the Object, usually it's `ClassName` by default
+* `Name: string`: The name of the Object, usually its `Class` by default
 * `Class: string`: The name of the Class of the Object, specified in `GameObject.new`
 * `ObjectId: number`: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
 * `Enabled: boolean`: Whether the Engine updates and recognizes this Object, essentially freezing it if it is disabled
@@ -220,7 +220,7 @@ Base API - Functionality common to all Object Classes:
 * `GetFullName() : string`: Returns the full, hierarchal path of the Object
 * `IsA(Class: string) : boolean`: Returns whether the Class of the Object inherits from or is the specified Class, for example `Primitive:IsA("Base3D") -> true`, but `game:IsA("Script") -> false`
 * `GetChildren() : { GameObject }`: Returns a list of the Object's direct children 
-* `GetDescendants() : { GameObject }`: Returns all descendants of the Object (i.e. it's children, and their children, etc)
+* `GetDescendants() : { GameObject }`: Returns all descendants of the Object (i.e. its children, and their children, etc)
 * `Duplicate() : GameObject`: Creates a duplicate of the Object
 * `MergeWith( GameObject )`: Merges the Objects together, replacing descendants with the same name
 * `Destroy()`: Marks the Object as "pending for destruction". This may or may not remove the Object from memory immediately, depending on whether the Engine is actively using the Object for some purpose
