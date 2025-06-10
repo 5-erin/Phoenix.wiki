@@ -161,9 +161,9 @@ Then, click on the `+` next to the `Workspace` item:
 
 ![image](https://github.com/user-attachments/assets/b30cd8aa-2334-4da9-ab29-abcea737122f)
 
-From the new menu, select `Primitive` at the very bottom:
+From the new menu, select `Mesh` at the very top:
 
-![image](https://github.com/user-attachments/assets/b8839237-59fc-4ecf-ab1c-51dff1a0a87b)
+![image](https://github.com/user-attachments/assets/ffa1b33d-a4b6-40cd-909c-ffc6da7dd490)
 
 Then, in the Properties section, scroll down to `Material` and enter the name of our Material:
 
