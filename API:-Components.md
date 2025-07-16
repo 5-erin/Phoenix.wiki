@@ -32,8 +32,11 @@ No members defined
 * The root of the scene
 
 
-### Functions:
-* `Close(Integer) -> ()`: Closes the application
+### Methods:
+* `Close(number) -> ()`: Closes the application with the specified exit code integer or 0
+
+### Events:
+* `OnFrameBegin(number)`: Fires at the beginning of a frame, passing in the time elapsed since the last frame (delta time)
 
 ## `DirectionalLight`
 
@@ -52,7 +55,7 @@ No members defined
 ### Properties:
 * `AngularVelocity: Vector3`: Its rotational velocity
 * `Asset: string`: The path to the underlying `.hxmesh` file, or a built-in identifier like `!Quad` or `!Cube`
-* `CastsShadows: boolean`: Bool
+* `CastsShadows: boolean`: Whether it casts shadows (not functional currently)
 * `CollisionFidelity: number`: 0 - `Aabb`: An axis-aligned bounding box. 1 - `AabbStaticSize`: An AABB which keeps the same size as the Object
 * `Density: number`: Its density (`Mass = Density * Size`)
 * `FaceCulling: number`: An integer. `0` means no culling, `1` to cull its "back" faces, and `2` to cull its "front" faces
@@ -99,8 +102,8 @@ No members defined
 ### Properties:
 * `SourceFile: string`: The File the Script is executing. Changing this to a valid File immediately reloads the Script if it is a descendant of the `DataModel` (i.e. `game`). To forcefully reload it, `:Reload` should be used
 
-### Functions:
-* `Reload() -> (Bool)`: Re-compiles the Source file and runs it from the beginning
+### Methods:
+* `Reload() -> (boolean)`: Re-compiles the Source file and runs it from the beginning, returning whether the compilation and initial run were successful
 
 ## `Sound`
 
@@ -113,9 +116,12 @@ No members defined
 * `Looped: boolean`: Whether playback should loop once it reaches the end
 * `Playing: boolean`: Whether the Sound is currently playing (or requested to play, if `.Playing` is set to `true` by a `Script` before it has finished loading)
 * `Position: number`: Number of seconds from beginning of the file
-* `SoundFile: string`: The `.wav` file to be played
+* `SoundFile: string`: The sound file to be played
 * `Speed: number`: The speed at which the sound plays, within the range of 0.01 to 100
 * `Volume: number`: The volume at which the sound plays. Must be positive
+
+### Events:
+* `OnLoaded(boolean)`: Fires when the Sound finishes loading, and whether it loaded successfully or not
 
 ## `SpotLight`
 
@@ -130,6 +136,8 @@ No members defined
 
 ## `Transform`
 
+* Gives a physical position and size to Object
+
 ### Properties:
 * `Size: Vector3`: The Size of the Object influenced by the Component
 * `Transform: Matrix`: The Transformation of the Object from the World
@@ -142,5 +150,5 @@ No members defined
 ### Properties:
 * `SceneCamera: GameObject`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin.
 
-### Functions:
-* `ScreenPointToRay(Array, Double) -> (Vector3)`: Converts the provided X and Y screen coordinates to a world-space vector, with the length provided or `1` by default
+### Methods:
+* `ScreenPointToRay(Array, number) -> (Vector3)`: Converts the provided X and Y screen coordinates to a world-space vector, with the length provided or `1` by default
