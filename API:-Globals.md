@@ -3,6 +3,9 @@
 A (possibly) incomplete list of all Script Globals provided by the Engine not present in Vanilla Luau.
 
 
+#### `appendlog(...: any)`
+* Same as `print`, but does not prefix the log message with `[INFO]`
+
 #### `conf_get(Key: string) : any`
 * Reads a value from the Configuration
 
@@ -30,6 +33,18 @@ A (possibly) incomplete list of all Script Globals provided by the Engine not pr
 
 #### `file_write_rcd(Path: string, Contents: string, PrependResourcesDirectory: boolean)`
 * Same as file_write, but *R*ecursively *C*reates *D*irectories if they do not exist
+
+#### `fs_isdirectory(Path: string) : boolean`
+* Returns whether or not the provided path refers to a directory
+
+#### `fs_isfile(Path: string) : boolean`
+* Returns whether or not the provided path refers to a file
+
+#### `fs_listdir(Path: string, Filter: string?) : { [ Entry: string ] : [ Type : 'f'|'d' ]`
+* Returns a table of the direct children of the directory
+* The key is the path to the child, the value is either the string 'f' or 'd', representing whether it is a File or Directory
+* The Filter argument can either be 'a', 'f', or 'd', meaning 'All', 'Files' or 'Directories'
+* If not provided, it will default to 'a'
 
 #### `imgui_begin(Title: string) : boolean`
 * Begins a Dear ImGui widget, returning whether it is expanded
@@ -112,8 +127,9 @@ A (possibly) incomplete list of all Script Globals provided by the Engine not pr
 #### `model_import(Path: string) : { GameObject }`
 * Imports the `.gltf`/`.glb` model at `Path`, and returns the resultant root of the hierarchy in an array
 
-#### `require(Path: string) : any`
-* Loads the module at the specified `Path`, relative to the `resources/` directory
+#### `print(...: any)`
+* Logs the given arguments to the output, converting them to strings and separating them with spaces
+* Automatically prefixes the log with `[INFO]`, to avoid this behavior, use `appendlog`
 
 #### `scene_load(Path: string) : { GameObject }`
 * Loads the scene at `Path` and returns an array of its root Objects
@@ -190,14 +206,14 @@ Custom types with functions and properties.
 ### Properties:
 * `Enabled: boolean`: Whether the Engine updates and recognizes this Object, essentially freezing it if it is disabled
 * `Name: string`: The name of the Object, usually what was passed into `GameObject.new`
-* `ObjectId: Integer READONLY`: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
-* `Parent: GameObject`: The hierarchal parent of the Object, or `nil` if it does not have one
-* `Serializes: boolean`: Whether or not the Object should be saved with the scene if it is serialized with `scene_save`
+* `ObjectId: number READONLY`: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
+* `Parent: GameObject?`: The hierarchal parent of the Object, or `nil` if it does not have one
+* `Serializes: boolean`: Whether or not the Object should be saved with the scene if it is serialized with `scene_save`, and whether `:Duplicate` will duplicate (only applies to descendants)
 
 ### Methods:
 * `Destroy() -> ()`: Marks the Object as "pending for destruction". This may or may not remove the Object from memory immediately, depending on whether the Engine is actively using the Object for some purpose
 * `Duplicate() -> (GameObject)`: Creates a duplicate of the Object
-* `FindChild(string) -> (GameObject)`: Returns the child Object with the given name, or `nil` if it doesn't exist
+* `FindChild(string) -> (GameObject?)`: Returns the child Object with the given name, or `nil` if it doesn't exist
 * `GetChildren() -> (Array)`: Returns a list of the Object's direct children
 * `GetComponentNames() -> (Array)`: Returns a list of the names of all Components that the Object currently has
 * `GetDescendants() -> (Array)`: Returns all descendants of the Object (i.e. its children, and their children, etc)
