@@ -6,7 +6,12 @@ The Engine support an Entity Component System architecture, meaning that `GameOb
 * Represents an Animation
 * Not functional currently
 
-No members defined
+### Properties:
+* `Animation: string`: The animation file
+* `Looped: boolean`: Whether the Animation should loop when it reaches the end
+* `Playing: boolean`: Whether the Animation is playing
+* `Ready: boolean READONLY`: Whether the Animation can be played
+* `Weight: number`: The influence the Animation has over the rig
 
 ## `Bone`
 
@@ -14,9 +19,9 @@ No members defined
 * Created automatically when the asset of a Mesh component finishes loading
 
 ### Properties:
-* `IsActive: Bool READONLY`: Whether or not the Bone Object is actively affecting a Mesh
-* `LocalTransform: Matrix`: The transformation of the Bone
-* `SkeletalBoneId: Integer READONLY`: The internal ID of the bone, valid range is 0-126
+* `IsActive: boolean READONLY`: Whether or not the Bone Object is actively affecting a Mesh
+* `SkeletalBoneId: number READONLY`: The internal ID of the bone, valid range is 0-126
+* `Transform: Matrix`: The transformation of the Bone
 
 ## `Camera`
 
@@ -31,9 +36,11 @@ No members defined
 
 * The root of the scene
 
+### Properties:
+* `Time: number READONLY`: Number of seconds since the Engine started running
 
 ### Methods:
-* `Close(number) -> ()`: Closes the application with the specified exit code integer or 0
+* `Close(number?) -> ()`: Closes the application with the specified exit code integer or 0
 
 ### Events:
 * `OnFrameBegin(number)`: Fires at the beginning of a frame, passing in the time elapsed since the last frame (delta time)
@@ -47,6 +54,25 @@ No members defined
 * `Direction: Vector3`: The direction light is emitted from
 * `LightColor: Color`: The color of the Light
 * `Shadows: boolean`: Whether the Light can render shadows
+
+## `Example`
+
+* An example to be made fun of and bullied
+* The least-popular kid in school no one remembers the name of
+
+### Properties:
+* `Value1: boolean`: A boolean
+* `Value2: number`: An integer
+* `Value4: string READONLY`: A secret message that's so important it's read-only
+* `Value5: string READONLY`: A secret message that's so, *so* secret that it cannot be read by Reflection-kun, almost like they're keeping a secret from her...
+* `Value6: Vector3`: A 3-dimensional vector quantity
+
+### Methods:
+* `GiveUp() -> ()`: Tells Engine-chan to kill herself and throws an exception
+* `Greet(Array, boolean) -> (string, string)`: Says hello to the given list of names. If the second argument is `true`, does so extra villainously
+
+### Events:
+* `OnGreeted(string, string)`: Fires when `:Greet` is called, and sends the response to the callback before the original caller of `:Greet` receives it
 
 ## `Mesh`
 
@@ -110,9 +136,9 @@ No members defined
 * A sound
 
 ### Properties:
-* `FinishedLoading: Bool READONLY`: Whether the Sound has finished loading the `SoundFile`
-* `Length: Double READONLY`: The length of the sound in seconds
-* `LoadSucceeded: Bool READONLY`: Whether or not the sound loaded successfully
+* `FinishedLoading: boolean READONLY`: Whether the Sound has finished loading the `SoundFile`
+* `Length: number READONLY`: The length of the sound in seconds
+* `LoadSucceeded: boolean READONLY`: Whether or not the sound loaded successfully
 * `Looped: boolean`: Whether playback should loop once it reaches the end
 * `Playing: boolean`: Whether the Sound is currently playing (or requested to play, if `.Playing` is set to `true` by a `Script` before it has finished loading)
 * `Position: number`: Number of seconds from beginning of the file
