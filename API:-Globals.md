@@ -1,5 +1,7 @@
 ## Globals
 
+**NOTE: SECTION NEEDS HEAVY REVISION DUE TO SIGNIFICANT STRUCTURING CHANGES TO API**
+
 A (possibly) incomplete list of all Script Globals provided by the Engine not present in Vanilla Luau.
 
 
