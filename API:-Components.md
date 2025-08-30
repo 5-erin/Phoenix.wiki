@@ -1,3 +1,6 @@
+The Engine support an Entity Component System architecture, meaning that `GameObject`s have their own "base" APIs, which can be extended by adding *Components*. These, as well as the base APIs, are all listed below.
+
+
 ## `GameObject`
 
 ### Properties:
