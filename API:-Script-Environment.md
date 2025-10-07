@@ -6,7 +6,7 @@ Custom types with functions and properties.
 
 * An RGB color
 
-#### `Color.new(R: number, G: number, B: number): Color`
+#### `Color.new(R: number, G: number, B: number): `
 * Returns a Color with the provided R, G, and B values
 * Values are expected to be in the range 0 to 1
 
@@ -19,10 +19,33 @@ Custom types with functions and properties.
 #### `.B: number`
 * The Blue channel
 
+### `EventConnection`
+
+* A connection to an Event
+
+#### `.Connected: boolean`
+* Whether the Connection is connected or not
+
+#### `Disconnect(): nil`
+* Disconnects the Connection, causing the callback to no longer be invoked, may only be called once
+
+#### `.Signal: any`
+* The Event which `:Connect` was called upon to return this Connection
+
+### `EventSignal`
+
+* An Event that can be connected to
+
+#### `Connect((any) -> (any)): EventConnection`
+* Connect a callback to the Event
+
 ### `GameObject`
 
 * A Game Object
 * For organization, the members of this type will be on the Components wiki page
+
+#### `GameObject.validComponents: { string }`
+* A list of all valid component names which can be passed into `.new`
 
 #### `GameObject.new(Component: string): GameObject`
 * Creates a new GameObject with the provided Component
@@ -34,7 +57,8 @@ Custom types with functions and properties.
 #### `Matrix.new(): Matrix`
 * Creates a new identity matrix
 
-#### `Matrix.fromTranslation(( Position: vector ) | ( X: number, Y: number, Z: number )): Matrix`
+#### `Matrix.fromTranslation(Position: vector): Matrix`
+#### `Matrix.fromTranslation(X: number, Y: number, Z: number): Matrix`
 * Creates a Matrix which has been translated to the given coordinates (specified as either a `vector` or the individual X, Y, and Z component)
 
 #### `Matrix.lookAt(Eye: vector, Target: vector): Matrix`
@@ -43,20 +67,68 @@ Custom types with functions and properties.
 #### `Matrix.fromEulerAnglesXYZ(X: number, Y: number, Z: number): Matrix`
 * Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order X-Y-Z
 
-#### `.Position: vector`
-* The position of the Matrix in world-space
-
-#### `.C*R*: number`
-* Access the individual values of the Matrix by indexing with the format 'C<Column>R<Row>', where `Column` and `Row` are integers from 1-4, e.g.: `someMatrix.C4R4 == 1`
+#### `__mul(Matrix): Matrix`
+* Two Matrices may be multiplied together with the `*` operator
 
 #### `.Right: vector`
 * The rightward vector of the Matrix
 
+#### `.C1R1: number`
+* The value at Column 1, Row 1
+
+#### `.C4R1: number`
+* The value at Column 4, Row 1
+
+#### `.C3R1: number`
+* The value at Column 3, Row 1
+
+#### `.C2R1: number`
+* The value at Column 2, Row 1
+
+#### `.C1R2: number`
+* The value at Column 1, Row 2
+
+#### `.C3R2: number`
+* The value at Column 3, Row 2
+
+#### `.C4R2: number`
+* The value at Column 4, Row 2
+
 #### `.Up: vector`
 * The upward vector of the Matrix
 
+#### `.C4R3: number`
+* The value at Column 4, Row 3
+
+#### `.C3R3: number`
+* The value at Column 3, Row 3
+
+#### `.C2R3: number`
+* The value at Column 2, Row 3
+
+#### `.C1R3: number`
+* The value at Column 1, Row 3
+
+#### `.C2R2: number`
+* The value at Column 2, Row 2
+
 #### `.Forward: vector`
 * The forward vector of the Matrix
+
+#### `.Position: vector`
+* The position of the Matrix in world-space
+
+#### `.C1R4: number`
+* The value at Column 1, Row 4
+
+#### `.C2R4: number`
+* The value at Column 2, Row 4
+
+#### `.C3R4: number`
+* The value at Column 3, Row 4
+
+#### `.C4R4: number`
+* The value at Column 4, Row 4
 
 ## Libraries
 
@@ -77,46 +149,79 @@ Custom libraries.
 ### `engine`
 * Inspect and modify various parts of the Engine
 
-#### `engine.exit(ExitCode: number?): `
+#### `engine.poplvm(): `
+* Pops the topmost Luau VM from the VM stack, causing the VM below it to be used for any Scripts resumed beyond that point
+
+#### `engine.gettoolnames(): { string }`
+* Returns the list of valid tool names which can be passed into `.settoolenabled` and `.istoolenabled`
+
+#### `engine.framerate(): number`
+* Returns the current framerate
+
+#### `engine.showmessagebox(Title: string, Message: string, Type: ('' | 'i' | 'w' | 'e')? [ '' ]): `
+* Shows a message to the player with the given title, message and type (Info, Warning, Error or N/A)
+* This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed
+
+#### `engine.setvsync(VSyncEnabled: boolean): `
+* Enables/disables VSync
+
+#### `engine.setwindowsize(Width: number, Height: number): `
+* Sets the size of the window to the specified two Width and Height integers
+
+#### `engine.binddatamodel(NewDataModel: GameObject): `
+* Switches Data Models to the specified Object
+
+#### `engine.settoolenabled(Tool: string, Enabled: boolean): `
+* Enables/disables the given tool
+
+#### `engine.pushlvm(): `
+* Pushes a new Luau VM to the Luau VM stack. Scripts resumed past that point will run in the new VM
+* The `game` and `workspace` globals in the new VM will depend on the current bound datamodel
+
+#### `engine.exit(ExitCode: number? [ 0 ]): `
 * Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
 
-#### `engine.setfullscreen(...): ...`
+#### `engine.setexplorerselections(Selections: { GameObject }): `
+* Changes the built-in Explorer's Object selections to the specified Objects
+
+#### `engine.setfullscreen(Fullscreen: boolean): `
 * Enables/disables fullscreen mode
 
-#### `engine.getfullscreen(...): ...`
-* Returns whether the Engine is currently in fullscreen
+#### `engine.setexplorerroot(Root: GameObject): `
+* Changes the Root of the built-in Explorer's hierarchy view
 
 #### `engine.setmaxframerate(MaxFramerate: number): `
 * Sets the maximum framerate the Engine will reach before self-limiting
 
-#### `engine.setvsync(...): ...`
-* Enables/disables VSync
+#### `engine.istoolenabled(Tool: string): boolean`
+* Returns whether the given tool is enabled
+* If the given tool name is not valid, an error is thrown
 
-#### `engine.framerate(...): ...`
-* Returns the current framerate
+#### `engine.getfullscreen(): boolean`
+* Returns whether the Engine is currently in fullscreen
 
-#### `engine.getvsync(...): ...`
+#### `engine.getvsync(): boolean`
 * Returns whether VSync is currently enabled
 
-#### `engine.getmaxframerate(...): ...`
+#### `engine.getmaxframerate(): number`
 * Returns the current framerate cap
 
-#### `engine.getwindowsize(...): ...`
+#### `engine.getwindowsize(): number, number`
 * Returns the current size of the window as two integers
 
-#### `engine.dwireframes(Enabled: boolean?): `
+#### `engine.dwireframes(Enabled: boolean?): boolean`
 * Returns whether all visible 3D objects are being rendered with wireframes
 * Optionally, the visualization can be enabled/disabled by passing in a boolean argument
 
-#### `engine.isheadless(...): ...`
+#### `engine.isheadless(): boolean`
 * Returns whether the Engine is currently running Headless mode
 
-#### `engine.daabbs(Enabled: boolean?): `
+#### `engine.physicstimescale(Timescale: number): `
+* Sets the time scale factor of the physics simulation
+
+#### `engine.daabbs(Enabled: boolean?): boolean`
 * Returns whether AABBs are drawn for all objects with collisions enabled (`.PhysicsCollisions == true`)
 * Optionally, the visualization can be enabled/disabled by passing in a boolean argument
-
-#### `engine.setwindowsize(...): ...`
-* Sets the size of the window to the specified two Width and Height integers
 
 ### `fs`
 * Interacting with the player's filesystem
@@ -129,173 +234,297 @@ Custom libraries.
 * Reads the file at the given address, and returns the contents
 * If the file could not be read, returns `nil`
 
-#### `fs.promptopen(DefaultLocation: string? [ './' ], Filter: string? [ '*.*' ], FilterName: string? [ 'All files ' ], AllowMultipleFiles: boolean [ false ]): { string }`
+#### `fs.promptopen(DefaultLocation: string? [ './'  ], Filter: string? [ '*.*' ], FilterName: string? [ 'All files' ], AllowMultipleFiles: boolean? [ false ]): { string }`
 * Prompts the player to select a file to open
 * Returns the list of files the player selected, or an empty list if the player cancelled the dialog
 * If the operation fails, returns `nil` instead
 
-#### `fs.isfile(...): ...`
+#### `fs.isfile(): boolean`
 * Returns whether the specified Path refers to a file
 
-#### `fs.promptsave(DefaultLocation: string? [ './' ], Filter: string? [ '*.*' ], FilterName: string? [ 'All files ' ]): string`
+#### `fs.promptsave(DefaultLocation: string? [ './' ], Filter: string? [ '*.*' ], FilterName: string? [ 'All files' ]): string`
 * Prompts the player to select a path to save a file to
 * Returns the path the player selected, or `nil` if they cancelled the dialog
 
-#### `fs.listdir(Path: string, Filter: 'a' | 'f' | 'd' [ 'a' ]): { [string]: 'f' | 'd' }`
+#### `fs.listdir(Path: string, Filter: ('a' | 'f' | 'd')? [ 'a' ]): { [string]: 'f' | 'd' }`
 * Returns a table of all the entries in the specified directory
 * The keys of the table is the path of the entry, while the values are the type of the entry
 * `f` is file, `d` is directory, and `a` is all
 
-#### `fs.isdirectory(...): ...`
+#### `fs.isdirectory(): boolean`
 * Returns whether the specified Path refers to a directory
 
-#### `fs.ispromptactive(...): ...`
+#### `fs.ispromptactive(): boolean`
 * Returns whether a File Dialog is currently visible to the player and blocking any more file dialogs from being opened
 
 ### `imgui`
 * UI with Dear ImGui
 
-#### `imgui.checkbox(...): ...`
-* `ImGui::Checkbox`
+#### `imgui.beginmainmenubar(): boolean`
+* `ImGui::BeginMainMenuBar`
 
-#### `imgui.endw(...): ...`
-* `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
+#### `imgui.endmenubar(): `
+* `ImGui::EndMenuBar`
 
-#### `imgui.text(...): ...`
-* `ImGui::Text`
+#### `imgui.dummy(Width: number [ 0 ], Height: number [ 0 ]): `
+* `ImGui::Dummy`
 
-#### `imgui.itemhovered(...): ...`
-* `ImGui::IsItemHovered`
-
-#### `imgui.itemclicked(...): ...`
-* `ImGui::IsItemClicked`
-
-#### `imgui.indent(...): ...`
-* `ImGui::Indent`
-
-#### `imgui.image(...): ...`
+#### `imgui.image(ImagePath: string, Size: { number }?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ]): `
 * `ImGui::Image`
 
-#### `imgui.begin(...): ...`
-* `ImGui::Begin`
+#### `imgui.settooltip(Tooltip: string): `
+* `ImGui::SetTooltip`
 
-#### `imgui.setitemtooltip(...): ...`
-* `ImGui::SetItemTooltip`
-
-#### `imgui.button(...): ...`
+#### `imgui.button(Text: string, Width: number?, Height: number?): boolean`
 * `ImGui::Button`
 
-#### `imgui.textlink(...): ...`
-* `ImGui::TextLink`
+#### `imgui.menuitem(Text: string, Enabled: boolean? [ true ]): boolean`
+* `ImGui::MenuItem`
 
-#### `imgui.inputnumber(...): ...`
+#### `imgui.inputstring(Name: string, Value: string): string`
+* `ImGui::InputText`
+
+#### `imgui.checkbox(Name: string, Value: boolean): boolean`
+* `ImGui::Checkbox`
+
+#### `imgui.setnextwindowsize(Width: number, Height: number): `
+* `ImGui::SetNextWindowSize`
+
+#### `imgui.endmenu(): `
+* `ImGui::EndMenu`
+
+#### `imgui.text(Text: string): `
+* `ImGui::Text`
+
+#### `imgui.getcursorpos(): number, number`
+* `ImGui::GetCursorPos`
+
+#### `imgui.begin(WindowTitle: string, WindowFlags: string? [ "" ]): boolean`
+* `ImGui::Begin`
+* `WindowFlags` may be a combination of any of the following sequences, optionally separated by ' ' or '|' characters: `nt` (no titlebar), `nr` (no resize), `nm` (no move), `nc` (no collapse), `ns` (no saved settings), `ni` (no interact), `h` (horizontal scrolling)
+
+#### `imgui.inputnumber(Text: string, Value: number): number`
 * `ImGui::InputDouble`
 
-#### `imgui.inputstring(...): ...`
-* `ImGui::InputText`
+#### `imgui.getwindowsize(): number, number`
+* `ImGui::GetWindowSize`
+
+#### `imgui.setnextwindowopen(Open: boolean? [ true ]): `
+* `ImGui::SetNextWindowCollapsed(!Open)`
+
+#### `imgui.sameline(): `
+* `ImGui::SameLine`
+
+#### `imgui.endw(): `
+* `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
+
+#### `imgui.combo(Text: string, Options: { string }, CurrentOption: number): number`
+* `ImGui::Combo`. Returns the selected option index
+
+#### `imgui.windowhovered(): boolean`
+* `ImGui::IsWindowHovered`
+
+#### `imgui.treepop(): `
+* `ImGui::TreePop`
+
+#### `imgui.treenode(Text: string): boolean`
+* `ImGui::TreeNode`
+
+#### `imgui.textlink(Text: string): boolean`
+* `ImGui::TextLink`
+
+#### `imgui.stylecolors(Theme: 'L' | 'D'): `
+* `ImGui::StyleColorsDark`/`ImGui::StyleColorsLight`
+
+#### `imgui.setnextwindowposition(X: number, Y: number): `
+* `ImGui::SetNextWindowPos
+
+#### `imgui.setnextwindowfocus(): `
+* `ImGui::SetNextWindowFocus`
+
+#### `imgui.beginchild(Name: string, Width: number? [ 0 ], Height: number? [ 0 ], ChildFlags: string? [ "" ], WindowFlags: string? [ "" ]): boolean`
+* `ImGui::BeginChild`
+* `ChildFlags` may be a combination of any of the following sequences, optionally separated by ' ' or '|' characters: `b` (borders), `wp` (always use window padding), `rx` (resize X), `ry` (resize Y), `ax` (auto resize X), `ay` (auto resize Y), `f` (frame style)
+* `WindowFlags` may be a combination of any of the following sequences, optionally separated by ' ' or '|' characters: `nt` (no titlebar), `nr` (no resize), `nm` (no move), `nc` (no collapse), `ns` (no saved settings), `ni` (no interact), `h` (horizontal scrolling)
+
+#### `imgui.popid(): `
+* `ImGui::PopID`
+
+#### `imgui.setitemtooltip(Text: string): `
+* `ImGui::SetItemTooltip`
+
+#### `imgui.setcursorpos(X: number, Y: number): `
+* `ImGui::SetCursorPos`
+
+#### `imgui.separatortext(Text: string): `
+* `ImGui::SeparatorText`
+
+#### `imgui.beginmenu(Name: string, Enabled: boolean?): boolean`
+* `ImGui::BeginMenu`
+
+#### `imgui.separator(): `
+* `ImGui::Separator`
+
+#### `imgui.pushstylecolor(StyleIndex: number, Color: { number }): `
+* `ImGui::PushStyleColor`
+* `Color` is an array with 4 numbers representing R, G, B, and A
+
+#### `imgui.pushid(Id: string): `
+* `ImGui::PushID`
+
+#### `imgui.endchild(): `
+* `ImGui::EndChild`
+
+#### `imgui.getcontentregionavail(): number, number`
+* `ImGui::GetContentRegionAvail`
+
+#### `imgui.anyitemactive(): boolean`
+* `ImGui::IsAnyItemActive`
+
+#### `imgui.itemclicked(): boolean`
+* `ImGui::IsItemClicked`
+
+#### `imgui.indent(Indent: number?): `
+* `ImGui::Indent`
+
+#### `imgui.itemhovered(): boolean`
+* `ImGui::IsItemHovered`
+
+#### `imgui.popstylecolor(): `
+* `ImGui::PopStyleColor`
+
+#### `imgui.getwindowposition(): number, number`
+* `ImGui::GetWindowPos`
+
+#### `imgui.beginfullscreen(Name: string, OffsetX: number? [ 0 ], OffsetY: number? [ 0 ]): `
+* Creates a Dear ImGui window which takes up the entire screen
+
+#### `imgui.endmainmenubar(): `
+* `ImGui::EndMainMenuBar`
+
+#### `imgui.beginmenubar(): boolean`
+* `ImGui::BeginMenuBar`
+
+#### `imgui.imagebutton(Name: string, Image: string, Size: { number }?): boolean`
+* `ImGui::ImageButton`
 
 ### `input`
 * Checking player inputs
 
-#### `input.ismousegrabbed(...): ...`
+#### `input.ismousegrabbed(): boolean`
 * Returns whether the mouse cursor is currently restricted to the window
 
-#### `input.setmousegrabbed(...): ...`
+#### `input.setmousegrabbed(Grabbed: boolean): `
 * Grabs/ungrabs the mouse cursor
 
-#### `input.guihandledm(...): ...`
+#### `input.guihandledm(): boolean`
 * Returns whether Dear ImGui is using the player's mouse inputs
 
-#### `input.setmousepos(...): ...`
-* Sets the position of the mouse in the window
+#### `input.setmousepos(X: number, Y: number): `
+* Sets the position of the mouse cursor in the window as an offset from the top-left corner
 
-#### `input.iscursorvisible(...): ...`
+#### `input.iscursorvisible(): boolean`
 * Returns whether the mouse cursor is currently visible
 
-#### `input.setcursorvisible(...): ...`
+#### `input.setcursorvisible(Visible: boolean): `
 * Sets the visibility of the mouse cursor to the specified value
 
-#### `input.getmousepos(...): ...`
-* Returns the current position of the player's mouse cursor, offset from the top-righ54
+#### `input.getmousepos(): number, number`
+* Returns the current position of the player's mouse cursor, offset from the top-right
 
-#### `input.guihandled(...): ...`
+#### `input.guihandled(): boolean`
 * Returns whether Dear ImGui is using the player's inputs at all
 
-#### `input.mousedown(...): ...`
-* Returns whether the specified mouse button (`l`eft, `r`ight, or `b`oth) is currently being pressed
+#### `input.mousedown(Button: 'l' | 'r' | 'e'): boolean`
+* Returns whether the specified mouse button (`l`eft, `r`ight, or `e`ither) is currently being pressed
 
-#### `input.keypressed(...): ...`
+#### `input.keypressed(Key: string): boolean`
 * Returns whether the specified key (as lowercase, e.g. `'a'`, `'b'`) is currently being pressed
 
-#### `input.guihandledk(...): ...`
+#### `input.guihandledk(): boolean`
 * Returns whether Dear ImGui is using the player's keyboard inputs
 
 ### `json`
 * Encoding and decoding JSON files
 
-#### `json.encode(...): ...`
+#### `json.encode(Value: any): string`
 * Encodes the provided value into a JSON string
 
-#### `json.parse(...): ...`
+#### `json.parse(Json: string): any`
 * Decodes the JSON string and returns it as a value
 
 ### `mesh`
 * Mesh assets
 
-#### `mesh.save(...): ...`
+#### `mesh.save(Id: string, SaveTo: string): `
 * Saves the mesh data at the provided path to a file
 
-#### `mesh.set(...): ...`
+#### `mesh.set(Id: string, Data: { Vertices: { { Position: vector, Normal: vector, Paint: { R: number, G: number, B: number, A: number }, UV: { number } } }, Indices: { number } }): `
 * Associates the provided mesh data with the provided path
 
-#### `mesh.get(...): ...`
+#### `mesh.get(Id: string): { Vertices: { { Position: vector, Normal: vector, Paint: { R: number, G: number, B: number, A: number }, UV: { number } } }, Indices: { number } }`
 * Returns the provided mesh data associated with the provided path
 
 ### `model`
 * `glTF` models
 
-#### `model.import(...): ...`
-* Imports the glTF model at the provided path and returns it as a list of `GameObject`s
+#### `model.import(Path: string): GameObject & Model`
+* Imports the glTF model at the provided path and returns it as a `Model` GameObject
 
 ### `net`
-* Networking
+* **This API has been disabled due to dependency burden**
 
-#### `net.request(...): ...`
+#### `net.request(): `
 * Performs an HTTP request to the given URL and returns the response
 
 ### `scene`
 * Scene assets
 
-#### `scene.load(...): ...`
-* Loads `GameObject`s from the scene file at the provided path, returning a list of the root objects
+#### `scene.load(Path: string): { GameObject }?, string?`
+* Loads `GameObject`s from the scene file at the provided path, returning a list of the root objects or `nil` and an error message upon failure
 
-#### `scene.save(...): ...`
-* Saves the list of `GameObject`s to the provided path
+#### `scene.save(RootNodes: { GameObject }, Path: string): boolean`
+* Saves the list of `GameObject`s to the provided path, returning whether the operation succeeded
 
 ### `world`
 * World queries
 
-#### `world.aabbcast(...): ...`
+#### `world.aabbcast(APos: vector, ASize: vector, IgnoreList: { GameObject }): { Object: GameObject, Position: vector, Normal: vector }?`
 * Cast an AABB
 
-#### `world.raycast(...): ...`
+#### `world.raycast(Origin: vector, CastVector: vector, IgnoreList: { GameObject }): { Object: GameObject, Position: vector, Normal: vector }?`
 * Cast a ray
 
-#### `world.aabbquery(...): ...`
+#### `world.aabbquery(APos: vector, ASize: vector, IgnoreList: { GameObject }): { GameObject }`
 * Query all objects within the provided AABB
 
 ## Globals
 
 Other globals.
 
-#### `appendlog(...: any): ...`
+#### `_VMNAME: string`
+* A non-unique identifier for the current Luau VM
+
+#### `appendlog(...: any): ()`
 * Same as `print`, but does not prefix the log message with `[INFO]`
 
-#### `game: GameObject`
+#### `breakpoint(Line: number): ()`
+* Set a breakpoint at the given line
+
+#### `game: GameObject & DataModel`
 * The GameObject acting as the Data Model of the Engine
 
-#### `sleep(SleepTime: number): ...`
+#### `loadthread(Code: string, ChunkName: string?): ( thread?, string? )`
+* Like `loadstring` in *other* runtimes, however does not compromise Global Import optimizations and returns a coroutine instead of a function. If an error occurs, returns `nil` as the first value and the error message as the second value
+
+#### `loadthreadfromfile(File: string, ChunkName: string?): ( thread?, string? )`
+* Similar to `loadthread`, however loads from a file instead of from a string directly
+
+#### `script: GameObject & Script`
+* The Script object the current coroutine is running as
+
+#### `sleep(SleepTime: number): ()`
 * Yields the thread for the specified number of seconds
 
-#### `workspace: GameObject`
+#### `workspace: GameObject & Workspace`
 * Shorthand for `game.Workspace`
