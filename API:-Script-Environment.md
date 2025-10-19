@@ -1,6 +1,6 @@
 ## Datatypes
 
-Custom types with functions and properties.
+Additional types with methods and properties
 
 ### `Color`
 
@@ -47,7 +47,7 @@ Custom types with functions and properties.
 #### `GameObject.validComponents: { string }`
 * A list of all valid component names which can be passed into `.new`
 
-#### `GameObject.new(Component: string): GameObject`
+#### `GameObject.new(Component: string): any`
 * Creates a new GameObject with the provided Component
 
 ### `Matrix`
@@ -132,7 +132,7 @@ Custom types with functions and properties.
 
 ## Libraries
 
-Custom libraries.
+Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 
 ### `conf`
 * Internal Engine configuration state, loaded from file (`phoenix.conf`) upon startup
@@ -149,65 +149,69 @@ Custom libraries.
 ### `engine`
 * Inspect and modify various parts of the Engine
 
-#### `engine.poplvm(): `
-* Pops the topmost Luau VM from the VM stack, causing the VM below it to be used for any Scripts resumed beyond that point
+#### `engine.exit(ExitCode: number? [ 0 ]): `
+* Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
 
-#### `engine.gettoolnames(): { string }`
-* Returns the list of valid tool names which can be passed into `.settoolenabled` and `.istoolenabled`
+#### `engine.windowsize(): number, number`
+* Returns the current size, in pixels, of the game window
+* To *set* the size of the window, use `.setwindowsize`
 
 #### `engine.framerate(): number`
 * Returns the current framerate
 
-#### `engine.showmessagebox(Title: string, Message: string, Type: ('' | 'i' | 'w' | 'e')? [ '' ]): `
-* Shows a message to the player with the given title, message and type (Info, Warning, Error or N/A)
+#### `engine.showmessagebox(Title: string, Message: string, Buttons: ("ok" | "okcancel" | "yesno" | "yesnocancel")? [ "ok" ], Icon: ("info" | "warning" | "error" | "question")? [ "info" ], DefaultButton: number? [ 1 ]): number`
+* Shows a message to the player with the given specification
+* The returned number will be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`
 * This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed
+* Avoid using quotes (`'` and `"`) or backticks (`\``) in the `Message`
 
 #### `engine.setvsync(VSyncEnabled: boolean): `
 * Enables/disables VSync
 
-#### `engine.setwindowsize(Width: number, Height: number): `
-* Sets the size of the window to the specified two Width and Height integers
+#### `engine.toolnames(): { string }`
+* Returns a list of valid Engine tools
 
 #### `engine.binddatamodel(NewDataModel: GameObject): `
 * Switches Data Models to the specified Object
 
+#### `engine.setexplorerroot(Root: GameObject): `
+* Changes the Root of the built-in Explorer's hierarchy view
+
+#### `engine.setwindowsize(Width: number, Height: number): `
+* Sets the size of the window to the specified two Width and Height integers
+
 #### `engine.settoolenabled(Tool: string, Enabled: boolean): `
 * Enables/disables the given tool
 
-#### `engine.pushlvm(): `
-* Pushes a new Luau VM to the Luau VM stack. Scripts resumed past that point will run in the new VM
-* The `game` and `workspace` globals in the new VM will depend on the current bound datamodel
-
-#### `engine.exit(ExitCode: number? [ 0 ]): `
-* Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
-
-#### `engine.setexplorerselections(Selections: { GameObject }): `
-* Changes the built-in Explorer's Object selections to the specified Objects
+#### `engine.fullscreen(): boolean`
+* Returns whether or not the window is currently fullscreened
+* To *set* whether the window is fullscreened, use `.setfullscreen`
 
 #### `engine.setfullscreen(Fullscreen: boolean): `
 * Enables/disables fullscreen mode
 
-#### `engine.setexplorerroot(Root: GameObject): `
-* Changes the Root of the built-in Explorer's hierarchy view
+#### `engine.poplvm(): `
+* Pops the topmost Luau VM from the VM stack, causing the VM below it to be used for any Scripts resumed beyond that point
 
 #### `engine.setmaxframerate(MaxFramerate: number): `
 * Sets the maximum framerate the Engine will reach before self-limiting
 
-#### `engine.istoolenabled(Tool: string): boolean`
-* Returns whether the given tool is enabled
-* If the given tool name is not valid, an error is thrown
+#### `engine.physicstimescale(Timescale: number): `
+* Sets the time scale factor of the physics simulation
 
-#### `engine.getfullscreen(): boolean`
-* Returns whether the Engine is currently in fullscreen
+#### `engine.setexplorerselections(Selections: { GameObject }): `
+* Changes the built-in Explorer's Object selections to the specified Objects
 
 #### `engine.getvsync(): boolean`
 * Returns whether VSync is currently enabled
 
-#### `engine.getmaxframerate(): number`
-* Returns the current framerate cap
+#### `engine.toolenabled(Tool: string): boolean`
+* Returns whether the given tool is currently enabled
+* To *enable* or *disable* the tool, use `.settoolenabled`
 
-#### `engine.getwindowsize(): number, number`
-* Returns the current size of the window as two integers
+#### `engine.pushlvm(VmName: string): `
+* Pushes a new Luau VM to the Luau VM stack. Scripts resumed past that point will run in the new VM
+* The `game` and `workspace` globals in the new VM will depend on the current bound datamodel
 
 #### `engine.dwireframes(Enabled: boolean?): boolean`
 * Returns whether all visible 3D objects are being rendered with wireframes
@@ -216,49 +220,50 @@ Custom libraries.
 #### `engine.isheadless(): boolean`
 * Returns whether the Engine is currently running Headless mode
 
-#### `engine.physicstimescale(Timescale: number): `
-* Sets the time scale factor of the physics simulation
-
 #### `engine.daabbs(Enabled: boolean?): boolean`
 * Returns whether AABBs are drawn for all objects with collisions enabled (`.PhysicsCollisions == true`)
 * Optionally, the visualization can be enabled/disabled by passing in a boolean argument
 
+#### `engine.maxframerate(): number`
+* Returns the current maximum framerate setting
+* To *set* the maximum framerate, use `.setmaxframerate`
+
 ### `fs`
 * Interacting with the player's filesystem
-
-#### `fs.write(Path: string, Contents: string): boolean`
-* Overwrites/creates the file at `Path` with the provided `Contents`
-* Returns whether the operation was successful
 
 #### `fs.read(Path: string): string?`
 * Reads the file at the given address, and returns the contents
 * If the file could not be read, returns `nil`
 
-#### `fs.promptopen(DefaultLocation: string? [ './'  ], Filter: string? [ '*.*' ], FilterName: string? [ 'All files' ], AllowMultipleFiles: boolean? [ false ]): { string }`
+#### `fs.promptopen(DefaultLocation: string? [ './'  ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ], AllowMultipleFiles: boolean? [ false ]): { string }`
 * Prompts the player to select a file to open
 * Returns the list of files the player selected, or an empty list if the player cancelled the dialog
 * If the operation fails, returns `nil` instead
 
-#### `fs.isfile(): boolean`
+#### `fs.isfile(string): boolean`
 * Returns whether the specified Path refers to a file
 
-#### `fs.promptsave(DefaultLocation: string? [ './' ], Filter: string? [ '*.*' ], FilterName: string? [ 'All files' ]): string`
+#### `fs.promptsave(DefaultLocation: string? [ './' ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ]): string`
 * Prompts the player to select a path to save a file to
 * Returns the path the player selected, or `nil` if they cancelled the dialog
+
+#### `fs.write(Path: string, Contents: string): boolean, string?`
+* Overwrites/creates the file at `Path` with the provided `Contents`
+* Returns whether the operation was successful
+
+#### `fs.isdirectory(string): boolean`
+* Returns whether the specified Path refers to a directory
 
 #### `fs.listdir(Path: string, Filter: ('a' | 'f' | 'd')? [ 'a' ]): { [string]: 'f' | 'd' }`
 * Returns a table of all the entries in the specified directory
 * The keys of the table is the path of the entry, while the values are the type of the entry
 * `f` is file, `d` is directory, and `a` is all
 
-#### `fs.isdirectory(): boolean`
-* Returns whether the specified Path refers to a directory
-
-#### `fs.ispromptactive(): boolean`
-* Returns whether a File Dialog is currently visible to the player and blocking any more file dialogs from being opened
-
 ### `imgui`
 * UI with Dear ImGui
+
+#### `imgui.setcursorposition(X: number, Y: number): `
+* Sets the position of the Dear ImGui element cursor within the current window
 
 #### `imgui.beginmainmenubar(): boolean`
 * `ImGui::BeginMainMenuBar`
@@ -266,7 +271,7 @@ Custom libraries.
 #### `imgui.endmenubar(): `
 * `ImGui::EndMenuBar`
 
-#### `imgui.dummy(Width: number [ 0 ], Height: number [ 0 ]): `
+#### `imgui.dummy(Width: number? [ 0 ], Height: number? [ 0 ]): `
 * `ImGui::Dummy`
 
 #### `imgui.image(ImagePath: string, Size: { number }?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ]): `
@@ -293,11 +298,8 @@ Custom libraries.
 #### `imgui.endmenu(): `
 * `ImGui::EndMenu`
 
-#### `imgui.text(Text: string): `
-* `ImGui::Text`
-
-#### `imgui.getcursorpos(): number, number`
-* `ImGui::GetCursorPos`
+#### `imgui.setviewportdockspace(PositionX: number, PositionY: number, SizeX: number, SizeY: number): `
+* Sets the region of the window in which Dear ImGui windows can be docked
 
 #### `imgui.begin(WindowTitle: string, WindowFlags: string? [ "" ]): boolean`
 * `ImGui::Begin`
@@ -306,8 +308,8 @@ Custom libraries.
 #### `imgui.inputnumber(Text: string, Value: number): number`
 * `ImGui::InputDouble`
 
-#### `imgui.getwindowsize(): number, number`
-* `ImGui::GetWindowSize`
+#### `imgui.separator(): `
+* `ImGui::Separator`
 
 #### `imgui.setnextwindowopen(Open: boolean? [ true ]): `
 * `ImGui::SetNextWindowCollapsed(!Open)`
@@ -315,14 +317,26 @@ Custom libraries.
 #### `imgui.sameline(): `
 * `ImGui::SameLine`
 
-#### `imgui.endw(): `
-* `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
-
-#### `imgui.combo(Text: string, Options: { string }, CurrentOption: number): number`
-* `ImGui::Combo`. Returns the selected option index
+#### `imgui.windowposition(): number, number`
+* Returns the position of the current Dear ImGui window (`ImGui::GetWindowPos`)
+* To *set* the position of the window, use `.setwindowposition`
 
 #### `imgui.windowhovered(): boolean`
 * `ImGui::IsWindowHovered`
+
+#### `imgui.endw(): `
+* `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
+
+#### `imgui.setnextwindowposition(X: number, Y: number): `
+* `ImGui::SetNextWindowPos
+
+#### `imgui.pushstylecolor(StyleIndex: number, Color: { number }): `
+* `ImGui::PushStyleColor`
+* `Color` is an array with 4 numbers representing R, G, B, and A
+
+#### `imgui.cursorposition(): number, number`
+* Returns the current position of the Dear ImGui element cursor within the current window
+* To *set* the cursor position, use `.setcursorposition`
 
 #### `imgui.treepop(): `
 * `ImGui::TreePop`
@@ -333,14 +347,14 @@ Custom libraries.
 #### `imgui.textlink(Text: string): boolean`
 * `ImGui::TextLink`
 
-#### `imgui.stylecolors(Theme: 'L' | 'D'): `
+#### `imgui.text(Text: string): `
+* `ImGui::Text`
+
+#### `imgui.setviewportdockspacedefault(): `
+* Reverts the region of the window in which Dear ImGui windows can be docked to the default settings
+
+#### `imgui.stylecolors(Theme: 'l' | 'd'): `
 * `ImGui::StyleColorsDark`/`ImGui::StyleColorsLight`
-
-#### `imgui.setnextwindowposition(X: number, Y: number): `
-* `ImGui::SetNextWindowPos
-
-#### `imgui.setnextwindowfocus(): `
-* `ImGui::SetNextWindowFocus`
 
 #### `imgui.beginchild(Name: string, Width: number? [ 0 ], Height: number? [ 0 ], ChildFlags: string? [ "" ], WindowFlags: string? [ "" ]): boolean`
 * `ImGui::BeginChild`
@@ -350,11 +364,22 @@ Custom libraries.
 #### `imgui.popid(): `
 * `ImGui::PopID`
 
+#### `imgui.setwindowsize(SizeX: number, SizeY: number): `
+* Sets the size of the current Dear ImGui window
+
+#### `imgui.urllink(Text: string, Url: string? [ Text ]): boolean`
+* Similar to `imgui.textlink`, however, will open the given URL upon being clicked
+* `Url` will be `Text` if not provided
+* `ImGui::TextLinkOpenUrl`
+
+#### `imgui.setnextwindowfocus(): `
+* `ImGui::SetNextWindowFocus`
+
+#### `imgui.getcontentregionavail(): number, number`
+* `ImGui::GetContentRegionAvail`
+
 #### `imgui.setitemtooltip(Text: string): `
 * `ImGui::SetItemTooltip`
-
-#### `imgui.setcursorpos(X: number, Y: number): `
-* `ImGui::SetCursorPos`
 
 #### `imgui.separatortext(Text: string): `
 * `ImGui::SeparatorText`
@@ -362,21 +387,11 @@ Custom libraries.
 #### `imgui.beginmenu(Name: string, Enabled: boolean?): boolean`
 * `ImGui::BeginMenu`
 
-#### `imgui.separator(): `
-* `ImGui::Separator`
-
-#### `imgui.pushstylecolor(StyleIndex: number, Color: { number }): `
-* `ImGui::PushStyleColor`
-* `Color` is an array with 4 numbers representing R, G, B, and A
-
-#### `imgui.pushid(Id: string): `
-* `ImGui::PushID`
-
 #### `imgui.endchild(): `
 * `ImGui::EndChild`
 
-#### `imgui.getcontentregionavail(): number, number`
-* `ImGui::GetContentRegionAvail`
+#### `imgui.combo(Text: string, Options: { string }, CurrentOption: number): number`
+* `ImGui::Combo`. Returns the selected option index
 
 #### `imgui.anyitemactive(): boolean`
 * `ImGui::IsAnyItemActive`
@@ -387,14 +402,14 @@ Custom libraries.
 #### `imgui.indent(Indent: number?): `
 * `ImGui::Indent`
 
-#### `imgui.itemhovered(): boolean`
-* `ImGui::IsItemHovered`
+#### `imgui.pushid(Id: string): `
+* `ImGui::PushID`
 
 #### `imgui.popstylecolor(): `
 * `ImGui::PopStyleColor`
 
-#### `imgui.getwindowposition(): number, number`
-* `ImGui::GetWindowPos`
+#### `imgui.itemhovered(): boolean`
+* `ImGui::IsItemHovered`
 
 #### `imgui.beginfullscreen(Name: string, OffsetX: number? [ 0 ], OffsetY: number? [ 0 ]): `
 * Creates a Dear ImGui window which takes up the entire screen
@@ -411,8 +426,12 @@ Custom libraries.
 ### `input`
 * Checking player inputs
 
-#### `input.ismousegrabbed(): boolean`
-* Returns whether the mouse cursor is currently restricted to the window
+#### `input.cursorvisible(): boolean`
+* Returns whether the mouse cursor is current visible
+* To *change* the visibility of the cursor, use `.setcursorvisible`
+
+#### `input.keypressed(Key: string): boolean`
+* Returns whether the specified key (as lowercase, e.g. `'a'`, `'b'`) is currently being pressed
 
 #### `input.setmousegrabbed(Grabbed: boolean): `
 * Grabs/ungrabs the mouse cursor
@@ -420,26 +439,24 @@ Custom libraries.
 #### `input.guihandledm(): boolean`
 * Returns whether Dear ImGui is using the player's mouse inputs
 
-#### `input.setmousepos(X: number, Y: number): `
-* Sets the position of the mouse cursor in the window as an offset from the top-left corner
+#### `input.setmouseposition(MouseX: number, MouseY: number): `
+* Moves the mouse to the given coordinates of the window
 
-#### `input.iscursorvisible(): boolean`
-* Returns whether the mouse cursor is currently visible
+#### `input.mouseposition(): number, number`
+* Returns the current position of the mouse
 
 #### `input.setcursorvisible(Visible: boolean): `
 * Sets the visibility of the mouse cursor to the specified value
 
-#### `input.getmousepos(): number, number`
-* Returns the current position of the player's mouse cursor, offset from the top-right
+#### `input.mousedown(Button: 'l' | 'r' | 'e'): boolean`
+* Returns whether the specified mouse button (`l`eft, `r`ight, or `e`ither) is currently being pressed
 
 #### `input.guihandled(): boolean`
 * Returns whether Dear ImGui is using the player's inputs at all
 
-#### `input.mousedown(Button: 'l' | 'r' | 'e'): boolean`
-* Returns whether the specified mouse button (`l`eft, `r`ight, or `e`ither) is currently being pressed
-
-#### `input.keypressed(Key: string): boolean`
-* Returns whether the specified key (as lowercase, e.g. `'a'`, `'b'`) is currently being pressed
+#### `input.mousegrabbed(): boolean`
+* Returns whether the mouse is currently restricted to the game window
+* To *change* whether the mouse is grabbed, use `.setmousegrabbed`
 
 #### `input.guihandledk(): boolean`
 * Returns whether Dear ImGui is using the player's keyboard inputs
@@ -471,12 +488,6 @@ Custom libraries.
 #### `model.import(Path: string): GameObject & Model`
 * Imports the glTF model at the provided path and returns it as a `Model` GameObject
 
-### `net`
-* **This API has been disabled due to dependency burden**
-
-#### `net.request(): `
-* Performs an HTTP request to the given URL and returns the response
-
 ### `scene`
 * Scene assets
 
@@ -500,7 +511,7 @@ Custom libraries.
 
 ## Globals
 
-Other globals.
+Additional global variables
 
 #### `_VMNAME: string`
 * A non-unique identifier for the current Luau VM
@@ -510,6 +521,9 @@ Other globals.
 
 #### `breakpoint(Line: number): ()`
 * Set a breakpoint at the given line
+
+#### `defer<A...>(Task: ((A...) -> ()) | thread, SleepFor: number?, ...: A...): ()`
+* Schedules the given function or coroutine to be resumed some number of seconds later, or as soon as possible
 
 #### `game: GameObject & DataModel`
 * The GameObject acting as the Data Model of the Engine
