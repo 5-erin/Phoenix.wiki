@@ -21,7 +21,6 @@ The Engine support an Entity Component System architecture, meaning that `GameOb
 * `GetDescendants() : ({ any })`: Returns all descendants of the Object (i.e. its children, and their children, etc)
 * `GetFullName() : (string)`: Returns the full, hierarchal path of the Object
 * `HasComponent(string) : (boolean)`: Returns whether or not the Object has the given Component
-* `IsA(string) : (boolean)`: Equivalent to `:HasComponent`
 * `MergeWith(GameObject) : ()`: Merges the Objects together, replacing descendants with the same name
 
 ## `Animation`
@@ -51,7 +50,7 @@ The Engine support an Entity Component System architecture, meaning that `GameOb
 * A 3D camera
 
 ### Properties:
-* `FieldOfView: number`: The field-of-view. By default, `70`
+* `FieldOfView: number`: The field-of-view. By default, `90`
 * `Transform: Matrix`: Where it is in 3D space
 * `UseSimpleController: boolean`: Whether it is affected by the built-in controller (`W`/`A`/`S`/`D` horizontal movement, `Q`/`E` vertical, Mouse to look around)
 
@@ -211,7 +210,7 @@ No members defined
 * If this is `Destroy`'d, the application closes
 
 ### Properties:
-* `SceneCamera: GameObject`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin.
+* `SceneCamera: GameObject?`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin.
 
 ### Methods:
 * `ScreenPointToRay({ any }, number) : (vector)`: Converts the provided X and Y screen coordinates to a world-space vector, with the length provided or `1` by default
