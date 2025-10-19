@@ -2,7 +2,7 @@ Depending on whether you are on a `Release` build or not, you will have differen
 
 * In every build configuration, the `Info` widget will list FPS, Frame time, Draw calls, and will provide a simple frame time and memory usage breakdown by category:
 
-![image](https://github.com/user-attachments/assets/c9cafced-431b-4030-a709-c9482f008c67)
+<img width="292" height="534" alt="image" src="https://github.com/user-attachments/assets/6b57be80-d184-49b9-9ac5-9521a03c3929" />
 
 * The "Start Profiling" button will appear exclusively in `Debug` and `RelTracy` builds, and relates to [Tracy](https://github.com/PhoenixWhitefire/PhoenixEngine/wiki/Performance-Tools#tracy)
 
@@ -22,17 +22,24 @@ These ones are in every build.
 
 <h3>Timers</h3>
 
-![image](https://github.com/user-attachments/assets/8cf1ab4b-0683-4a83-bc6b-b3a50c871b85)
+<img width="252" height="131" alt="image" src="https://github.com/user-attachments/assets/66f559cd-5c18-4f8d-bd71-18d6fb0d5580" />
 
-* Self-explanatory
 * `EntireFrame` is equivalent to Frame Time in the prior `Summary Stats`
+
+Each of the timers can be expanded to show a graph plotting the change in values over time:
+
+<img width="1038" height="163" alt="image" src="https://github.com/user-attachments/assets/de830384-ac60-4726-95cf-717f7cd32e03" />
 
 <h3>Heap</h3>
 
-![image](https://github.com/user-attachments/assets/96b18b10-71c4-41a2-825a-d6e354f7f6d9)
+<img width="154" height="220" alt="image" src="https://github.com/user-attachments/assets/1600ff56-9b70-489c-bc81-68898365c4c4" />
 
 * `Default` refers to memory allocations that weren't assigned a category
 * `Reflection` will most likely always be `0` unless a memory leak has occurred within the Engine
+
+Each of the categories can be expanded into a set of two graphs, showing the total in the category over time, as well as the change in the total over time:
+
+<img width="933" height="254" alt="image" src="https://github.com/user-attachments/assets/79eeed5f-e469-4950-b82c-5702d323c50e" />
 
 <h3>Sampling</h3>
 
