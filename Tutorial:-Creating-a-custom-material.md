@@ -24,9 +24,13 @@ Firstly, you need to prepare your Development Environment, assuming it isn't alr
 ## The Shader Pipeline
 From here on out, a "Shader Pipeline" will simply refer to a linking of 2 or 3 specific shaders: The Vertex and Fragment shader, and optionally, the Geometry shader. For the purposes of this tutorial, the Geometry shader will not be used. The Vertex and Fragment shader are *always* required for a valid Shader Pipeline. Pipelines are stored in the `resources/shaders` directory, as `.shp` JSON files.
 
-In order to create a new Pipeline, expand the "Shader Pipelines" widget.
+In order to create a new Pipeline, open the "Shaders" tool in your "Tools" tab:
 
-![image](https://github.com/user-attachments/assets/d3294c2f-b642-44d3-9cd6-9420a9d5b25b)
+<img width="598" height="188" alt="image" src="https://github.com/user-attachments/assets/69f2411b-7c23-4c2c-9e8f-e33d041c8c8b" />
+
+<br>
+
+<img width="490" height="318" alt="image" src="https://github.com/user-attachments/assets/a1aa59a4-5d52-46d5-95f3-34b68ec8f50e" />
 
 Enter a memorable name into the "New Blank Pipeline" entry box, and hit "Create":
 
@@ -72,21 +76,13 @@ Go back to the `File` menu, and hit `Save as`.
 
 ![image](https://github.com/user-attachments/assets/c3931288-9079-498d-ba48-c1db11cbdf5a)
 
-In the opened File Dialog, ensure you are in the `resources/shaders` directory:
-
-![image](https://github.com/user-attachments/assets/5756f769-5e56-462d-ac00-65a6c904096c)
-
-Enter in something memorable as the file name in the input box at the bottom of the dialog, with the extension `.vert`, then hit `Open`:
-
-![image](https://github.com/user-attachments/assets/ebb27047-7087-446d-8f8b-75dd2717f6cb)
+In the opened File Dialog, save your shader file somewhere inside your `resources/shaders` directory.
 
 Go back to the Shader Pipelines widget, and hit the `...` button next to the Vertex Shader hyperlink:
 
 ![image](https://github.com/user-attachments/assets/b3901146-3ac8-4a18-8bb0-8eb597912fae)
 
-In the opened Dialog, find your newly-saved Vertex Shader, and double-click it, or hit `Open` with it selected:
-
-![image](https://github.com/user-attachments/assets/ab1431e6-d6c7-4b6b-86f6-c52c1ce3f9d3)
+In the opened Dialog, find and select your newly-created Vertex Shader.
 
 Next, the Fragment shader. Click the `File` > `New` button from the Text Editor again, and copy in the following code:
 
@@ -104,13 +100,9 @@ void main()
 }
 ```
 
-Then, hit `Save as` again, saving it with `.frag` as the extension instead, and, again, remember to save it in the `resources/shaders` directory for organization.
+Then, hit `Save as` again, saving it with `.frag` as the extension instead within the `resources/shaders` folder.
 
-![image](https://github.com/user-attachments/assets/663b3e6f-a417-4871-a713-060180f981f9)
-
-Now, hit `Close` in the `File` menu to close the Text Editor. Go back to the Shader Pipelines window, hit the `...` next to the *Fragment* Shader hyperlink, and choose your new file:
-
-![image](https://github.com/user-attachments/assets/0cbbe561-ddf0-4fbe-aaf7-bb55d6eafd98)
+Now, hit `Close` in the `File` menu to close the Text Editor. Go back to the Shader Pipelines window, hit the `...` next to the *Fragment* Shader hyperlink, and choose the Fragment Shader file you created.
 
 Then, scroll to the bottom of the Shader Pipelines widget, and hit `Save & Reload`:
 
