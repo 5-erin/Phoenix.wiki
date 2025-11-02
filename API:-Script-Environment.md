@@ -39,6 +39,9 @@ Additional types with methods and properties
 #### `Connect((any) -> (any)): EventConnection`
 * Connect a callback to the Event
 
+#### `WaitUntil(): any`
+* Yields the thread until the Event is fired
+
 ### `GameObject`
 
 * A Game Object
@@ -149,21 +152,29 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 ### `engine`
 * Inspect and modify various parts of the Engine
 
-#### `engine.exit(ExitCode: number? [ 0 ]): `
-* Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
+#### `engine.fullscreen(): boolean`
+* Returns whether or not the window is currently fullscreened
+* To *set* whether the window is fullscreened, use `.setfullscreen`
 
 #### `engine.windowsize(): number, number`
 * Returns the current size, in pixels, of the game window
 * To *set* the size of the window, use `.setwindowsize`
 
-#### `engine.framerate(): number`
-* Returns the current framerate
+#### `engine.daabbs(Enabled: boolean?): boolean`
+* Returns whether AABBs are drawn for all objects with collisions enabled (`.PhysicsCollisions == true`)
+* Optionally, the visualization can be enabled/disabled by passing in a boolean argument
 
 #### `engine.showmessagebox(Title: string, Message: string, Buttons: ("ok" | "okcancel" | "yesno" | "yesnocancel")? [ "ok" ], Icon: ("info" | "warning" | "error" | "question")? [ "info" ], DefaultButton: number? [ 1 ]): number`
 * Shows a message to the player with the given specification
 * The returned number will be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`
 * This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed
 * Avoid using quotes (`'` and `"`) or backticks (`\``) in the `Message`
+
+#### `engine.unloadtexture(Path: string): `
+* Unloads the given texture from the Engine's cache
+
+#### `engine.poplvm(): `
+* Pops the topmost Luau VM from the VM stack, causing the VM below it to be used for any Scripts resumed beyond that point
 
 #### `engine.setvsync(VSyncEnabled: boolean): `
 * Enables/disables VSync
@@ -174,24 +185,24 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `engine.binddatamodel(NewDataModel: GameObject): `
 * Switches Data Models to the specified Object
 
-#### `engine.setexplorerroot(Root: GameObject): `
-* Changes the Root of the built-in Explorer's hierarchy view
-
 #### `engine.setwindowsize(Width: number, Height: number): `
 * Sets the size of the window to the specified two Width and Height integers
 
 #### `engine.settoolenabled(Tool: string, Enabled: boolean): `
 * Enables/disables the given tool
 
-#### `engine.fullscreen(): boolean`
-* Returns whether or not the window is currently fullscreened
-* To *set* whether the window is fullscreened, use `.setfullscreen`
+#### `engine.setexplorerroot(Root: GameObject): `
+* Changes the Root of the built-in Explorer's hierarchy view
+
+#### `engine.exit(ExitCode: number? [ 0 ]): `
+* Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
 
 #### `engine.setfullscreen(Fullscreen: boolean): `
 * Enables/disables fullscreen mode
 
-#### `engine.poplvm(): `
-* Pops the topmost Luau VM from the VM stack, causing the VM below it to be used for any Scripts resumed beyond that point
+#### `engine.pushlvm(VmName: string): `
+* Pushes a new Luau VM to the Luau VM stack. Scripts resumed past that point will run in the new VM
+* The `game` and `workspace` globals in the new VM will depend on the current bound datamodel
 
 #### `engine.setmaxframerate(MaxFramerate: number): `
 * Sets the maximum framerate the Engine will reach before self-limiting
@@ -209,9 +220,9 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * Returns whether the given tool is currently enabled
 * To *enable* or *disable* the tool, use `.settoolenabled`
 
-#### `engine.pushlvm(VmName: string): `
-* Pushes a new Luau VM to the Luau VM stack. Scripts resumed past that point will run in the new VM
-* The `game` and `workspace` globals in the new VM will depend on the current bound datamodel
+#### `engine.args(): { string }`
+* Returns the list of launch arguments given to the Engine
+* The first item is always the path to the Engine executable
 
 #### `engine.dwireframes(Enabled: boolean?): boolean`
 * Returns whether all visible 3D objects are being rendered with wireframes
@@ -220,9 +231,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `engine.isheadless(): boolean`
 * Returns whether the Engine is currently running Headless mode
 
-#### `engine.daabbs(Enabled: boolean?): boolean`
-* Returns whether AABBs are drawn for all objects with collisions enabled (`.PhysicsCollisions == true`)
-* Optionally, the visualization can be enabled/disabled by passing in a boolean argument
+#### `engine.framerate(): number`
+* Returns the current framerate
 
 #### `engine.maxframerate(): number`
 * Returns the current maximum framerate setting
@@ -231,33 +241,64 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 ### `fs`
 * Interacting with the player's filesystem
 
-#### `fs.read(Path: string): string?`
+#### `fs.makecwdaliasof(Alias: string): `
+* Changes the meaning of paths beginning with `.` to act as aliases to the given path instead of referring to the CWD
+
+#### `fs.write(Path: string, Contents: string, CreateDirectories: boolean? [ false ]): boolean, string?`
+* Overwrites/creates the file at `Path` with the provided `Contents`
+* Returns whether the operation was successful
+* If `CreateDirectories` is `true`, will automatically create missing intermediate directories to the file
+
+#### `fs.isfile(string): boolean`
+* Returns whether the specified Path refers to a file
+
+#### `fs.promptopenfolder(Title: string, DefaultDirectory: string?): string?`
+* Prompts the user to select a folder
+* Returns `nil` if no selection was made
+
+#### `fs.rename(Path: string, NewName: string): boolean, string?`
+* Renames the file at the given `Path` to have the `NewName`
+
+#### `fs.remove(Path: string): number | false, string?`
+* Removes everything at the given path
+* On success, returns the number of items removed
+* On failure, returns `false` and an error message
+
+#### `fs.listdir(Path: string, Filter: ('a' | 'f' | 'd')? [ 'a' ]): { [string]: 'f' | 'd' }`
+* Returns a table of all the entries in the specified directory
+* The keys of the table is the path of the entry, while the values are the type of the entry
+* `f` is file, `d` is directory, and `a` is all
+
+#### `fs.read(Path: string): string?, string?`
 * Reads the file at the given address, and returns the contents
-* If the file could not be read, returns `nil`
+* If the file could not be read, returns `nil` and an error message
+
+#### `fs.copy(From: string, To: string): boolean, string?`
+* Copies the file/directory at the given path to a new path
+* Returns whether the operation was successful. If unsuccessful, an error message is also returned
+
+#### `fs.mkdir(Path: string): boolean, string?`
+* Creates a directory at the given path
+* Returns whether a directory was actually created
+* Will return false if the directory already exists, but the error message will be `nil`
 
 #### `fs.promptopen(DefaultLocation: string? [ './'  ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ], AllowMultipleFiles: boolean? [ false ]): { string }`
 * Prompts the player to select a file to open
 * Returns the list of files the player selected, or an empty list if the player cancelled the dialog
 * If the operation fails, returns `nil` instead
 
-#### `fs.isfile(string): boolean`
-* Returns whether the specified Path refers to a file
-
 #### `fs.promptsave(DefaultLocation: string? [ './' ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ]): string`
 * Prompts the player to select a path to save a file to
 * Returns the path the player selected, or `nil` if they cancelled the dialog
 
-#### `fs.write(Path: string, Contents: string): boolean, string?`
-* Overwrites/creates the file at `Path` with the provided `Contents`
-* Returns whether the operation was successful
+#### `fs.definealias(Alias: string, For: string): `
+* Defines an alias for the filesystem, such that `@<Alias>/` refers to `<Path>/` to the Engine
 
 #### `fs.isdirectory(string): boolean`
 * Returns whether the specified Path refers to a directory
 
-#### `fs.listdir(Path: string, Filter: ('a' | 'f' | 'd')? [ 'a' ]): { [string]: 'f' | 'd' }`
-* Returns a table of all the entries in the specified directory
-* The keys of the table is the path of the entry, while the values are the type of the entry
-* `f` is file, `d` is directory, and `a` is all
+#### `fs.cwd(): string`
+* Returns the Current Working Directory of the Engine
 
 ### `imgui`
 * UI with Dear ImGui
@@ -277,6 +318,9 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `imgui.image(ImagePath: string, Size: { number }?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ]): `
 * `ImGui::Image`
 
+#### `imgui.openpopup(Name: string): `
+* `ImGui::OpenPopup`
+
 #### `imgui.settooltip(Tooltip: string): `
 * `ImGui::SetTooltip`
 
@@ -292,6 +336,10 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `imgui.checkbox(Name: string, Value: boolean): boolean`
 * `ImGui::Checkbox`
 
+#### `imgui.windowposition(): number, number`
+* Returns the position of the current Dear ImGui window (`ImGui::GetWindowPos`)
+* To *set* the position of the window, use `.setwindowposition`
+
 #### `imgui.setnextwindowsize(Width: number, Height: number): `
 * `ImGui::SetNextWindowSize`
 
@@ -301,6 +349,12 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `imgui.setviewportdockspace(PositionX: number, PositionY: number, SizeX: number, SizeY: number): `
 * Sets the region of the window in which Dear ImGui windows can be docked
 
+#### `imgui.windowhovered(): boolean`
+* `ImGui::IsWindowHovered`
+
+#### `imgui.sameline(): `
+* `ImGui::SameLine`
+
 #### `imgui.begin(WindowTitle: string, WindowFlags: string? [ "" ]): boolean`
 * `ImGui::Begin`
 * `WindowFlags` may be a combination of any of the following sequences, optionally separated by ' ' or '|' characters: `nt` (no titlebar), `nr` (no resize), `nm` (no move), `nc` (no collapse), `ns` (no saved settings), `ni` (no interact), `h` (horizontal scrolling)
@@ -308,53 +362,57 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `imgui.inputnumber(Text: string, Value: number): number`
 * `ImGui::InputDouble`
 
+#### `imgui.treepop(): `
+* `ImGui::TreePop`
+
 #### `imgui.separator(): `
 * `ImGui::Separator`
+
+#### `imgui.treenode(Text: string): boolean`
+* `ImGui::TreeNode`
 
 #### `imgui.setnextwindowopen(Open: boolean? [ true ]): `
 * `ImGui::SetNextWindowCollapsed(!Open)`
 
-#### `imgui.sameline(): `
-* `ImGui::SameLine`
+#### `imgui.endpopup(): `
+* `ImGui::EndPopup`
 
-#### `imgui.windowposition(): number, number`
-* Returns the position of the current Dear ImGui window (`ImGui::GetWindowPos`)
-* To *set* the position of the window, use `.setwindowposition`
+#### `imgui.textsize(Text: string): number, number`
+* `ImGui::CalcTextSize`
 
-#### `imgui.windowhovered(): boolean`
-* `ImGui::IsWindowHovered`
+#### `imgui.textlink(Text: string): boolean`
+* `ImGui::TextLink`
 
 #### `imgui.endw(): `
 * `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
 
-#### `imgui.setnextwindowposition(X: number, Y: number): `
-* `ImGui::SetNextWindowPos
+#### `imgui.text(Text: string): `
+* `ImGui::Text`
 
-#### `imgui.pushstylecolor(StyleIndex: number, Color: { number }): `
-* `ImGui::PushStyleColor`
-* `Color` is an array with 4 numbers representing R, G, B, and A
+#### `imgui.combo(Text: string, Options: { string }, CurrentOption: number): number`
+* `ImGui::Combo`. Returns the selected option index
 
 #### `imgui.cursorposition(): number, number`
 * Returns the current position of the Dear ImGui element cursor within the current window
 * To *set* the cursor position, use `.setcursorposition`
 
-#### `imgui.treepop(): `
-* `ImGui::TreePop`
+#### `imgui.stylecolors(Theme: 'l' | 'd'): `
+* `ImGui::StyleColorsDark`/`ImGui::StyleColorsLight`
 
-#### `imgui.treenode(Text: string): boolean`
-* `ImGui::TreeNode`
+#### `imgui.setwindowsize(SizeX: number, SizeY: number): `
+* Sets the size of the current Dear ImGui window
 
-#### `imgui.textlink(Text: string): boolean`
-* `ImGui::TextLink`
+#### `imgui.setnextwindowfocus(): `
+* `ImGui::SetNextWindowFocus`
 
-#### `imgui.text(Text: string): `
-* `ImGui::Text`
+#### `imgui.setnextwindowposition(X: number, Y: number): `
+* `ImGui::SetNextWindowPos
 
 #### `imgui.setviewportdockspacedefault(): `
 * Reverts the region of the window in which Dear ImGui windows can be docked to the default settings
 
-#### `imgui.stylecolors(Theme: 'l' | 'd'): `
-* `ImGui::StyleColorsDark`/`ImGui::StyleColorsLight`
+#### `imgui.setitemtooltip(Text: string): `
+* `ImGui::SetItemTooltip`
 
 #### `imgui.beginchild(Name: string, Width: number? [ 0 ], Height: number? [ 0 ], ChildFlags: string? [ "" ], WindowFlags: string? [ "" ]): boolean`
 * `ImGui::BeginChild`
@@ -364,43 +422,20 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `imgui.popid(): `
 * `ImGui::PopID`
 
-#### `imgui.setwindowsize(SizeX: number, SizeY: number): `
-* Sets the size of the current Dear ImGui window
+#### `imgui.separatortext(Text: string): `
+* `ImGui::SeparatorText`
 
 #### `imgui.urllink(Text: string, Url: string? [ Text ]): boolean`
 * Similar to `imgui.textlink`, however, will open the given URL upon being clicked
 * `Url` will be `Text` if not provided
 * `ImGui::TextLinkOpenUrl`
 
-#### `imgui.setnextwindowfocus(): `
-* `ImGui::SetNextWindowFocus`
-
-#### `imgui.getcontentregionavail(): number, number`
-* `ImGui::GetContentRegionAvail`
-
-#### `imgui.setitemtooltip(Text: string): `
-* `ImGui::SetItemTooltip`
-
-#### `imgui.separatortext(Text: string): `
-* `ImGui::SeparatorText`
+#### `imgui.pushstylecolor(StyleIndex: number, Color: { number }): `
+* `ImGui::PushStyleColor`
+* `Color` is an array with 4 numbers representing R, G, B, and A
 
 #### `imgui.beginmenu(Name: string, Enabled: boolean?): boolean`
 * `ImGui::BeginMenu`
-
-#### `imgui.endchild(): `
-* `ImGui::EndChild`
-
-#### `imgui.combo(Text: string, Options: { string }, CurrentOption: number): number`
-* `ImGui::Combo`. Returns the selected option index
-
-#### `imgui.anyitemactive(): boolean`
-* `ImGui::IsAnyItemActive`
-
-#### `imgui.itemclicked(): boolean`
-* `ImGui::IsItemClicked`
-
-#### `imgui.indent(Indent: number?): `
-* `ImGui::Indent`
 
 #### `imgui.pushid(Id: string): `
 * `ImGui::PushID`
@@ -411,6 +446,30 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `imgui.itemhovered(): boolean`
 * `ImGui::IsItemHovered`
 
+#### `imgui.endchild(): `
+* `ImGui::EndChild`
+
+#### `imgui.beginpopupmodal(Name: string, HasCloseButton: boolean? [ false ]): boolean`
+* `ImGui::BeginPopupModal`
+
+#### `imgui.anyitemactive(): boolean`
+* `ImGui::IsAnyItemActive`
+
+#### `imgui.itemclicked(): boolean`
+* `ImGui::IsItemClicked`
+
+#### `imgui.beginpopup(Name: string): boolean`
+* `ImGui::BeginPopup`
+
+#### `imgui.indent(Indent: number?): `
+* `ImGui::Indent`
+
+#### `imgui.closecurrentpopup(): `
+* `ImGui::CloseCurrentPopup`
+
+#### `imgui.imagebutton(Name: string, Image: string, Size: { number }?): boolean`
+* `ImGui::ImageButton`
+
 #### `imgui.beginfullscreen(Name: string, OffsetX: number? [ 0 ], OffsetY: number? [ 0 ]): `
 * Creates a Dear ImGui window which takes up the entire screen
 
@@ -420,8 +479,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `imgui.beginmenubar(): boolean`
 * `ImGui::BeginMenuBar`
 
-#### `imgui.imagebutton(Name: string, Image: string, Size: { number }?): boolean`
-* `ImGui::ImageButton`
+#### `imgui.getcontentregionavail(): number, number`
+* `ImGui::GetContentRegionAvail`
 
 ### `input`
 * Checking player inputs
@@ -496,18 +555,6 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 
 #### `scene.save(RootNodes: { GameObject }, Path: string): boolean`
 * Saves the list of `GameObject`s to the provided path, returning whether the operation succeeded
-
-### `world`
-* World queries
-
-#### `world.aabbcast(APos: vector, ASize: vector, IgnoreList: { GameObject }): { Object: GameObject, Position: vector, Normal: vector }?`
-* Cast an AABB
-
-#### `world.raycast(Origin: vector, CastVector: vector, IgnoreList: { GameObject }): { Object: GameObject, Position: vector, Normal: vector }?`
-* Cast a ray
-
-#### `world.aabbquery(APos: vector, ASize: vector, IgnoreList: { GameObject }): { GameObject }`
-* Query all objects within the provided AABB
 
 ## Globals
 
