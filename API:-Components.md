@@ -1,5 +1,6 @@
 The Engine has a compositional object system. `GameObject`s have "base" APIs (properties, methods, events) that can be extended by giving them "components." These are transparent to scripts, adding a Component immediately makes their properties etc accessible via the Object. All components, as well as the base API, are described below.
 
+
 ## `GameObject`
 
 ### Properties:
@@ -7,21 +8,23 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Exists: boolean `: Whether or not the Object still exists. Will be false after calling `:Destroy`
 * `Name: string`: The name of the Object, usually what was passed into `GameObject.new`
 * `ObjectId: number `: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
-* `Parent: GameObject?`: The hierarchal parent of the Object, or `nil` if it does not have one
+* `Parent: (GameObject & any)?`: The hierarchal parent of the Object, or `nil` if it does not have one
 * `Serializes: boolean`: Whether or not the Object should be saved with the scene if it is serialized with `scene.save`, and whether `:Duplicate` will duplicate it (only applies to descendants)
 
 ### Methods:
+* `AddComponent(string) : ()`: Adds the specified Component to the Object. Will error if it already has it (use `:HasComponent` to check beforehand)
 * `Destroy() : ()`: Marks the Object as "pending for destruction". This may or may not remove the Object from memory immediately, depending on whether the Engine is keeping a internal reference to it
-* `Duplicate() : (GameObject)`: Creates a duplicate of the Object
-* `FindChild(string) : (GameObject?)`: Returns a child Object with the given name, or `nil` if one doesn't exist
-* `FindChildWithComponent(string) : (GameObject?)`: Returns a child Object which has the given component, or `nil` if one doesn't exist
+* `Duplicate() : ((GameObject & any))`: Creates a duplicate of the Object
+* `FindChild(string) : ((GameObject & any)?)`: Returns a child Object with the given name, or `nil` if one doesn't exist
+* `FindChildWithComponent(string) : ((GameObject & any)?)`: Returns a child Object which has the given component, or `nil` if one doesn't exist
 * `ForEachChild((any) -> (any)) : ()`: For all children of the Object, invokes the callback. If the callback explicitly returns `false`, iteration ends early. Callback cannot yield
 * `GetChildren() : ({ any })`: Returns a list of the Object's direct children
-* `GetComponentNames() : ({ any })`: Returns a list of the names of all Components that the Object currently has
+* `GetComponents() : (keyof<Creatables>)`: Returns a list of the names of all Components that the Object currently has
 * `GetDescendants() : ({ any })`: Returns all descendants of the Object (i.e. its children, and their children, etc)
 * `GetFullName() : (string)`: Returns the full, hierarchal path of the Object
-* `HasComponent(string) : (boolean)`: Returns whether or not the Object has the given Component
-* `MergeWith(GameObject) : ()`: Merges the Objects together, replacing descendants with the same name
+* `HasComponent(keyof<Creatables> | string) : (boolean)`: Returns whether or not the Object has the given Component
+* `MergeWith((GameObject & any)) : ()`: Merges the Objects together, replacing descendants with the same name
+* `RemoveComponent(string) : ()`: Removes the specified Component from the Object. Will error if does not have it (use `:HasComponent` to check beforehand)
 
 ## `Animation`
 
@@ -51,7 +54,6 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Properties:
 * `FieldOfView: number`: The field-of-view. By default, `90`
-* `Transform: Matrix`: Where it is in 3D space
 * `UseSimpleController: boolean`: Whether it is affected by the built-in controller (`W`/`A`/`S`/`D` horizontal movement, `Q`/`E` vertical, Mouse to look around)
 
 ## `DataModel`
@@ -95,7 +97,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `WhereIAm: vector`: A 3-dimensional vector quantity
 
 ### Methods:
-* `GiveUp() : ()`: Shuts down the Engine and throws an exception
+* `GiveUp() : ()`: Tells Engine-chan to kill herself and throws an exception
 * `Greet({ any }, boolean) : (string, string)`: Says hello to the given list of names. If the second argument is `true`, does so extra villainously
 
 ### Events:
@@ -134,7 +136,7 @@ No members defined
 
 ### Properties:
 * `Emitting: boolean`: Whether the emitter should emit new particles
-* `Lifetime: Vector2`: The X and Y components act as a range of how long any particle can last, in seconds
+* `Lifetime: vector`: The X and Y components act as a range of how long any particle can last, in seconds
 * `ParticlesAreAttached: boolean`: Whether the particles are attached to and move with the emitter
 * `Rate: number`: An integer indicating how many particles should be emitted per second (must be above or equal to `0`)
 
@@ -192,8 +194,10 @@ No members defined
 * Gives a physical position and size to an Object
 
 ### Properties:
-* `Size: vector`: The Size of the Object influenced by the Component
-* `Transform: Matrix`: The Transformation of the Object from the World
+* `LocalSize: vector `: The Object's scale factor, relative to it's parent Transform ancestor or the world origin
+* `LocalTransform: Matrix `: The Object's transformation, relative to it's parent Transform ancestor or the world origin
+* `Size: vector`: The Object's world-space scale factor
+* `Transform: Matrix`: The Object's world-space transformation
 
 ## `TreeLink`
 
@@ -202,7 +206,7 @@ No members defined
 
 ### Properties:
 * `Scripting: boolean`: Whether Scripts which descend from the `Target` will run
-* `Target: GameObject?`: The target to link
+* `Target: (GameObject & any)?`: The target to link
 
 ## `Workspace`
 
@@ -210,9 +214,9 @@ No members defined
 * If this is `Destroy`'d, the application closes
 
 ### Properties:
-* `SceneCamera: GameObject?`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin.
+* `SceneCamera: (GameObject & Camera)?`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin
 
 ### Methods:
 * `GetObjectsInAabb(vector, vector, { any }?) : ({ any })`: Get a list of Objects whose bounds are within the AABB
-* `Raycast(vector, vector, { any }?) : ({ [string]: any }?)`: Cast a ray
-* `ScreenPointToRay({ any }, number) : (vector)`: Converts the provided X and Y screen coordinates to a world-space vector, with the length provided or `1` by default
+* `Raycast(vector, vector, { any }?, boolean?) : ({ [string]: any }?)`: Cast a ray
+* `ScreenPointToVector(vector, number?) : (vector)`: Converts the provided screen coordinates to a world-space direction. `Length` is optional and `1.0` by default
