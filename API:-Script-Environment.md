@@ -42,7 +42,7 @@ Additional types with methods and properties
 
 * A Game Object
 * For organization, the members of this type will be on the Components wiki page
-#### `GameObject.validComponents: { string }`
+#### `GameObject.validcomponents: { string }`
 * A list of all valid component names which can be passed into `.new`
 #### `GameObject.new(Component: string): GameObject`
 * Creates a new GameObject with the provided Component
@@ -127,6 +127,12 @@ Additional types with methods and properties
 
 Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 
+### `Enum`
+* Contains enumerations
+#### `Enum.Key: { [string]: number }`
+* Keys, which may be passed to `input.keypressed`
+#### `Enum.MouseButton: { Left: number, Middle: number, Right: number }`
+* Mouse buttons, which may be passed to `input.mousedown`
 ### `conf`
 * Internal Engine configuration state, loaded from file (`phoenix.conf`) upon startup
 #### `conf.save(): boolean`
@@ -393,8 +399,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `input.cursorvisible(): boolean`
 * Returns whether the mouse cursor is current visible
 * To *change* the visibility of the cursor, use `.setcursorvisible`
-#### `input.keypressed(Key: string | number): boolean`
-* Returns whether the specified key (as lowercase, e.g. `'a'`, `'b'`, or by GLFW Key ID) is currently being pressed
+#### `input.keypressed(Key: number): boolean`
+* Returns whether the specified key (as lowercase, e.g. `Enum.Key.A`, `Enum.Key.One`) is currently being pressed
 #### `input.setmousegrabbed(Grabbed: boolean): `
 * Grabs/ungrabs the mouse cursor
 #### `input.guihandledm(): boolean`
@@ -405,8 +411,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * Returns the current position of the mouse
 #### `input.setcursorvisible(Visible: boolean): `
 * Sets the visibility of the mouse cursor to the specified value
-#### `input.mousedown(Button: 'l' | 'r' | 'e'): boolean`
-* Returns whether the specified mouse button (`l`eft, `r`ight, or `e`ither) is currently being pressed
+#### `input.mousedown(Button: number): boolean`
+* Returns whether the specified mouse button (`Enum.MouseButton.Left/Middle/Right`) is currently being pressed
 #### `input.guihandled(): boolean`
 * Returns whether Dear ImGui is using the player's inputs at all
 #### `input.mousegrabbed(): boolean`
@@ -460,6 +466,8 @@ Additional global variables
 #### `script: GameObject & Script`
 * The Script object the current coroutine is running as
 * In `require`'d modules, this is `nil`
+#### `shellexec(Command: string): string`
+* Runs a shell command
 #### `sleep(SleepTime: number): ()`
 * Yields the thread for the specified number of seconds
 #### `workspace: GameObject & Workspace`
