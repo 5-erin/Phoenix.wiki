@@ -41,7 +41,8 @@ Additional types with methods and properties
 ### `GameObject`
 
 * A Game Object
-* For organization, the members of this type will be on the Components wiki page
+* Game Objects have a "base" API (properties, methods, and events) that can be extended by giving them Components
+* The base API will be documented on the Component APIs page
 #### `GameObject.validcomponents: { string }`
 * A list of all valid component names which can be passed into `.new`
 #### `GameObject.new(Component: string): GameObject`
@@ -129,10 +130,12 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 
 ### `Enum`
 * Contains enumerations
-#### `Enum.Key: { [string]: number }`
-* Keys, which may be passed to `input.keypressed`
 #### `Enum.MouseButton: { Left: number, Middle: number, Right: number }`
-* Mouse buttons, which may be passed to `input.mousedown`
+* Mouse buttons, which may be passed to `InputService:IsMouseButtonPressed`
+#### `Enum.Key: { [string]: number }`
+* Keys, which may be passed to `InputService:IsKeyPressed`
+#### `Enum.CursorMode: { Normal: number, Hidden: number, Disabled: number, Unavailable: number, Captured: number }`
+* The appearance and behaviour of the mouse cursor
 ### `conf`
 * Internal Engine configuration state, loaded from file (`phoenix.conf`) upon startup
 #### `conf.save(): boolean`
@@ -141,85 +144,6 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * Change a specific value in the configuration
 #### `conf.get(Key: string): any`
 * Read a specific value from the configuration
-### `engine`
-* Inspect and modify various parts of the Engine
-#### `engine.fullscreen(): boolean`
-* Returns whether or not the window is currently fullscreened
-* To *set* whether the window is fullscreened, use `.setfullscreen`
-#### `engine.windowsize(): number, number`
-* Returns the current size, in pixels, of the game window
-* To *set* the size of the window, use `.setwindowsize`
-#### `engine.unloadtexture(Path: string): `
-* Unloads the given texture from the Engine's cache
-#### `engine.closevm(VM: string): `
-* Closes the Luau VM
-#### `engine.toolnames(): { string }`
-* Returns a list of valid Engine tools
-#### `engine.framerate(): number`
-* Returns the current framerate
-#### `engine.setwindowsize(Width: number, Height: number): `
-* Sets the size of the window to the specified two Width and Height integers
-#### `engine.daabbs(Enabled: boolean?): boolean`
-* Returns whether AABBs are drawn for all objects with collisions enabled (`.PhysicsCollisions == true`)
-* Optionally, the visualization can be enabled/disabled by passing in a boolean argument
-#### `engine.showmessagebox(Title: string, Message: string, Buttons: ("ok" | "okcancel" | "yesno" | "yesnocancel")? [ "ok" ], Icon: ("info" | "warning" | "error" | "question")? [ "info" ], DefaultButton: number? [ 1 ]): number`
-* Shows a message to the player with the given specification
-* The returned number will be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`
-* This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed
-* Avoid using quotes (`'` and `"`) or backticks (`\``) in the `Message`
-#### `engine.setmaxframerate(MaxFramerate: number): `
-* Sets the maximum framerate the Engine will reach before self-limiting
-#### `engine.currentvm(): string`
-* Returns the name of the currently-bound VM
-#### `engine.resetviewport(): `
-* Resets the state of the Viewport
-#### `engine.setvsync(VSyncEnabled: boolean): `
-* Enables/disables VSync
-#### `engine.createvm(Name: string): `
-* Creates a new Luau VM with the given name
-* The `workspace` and `game` globals of the VM are taken from the currently-bound Datamodel (see `engine.binddatamodel`)
-#### `engine.binddatamodel(NewDataModel: GameObject): `
-* Switches Data Models to the specified Object
-#### `engine.settoolenabled(Tool: string, Enabled: boolean): `
-* Enables/disables the given tool
-#### `engine.setviewport(PositionX: number, PositionY: number, Width: number, Height: number): `
-* Configures the Engine to act as though the Viewport is at the given position with the given size
-#### `engine.setexplorerroot(Root: GameObject): `
-* Changes the Root of the built-in Explorer's hierarchy view
-#### `engine.exit(ExitCode: number? [ 0 ]): `
-* Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
-#### `engine.setfullscreen(Fullscreen: boolean): `
-* Enables/disables fullscreen mode
-#### `engine.runinvm(VM: string, Code: string, ChunkName: string?): number | false, string`
-* Runs the given code in the specified VM
-* Returns `false` and an error message upon compilation failure
-* Returns a status code otherwise, along with a status message
-* A status code of `0` means success
-#### `engine.setcurrentvm(VM: string): `
-* Makes the given VM "current"
-* This causes all Scripts which load afterward to use the specified VM, it does *not* change the VM of any Scripts loaded beforehand
-#### `engine.physicstimescale(Timescale: number): `
-* Sets the time scale factor of the physics simulation
-#### `engine.setexplorerselections(Selections: { GameObject }): `
-* Changes the built-in Explorer's Object selections to the specified Objects
-#### `engine.getvsync(): boolean`
-* Returns whether VSync is currently enabled
-#### `engine.toolenabled(Tool: string): boolean`
-* Returns whether the given tool is currently enabled
-* To *enable* or *disable* the tool, use `.settoolenabled`
-#### `engine.explorerselections(): { GameObject }`
-* Returns what is currently selected in the Explorer
-#### `engine.dwireframes(Enabled: boolean?): boolean`
-* Returns whether all visible 3D objects are being rendered with wireframes
-* Optionally, the visualization can be enabled/disabled by passing in a boolean argument
-#### `engine.isheadless(): boolean`
-* Returns whether the Engine is currently running Headless mode
-#### `engine.args(): { string }`
-* Returns the list of launch arguments given to the Engine
-* The first item is always the path to the Engine executable
-#### `engine.maxframerate(): number`
-* Returns the current maximum framerate setting
-* To *set* the maximum framerate, use `.setmaxframerate`
 ### `fs`
 * Interacting with the player's filesystem
 #### `fs.makecwdaliasof(Alias: string): `
@@ -277,7 +201,7 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::EndMenuBar`
 #### `imgui.dummy(Width: number? [ 0 ], Height: number? [ 0 ]): `
 * `ImGui::Dummy`
-#### `imgui.image(ImagePath: string, Size: { number }?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ]): `
+#### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ]): `
 * `ImGui::Image`
 #### `imgui.openpopup(Name: string): `
 * `ImGui::OpenPopup`
@@ -384,7 +308,7 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::Indent`
 #### `imgui.closecurrentpopup(): `
 * `ImGui::CloseCurrentPopup`
-#### `imgui.imagebutton(Name: string, Image: string, Size: { number }?): boolean`
+#### `imgui.imagebutton(Name: string, Image: string, Size: vector?): boolean`
 * `ImGui::ImageButton`
 #### `imgui.beginfullscreen(Name: string, OffsetX: number? [ 0 ], OffsetY: number? [ 0 ]): `
 * Creates a Dear ImGui window which takes up the entire screen
@@ -394,50 +318,12 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::BeginMenuBar`
 #### `imgui.getcontentregionavail(): number, number`
 * `ImGui::GetContentRegionAvail`
-### `input`
-* Checking player inputs
-#### `input.cursorvisible(): boolean`
-* Returns whether the mouse cursor is current visible
-* To *change* the visibility of the cursor, use `.setcursorvisible`
-#### `input.keypressed(Key: number): boolean`
-* Returns whether the specified key (as lowercase, e.g. `Enum.Key.A`, `Enum.Key.One`) is currently being pressed
-#### `input.setmousegrabbed(Grabbed: boolean): `
-* Grabs/ungrabs the mouse cursor
-#### `input.guihandledm(): boolean`
-* Returns whether Dear ImGui is using the player's mouse inputs
-#### `input.setmouseposition(MouseX: number, MouseY: number): `
-* Moves the mouse to the given coordinates of the window
-#### `input.mouseposition(): vector`
-* Returns the current position of the mouse
-#### `input.setcursorvisible(Visible: boolean): `
-* Sets the visibility of the mouse cursor to the specified value
-#### `input.mousedown(Button: number): boolean`
-* Returns whether the specified mouse button (`Enum.MouseButton.Left/Middle/Right`) is currently being pressed
-#### `input.guihandled(): boolean`
-* Returns whether Dear ImGui is using the player's inputs at all
-#### `input.mousegrabbed(): boolean`
-* Returns whether the mouse is currently restricted to the game window
-* To *change* whether the mouse is grabbed, use `.setmousegrabbed`
-#### `input.guihandledk(): boolean`
-* Returns whether Dear ImGui is using the player's keyboard inputs
 ### `json`
 * Encoding and decoding JSON files
 #### `json.encode(Value: any): string`
 * Encodes the provided value into a JSON string
 #### `json.parse(Json: string): any`
 * Decodes the JSON string and returns it as a value
-### `mesh`
-* Mesh assets
-#### `mesh.save(Id: string, SaveTo: string): `
-* Saves the mesh data at the provided path to a file
-#### `mesh.set(Id: string, Data: { Vertices: { { Position: vector, Normal: vector, Paint: { R: number, G: number, B: number, A: number }, UV: { number } } }, Indices: { number } }): `
-* Associates the provided mesh data with the provided path
-#### `mesh.get(Id: string): { Vertices: { { Position: vector, Normal: vector, Paint: { R: number, G: number, B: number, A: number }, UV: { number } } }, Indices: { number } }`
-* Returns the provided mesh data associated with the provided path
-### `model`
-* `glTF` models
-#### `model.import(Path: string): GameObject & Model`
-* Imports the glTF model at the provided path and returns it as a `Model` GameObject
 ### `scene`
 * Scene assets
 #### `scene.load(Path: string): { GameObject }?, string?`
