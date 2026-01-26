@@ -1,26 +1,5 @@
 In this tutorial, you will be instructed on how to create brand new Material the Engine can render with a custom Shader Pipeline.
 
-## Setup
-Firstly, you need to prepare your Development Environment, assuming it isn't already set-up.
-
-* Open your `phoenix.conf` in the root directory (i.e., the directory that contains the `resources` subdirectory)
-* It should look something like this:
-
-```json
-{
-  "DefaultWindowSize": [
-    1280,
-    720
-  ],
-  "Developer": true, // The important part
-  "GameTitle": "PhoenixEngine",
-  "ResourcesDirectory": "resources/",
-  "RootScene": "scenes/root.world",
-}
-```
-
-* Ensure that `Developer` is set to `true`, as this will enable all the necessary UIs
-
 ## The Shader Pipeline
 From here on out, a "Shader Pipeline" will simply refer to a linking of 2 or 3 specific shaders: The Vertex and Fragment shader, and optionally, the Geometry shader. For the purposes of this tutorial, the Geometry shader will not be used. The Vertex and Fragment shader are *always* required for a valid Shader Pipeline. Pipelines are stored in the `resources/shaders` directory, as `.shp` JSON files.
 
