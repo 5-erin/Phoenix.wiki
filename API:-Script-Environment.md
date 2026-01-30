@@ -6,6 +6,7 @@ Additional types with methods and properties
 
 * An RGB color
 #### `Color.new(R: number, G: number, B: number): Color`
+#### `Color.new(Color: vector): Color`
 * Returns a Color with the provided R, G, and B values
 * Values are expected to be in the range 0 to 1
 #### `.B: number`
@@ -20,7 +21,7 @@ Additional types with methods and properties
 ### `EventConnection`
 
 * A connection to an Event
-#### `Disconnect(): nil`
+#### `Disconnect()`
 * Disconnects the Connection, causing the callback to no longer be invoked. May only be called once
 
 #### `.Connected: boolean`
@@ -43,9 +44,11 @@ Additional types with methods and properties
 * A Game Object
 * Game Objects have a "base" API (properties, methods, and events) that can be extended by giving them Components
 * The base API will be documented on the Component APIs page
-#### `GameObject.new(Component: string): GameObject`
-* Creates a new GameObject with the provided Component
-#### `GameObject.validcomponents: { string }`
+#### `GameObject.fromId(Id: number): GameObject?`
+* Finds an Object by it's internal ID. Do not rely on the ID
+#### `GameObject.new(...: string): GameObject`
+* Creates a new GameObject with the provided Components, such as `GameObject.new("Mesh")` or `GameObject.new("Model", "Animation")`
+#### `GameObject.validComponents: { string }`
 * A list of all valid component names which can be passed into `.new`
 ### `Matrix`
 
@@ -69,7 +72,7 @@ Additional types with methods and properties
 #### `Matrix.new(): Matrix`
 #### `Matrix.new(X: number, Y: number, Z: number): Matrix`
 #### `Matrix.new(Position: vector): Matrix`
-* Creates a new identity matrix
+* Creates a new identity matrix when given no arguments, or a translated matrix otherwise (like `.fromTranslation`)
 #### `ExtractAngles(): vector`
 * Extracts the orientation of the Matrix as euler angles in the YXZ rotation order
 
@@ -131,16 +134,16 @@ Additional types with methods and properties
 * The value at Column 4, Row 4
 
 #### `.Forward: vector`
-* The forward vector of the Matrix
+* The Forward basis vector of the Matrix
 
 #### `.Position: vector`
 * The position of the Matrix in world-space
 
 #### `.Right: vector`
-* The rightward vector of the Matrix
+* The Right basis vector of the Matrix
 
 #### `.Up: vector`
-* The upward vector of the Matrix
+* The Up basis vector of the Matrix
 
 ## Libraries
 
@@ -148,30 +151,39 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 
 ### `Enum`
 * Contains enumerations
+#### `Enum.CollisionType: { Cube: number, Sphere: number, Hulls: number, MeshComponent: number }`
+* The different modes for `RigidBody.CollisionType`
+* `Cube`: A cube collision model
+* `Sphere`: A sphere collision model
+* `Hulls`: Load a set of convex hulls from `RigidBody.HullsFile`
+* `MeshComponent`: Use the mesh of the `Mesh` component attached to the same object as the `RigidBody`. Usually a bad idea unless the mesh is convex
 #### `Enum.CursorMode: { Normal: number, Hidden: number, Disabled: number, Unavailable: number, Captured: number }`
 * The appearance and behaviour of the mouse cursor
+#### `Enum.FaceCulling: { None: number, Front: number, Back: number }`
+* Culling modes for `Mesh.FaceCulling`
 #### `Enum.Key: { [string]: number }`
-* Keys, which may be passed to `InputService:IsKeyPressed`
+* Keys, which may be passed to `PlayerInput:IsKeyPressed`
+#### `Enum.LogType: { None: number, Info: number, Warning: number, Error: number }`
+* The different types of log messages
 #### `Enum.MouseButton: { Left: number, Middle: number, Right: number }`
-* Mouse buttons, which may be passed to `InputService:IsMouseButtonPressed`
-### `conf`
-* Internal Engine configuration state, loaded from file (`phoenix.conf`) upon startup
-#### `conf.get(Key: string): any`
-* Read a specific value from the configuration
-#### `conf.save(): boolean`
-* Save the current state of the configuration to file (`phoenix.conf`), returning whether the file was successfully overwritten
-#### `conf.set(Key: string, Value: any): `
-* Change a specific value in the configuration
+* Mouse buttons, which may be passed to `PlayerInput:IsMouseButtonPressed`
+### `debug`
+* Extensions to the standard Luau `debug` library are documented below
+#### `debug.breakpoint((Line: number): number)) & (() -> ()`
+* Set a breakpoint at the closest possible line to the given target line within the calling function, returning the actual line the breakpoint landed on
+* If a line is not specified, breaks into Debugger immediately, and returns no values
+* If a Debugger is not attached (such as in non-developer mode or headless mode), has no effect
 ### `fs`
 * Interacting with the player's filesystem
-#### `fs.copy(From: string, To: string): boolean, string?`
+#### `fs.copy(From: string, To: string): `
 * Copies the file/directory at the given path to a new path
-* Returns whether the operation was successful
-* If unsuccessful, an error message is also returned
+* If unsuccessfully, throws an error message
 #### `fs.cwd(): string`
 * Returns the Current Working Directory of the Engine
 #### `fs.definealias(Alias: string, For: string): `
 * Defines an alias for the filesystem, such that `@<Alias>/` refers to `<For>/` to the Engine
+#### `fs.execute(Command: string): string`
+* Executes a shell command
 #### `fs.isdirectory(string): boolean`
 * Returns whether the specified Path refers to a directory
 #### `fs.isfile(string): boolean`
@@ -180,12 +192,9 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * Returns a table of all the entries in the specified directory
 * The keys of the table is the path of the entry, while the values are the type of the entry
 * `f` is file, `d` is directory, and `a` is all
-#### `fs.makecwdaliasof(Alias: string): `
-* Changes the meaning of non-qualified paths (e.g.: not beginning with `.` or `C:` etc) to act as aliases to the given path instead of referring to the CWD
-#### `fs.mkdir(Path: string): boolean, string?`
+#### `fs.mkdir(Path: string): `
 * Creates a directory at the given path
-* Returns whether a directory was actually created
-* Will return false if the directory already exists, but the error message will be `nil`
+* Throws an error upon failure
 #### `fs.promptopen(DefaultLocation: string? [ './'  ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ], AllowMultipleFiles: boolean? [ false ]): { string }`
 * Prompts the player to select a file to open
 * Returns the list of files the player selected, or an empty list if the player cancelled the dialog
@@ -199,15 +208,17 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `fs.read(Path: string): string?, string?`
 * Reads the file at the given address, and returns the contents
 * If the file could not be read, returns `nil` and an error message
-#### `fs.remove(Path: string): number | false, string?`
+#### `fs.remove(Path: string): `
 * Removes everything at the given path
-* On success, returns the number of items removed
-* On failure, returns `false` and an error message
-#### `fs.rename(Path: string, NewName: string): boolean, string?`
+* Throws an error upon failure
+#### `fs.rename(Path: string, NewName: string): `
 * Renames the file at the given `Path` to have the `NewName`
-#### `fs.write(Path: string, Contents: string, CreateDirectories: boolean? [ false ]): boolean, string?`
+* Throws an error upon failure
+#### `fs.setunqualifiedroot(Alias: string): `
+* Changes the meaning of non-qualified paths (e.g.: not beginning with `.` or `C:` etc) to act as aliases to the given path + `resources/` instead of referring to the CWD
+#### `fs.write(Path: string, Contents: string, CreateDirectories: boolean? [ false ]): `
 * Overwrites/creates the file at `Path` with the provided `Contents`
-* Returns whether the operation was successful
+* Throws an error upon failure
 * If `CreateDirectories` is `true`, will automatically create missing intermediate directories to the file
 ### `imgui`
 * UI with Dear ImGui
@@ -259,7 +270,7 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::EndPopup`
 #### `imgui.endw(): `
 * `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
-#### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ]): `
+#### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ], DoBilinearSmoothing: boolean? [ true ]): `
 * `ImGui::Image`
 #### `imgui.imagebutton(Name: string, Image: string, Size: vector?): boolean`
 * `ImGui::ImageButton`
@@ -288,6 +299,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `Color` is an array with 4 numbers representing R, G, B, and A
 #### `imgui.sameline(): `
 * `ImGui::SameLine`
+#### `imgui.scrollherey(): `
+* `ImGui::SetScrollHereY`
 #### `imgui.separator(): `
 * `ImGui::Separator`
 #### `imgui.separatortext(Text: string): `
@@ -329,7 +342,7 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * Similar to `imgui.textlink`, however, will open the given URL upon being clicked
 * `Url` will be `Text` if not provided
 * `ImGui::TextLinkOpenUrl`
-#### `imgui.windowhovered(): boolean`
+#### `imgui.windowhovered(Flags: string? [ nil ]): boolean`
 * `ImGui::IsWindowHovered`
 #### `imgui.windowposition(): vector`
 * Returns the position of the current Dear ImGui window (`ImGui::GetWindowPos`)
@@ -342,12 +355,19 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * Encodes the provided value into a JSON string
 #### `json.parse(Json: string): any`
 * Decodes the JSON string and returns it as a value
-### `scene`
-* Scene assets
-#### `scene.load(Path: string): { GameObject }?, string?`
-* Loads `GameObject`s from the scene file at the provided path, returning a list of the root objects or `nil` and an error message upon failure
-#### `scene.save(RootNodes: { GameObject }, Path: string): boolean`
-* Saves the list of `GameObject`s to the provided path, returning whether the operation succeeded
+### `task`
+* Scheduling of tasks (coroutines or functions)
+#### `task.defer<A...>(Task: ((A...) -> ()) | thread, A...): `
+* Schedules the given function or coroutine to be resumed at the next scheduler step
+#### `task.delay<A...>(Delay: number, Task: ((A...) -> ()) | thread, A...): `
+* Schedules the given function or coroutine to be resumed some number of seconds later
+#### `task.load(Code: string, ChunkName: string?): thread?, string?`
+* Like `loadstring` in *other* runtimes, however does not compromise Global Import optimizations and returns a coroutine instead of a function
+* If an error occurs, returns `nil` as the first value and the error message as the second value
+#### `task.loadfile(File: string, ChunkName: string?): thread?, string?`
+* Similar to `loadthread`, however loads from a file instead of from a string directly
+#### `task.wait(SleepTime: number): number`
+* Yields the thread for the specified number of seconds
 ## Globals
 
 Additional global variables
@@ -356,23 +376,9 @@ Additional global variables
 * A non-unique identifier for the current Luau VM
 #### `appendlog(...: any): ()`
 * Same as `print`, but does not prefix the log message with `[INFO]`
-#### `breakpoint(Line: number): ()`
-* Set a breakpoint at the given line
-#### `defer<A...>(Task: ((A...) -> ()) | thread, SleepFor: number?, ...: A...): ()`
-* Schedules the given function or coroutine to be resumed some number of seconds later, or as soon as possible
 #### `game: GameObject & DataModel`
 * The GameObject acting as the Data Model of the Engine
-#### `loadthread(Code: string, ChunkName: string?): ( thread?, string? )`
-* Like `loadstring` in *other* runtimes, however does not compromise Global Import optimizations and returns a coroutine instead of a function
-* If an error occurs, returns `nil` as the first value and the error message as the second value
-#### `loadthreadfromfile(File: string, ChunkName: string?): ( thread?, string? )`
-* Similar to `loadthread`, however loads from a file instead of from a string directly
-#### `script: GameObject & Script`
-* The Script object the current coroutine is running as
-* In `require`'d modules, this is `nil`
-#### `shellexec(Command: string): string`
-* Runs a shell command
-#### `sleep(SleepTime: number): number`
-* Yields the thread for the specified number of seconds
+#### `warn(...: any): ()`
+* Same as `print`, except generates a Warning message
 #### `workspace: GameObject & Workspace`
 * Shorthand for `game.Workspace`
