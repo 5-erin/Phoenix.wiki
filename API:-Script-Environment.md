@@ -22,7 +22,7 @@ Additional types with methods and properties
 
 * A connection to an Event
 #### `Disconnect()`
-* Disconnects the Connection, causing the callback to no longer be invoked. May only be called once
+* Disconnects the Connection, causing the callback to no longer be queued for resumption. May only be called once. Please note that the callback may still be invoked afterward if the Event occurred before `Disconnect`ing
 
 #### `.Connected: boolean`
 * Whether the Connection is connected or not
@@ -334,8 +334,9 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::TextLink`
 #### `imgui.textsize(Text: string): vector`
 * `ImGui::CalcTextSize`
-#### `imgui.treenode(Text: string): boolean`
+#### `imgui.treenode(Text: string, Flags: string?): boolean`
 * `ImGui::TreeNode`
+* Accepts flags: `sl` - Selected, `sc` - Span All Columns, `fr` - Framed, `fw` - Span Full Width, `ao` - Allow Overlap, `ar` - Open on Arrow, `aw` - Span Available Width, `np` - No Tree Push On Open, `do` - Default Open, `dc` - Open On Double Click, `dlx` - Draw Lines None, `dln` - Draw Lines to Nodes, `dlf` - Draw Lines Full, `lf` - Leaf, `lw` - Span Label Width, `lsc` - Span All Columns, `b` - Bullet, `p` - Frame Padding, `c` - Collapsing Header. ` ` and `|` are considered whitespace
 #### `imgui.treepop(): `
 * `ImGui::TreePop`
 #### `imgui.urllink(Text: string, Url: string? [ Text ]): boolean`
@@ -351,8 +352,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * Returns the size of the current window
 ### `json`
 * Encoding and decoding JSON files
-#### `json.encode(Value: any): string`
-* Encodes the provided value into a JSON string
+#### `json.encode(Value: any, Indent: number?): string`
+* Encodes the provided value into a JSON string. The default indentiation is 2 spaces
 #### `json.parse(Json: string): any`
 * Decodes the JSON string and returns it as a value
 ### `task`
@@ -366,8 +367,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * If an error occurs, returns `nil` as the first value and the error message as the second value
 #### `task.loadfile(File: string, ChunkName: string?): thread?, string?`
 * Similar to `loadthread`, however loads from a file instead of from a string directly
-#### `task.wait(SleepTime: number): number`
-* Yields the thread for the specified number of seconds
+#### `task.wait(SleepTime: number?): number`
+* Yields the thread for the specified number of seconds. Default is `0`
 ## Globals
 
 Additional global variables
