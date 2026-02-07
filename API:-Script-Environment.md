@@ -161,6 +161,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * The appearance and behaviour of the mouse cursor
 #### `Enum.FaceCulling: { None: number, Front: number, Back: number }`
 * Culling modes for `Mesh.FaceCulling`
+#### `Enum.InputAction: { Release: number, Press: number, Repeat: number }`
+* The action that caused an Input Event (such as `PlayerInput.KeyEvent`) to fire
 #### `Enum.Key: { [string]: number }`
 * Keys, which may be passed to `PlayerInput:IsKeyPressed`
 #### `Enum.LogType: { None: number, Info: number, Warning: number, Error: number }`

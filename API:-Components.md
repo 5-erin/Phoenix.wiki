@@ -248,6 +248,11 @@ No members defined
 * `IsKeyPressed(number) : (boolean)`: Returns whether the specified key (e.g. `Enum.Key.A`, `Enum.Key.One`) is currently being pressed
 * `IsMouseButtonPressed(number) : (boolean)`: Returns whether the specified mouse button (`Enum.MouseButton.Left/Middle/Right`) is currently being pressed
 
+### Events:
+* `KeyEvent(InputEvent)`: Fires whenever a key-related event occurs
+* `MouseButtonEvent(InputEvent)`: Fires whenever a mouse-button-related event occurs
+* `ScrollEvent(InputEvent)`: Fires whenever the player scrolls with a scroll device (such as the mouse wheel)
+
 ## `PointLight`
 
 * A light source emitting light omnidirectionally from its `Transform`
