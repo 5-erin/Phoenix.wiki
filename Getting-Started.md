@@ -7,7 +7,7 @@ After launching the Editor, you will be presented with the Start Page.
 
 By default, you begin in the Recents tab. This shows all Projects you have opened, ordered by last viewed. Alternatively, you can use the All Projects tab by clicking the File image button, below the Clock icon on the left-hand sidebar. This shows every Project you have created. Projects are stored in the `projects/` directory.
 
-You can create a new Project by using the `+` button in the sidebar, or by using `File` > `New` from the menu bar at the top of the screen. The Project will be created immediately, without having a configuration step. By default, new Projects will be given the name "`New Project <X>`", where `X` is a number. You may change the name of your Project, by using the `File` > `Project Settings` menu from the menu bar.
+You can create a new Project by using the `+` button in the sidebar, or by using `File` > `New` from the menu bar at the top of the screen. The Project will be created immediately, without having a configuration step. By default, new Projects will be given the name "`New Project <X>`", where `X` is a number. You may change the name of your Project by using the `File` > `Project Settings` menu from the menu bar.
 
 By default, the Editor will attempt to launch Visual Studio Code as a companion Script Editor whenever you open a project. This behaviour may be disabled, or modified to open any other Text Editor of your choosing, through `File` > `Settings` in the menu bar.
 
@@ -44,7 +44,7 @@ Because the Gizmo is enabled in the Home tab, we can see the Move handles obscur
 
 <img alt="Mesh" src="https://github.com/user-attachments/assets/3a02391d-f62c-43f6-850f-a4a703de68ba" />
 
-We can change certain visual and non-visual properties of the Mesh, with the Properties window. For instance, the `Tint` property controls how the Mesh is colored.
+We can change certain visual and non-visual properties of the Mesh with the Properties window. For instance, the `Tint` property controls how the Mesh is colored.
 
 <img alt="Red cube with Properties window" src="https://github.com/user-attachments/assets/0005871d-873e-421a-95d0-c8e7c6083f76" />
 
@@ -92,6 +92,6 @@ The Editor has API **Definition** and **Documentation** intended for use with Lu
 
 1. In Luau LSP settings, change **Platform** to `standard`
 2. Turn on the **Enable New Solver** option
-3. Add the file `lsp/api.d.luau`, present in the Editor's installation, _by absolute path_, to the **Definition File** list with the **Item** being `phoenix`
+3. Add the file `lsp/api.d.luau`, present in the Editor's installation, _by absolute path_, to the **Definition Files** list with the **Item** being `phoenix`
 4. Add the file `lsp/api-docs.json` to the **Documentation Files** list _by absolute path_
 5. Use <kbd>CTRL</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and search and use the `Luau: Reload Language Server` action, or use some other method to reload the LSP
