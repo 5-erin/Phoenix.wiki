@@ -36,9 +36,9 @@ Click the `+` icon on Workspace (the root of the 3D scene) will open a prompt to
 
 <img alt="Explorer - Insert Object selection" src="https://github.com/user-attachments/assets/dc8b7d83-e872-4979-8412-75968d7ef9de" />
 
-Here, a `Mesh` object has been created, and the `S` key has been pressed to move the Camera backward to bring it into frame:
+Here, a `Mesh` object has been created, and the <kbd>S</kbd> key has been pressed to move the Camera backward to bring it into frame:
 
-<img alt="New Mesh object in Viewport" src="https://github.com/user-attachments/assets/3ae64857-e1a4-4d82-8d4c-76a500d8daba" />
+<img alt="New Mesh object in Viewport, obscured by Gizmo handles" src="https://github.com/user-attachments/assets/59db3545-f49c-44a8-b1ff-3f42b58bbb95" />
 
 Because the Gizmo is enabled in the Home tab, we can see the Move handles obscuring the Mesh. The Gizmo will be disabled so we can get a better look at our Mesh.
 
