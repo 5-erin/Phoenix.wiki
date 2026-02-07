@@ -32,7 +32,7 @@ Objects are pretty important for any scene. You can use the Explorer to create O
 
 <img alt="Explorer - Insert Object" src="https://github.com/user-attachments/assets/fb62760b-b31b-4d2d-931e-5f26fbda6560" />
 
-Click the `+` icon on Workspace (the root of the 3D scene) will open a prompt to insert a new Object, with the Workspace as its hierarchical parent.
+Clicking the `+` icon on Workspace (the root of the 3D scene) will open a prompt to insert a new Object, with the Workspace as its hierarchical parent.
 
 <img alt="Explorer - Insert Object selection" src="https://github.com/user-attachments/assets/dc8b7d83-e872-4979-8412-75968d7ef9de" />
 
@@ -80,6 +80,11 @@ By default, the Editor will create a `Main.luau` script in the `live` directory.
 Double-clicking `Main.luau` in the Scripts window will open it in the built-in Script Editor:
 
 <img alt="Text Editor with Luau script syntax highlighting" src="https://github.com/user-attachments/assets/5e58b9c1-49a9-4d83-afa3-bc21a3770653" />
+
+For more information on the Scripting API, see:
+* https://luau.org/library
+* [API - Script Environment](https://github.com/PhoenixWhitefire/PhoenixEngine/wiki/API-%E2%80%90-Script-Environment)
+* [API - Components](https://github.com/PhoenixWhitefire/PhoenixEngine/wiki/API-%E2%80%90-Components)
 
 ### Integration with [Luau LSP](https://github.com/JohnnyMorganz/luau-lsp)
 
