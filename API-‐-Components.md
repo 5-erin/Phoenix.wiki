@@ -174,23 +174,25 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Properties:
 * `ActionHistorySize: number `: The total number of Actions that have finished being recorded
+* `CanRedo: boolean `: Whether `:Redo` will succeed
+* `CanUndo: boolean `: Whether `:Undo` will succeed
 * `CurrentActionName: string? `: The name of the Action currently being recorded, or `nil` if no recording is in progress
 * `CurrentWaypoint: number `: The ID of the Action that was last finished
 * `IsRecordingAction: boolean `: Whether an Action is currently being recorded by History
 * `TargetDataModel: GameObject`: The DataModel that History will track
 
 ### Methods:
-* `CanRedo() : (boolean)`: Returns whether `:Redo` will succeed
-* `CanUndo() : (boolean)`: Returns whether `:Undo` will succeed
 * `ClearHistory() : ()`: Clears all recorded history
 * `DiscardAction(number) : ()`: Discards the Action by its ID
 * `EnableRecording() : ()`: Enables the main functionality of this service
 * `FinishAction(number) : ()`: Finishes the Action by its ID. Only one Action may be active at a time
 * `GetActionData(number) : { Name: string, Events: { { Target: GameObject, Property: string, NewValue: unknown, PreviousValue: unknown } } }`: Retrives information about a previously-recorded Action by its Index (Indexes, separate from IDs, are in the range 0 <= Index < `ActionHistorySize`)
+* `GetCannotRedoReason() : (string)`: Returns a message explaining why `.CanRedo` is `false`
+* `GetCannotUndoReason() : (string)`: Returns a message explaining why `.CanUndo` is `false`
 * `GetCurrentActionData() : { Name: string, Events: { { Target: GameObject, Property: string, NewValue: unknown, PreviousValue: unknown } } }?`: Retrieves information about the current Action being recorded
-* `Redo() : ()`: Forwards the state of the scene to how it was before the last Undo
+* `Redo() : ()`: Forwards the state of the scene to how it was before the last Undo. If `.CanRedo` is `false`, will throw an error
 * `TryBeginAction(string) : (number?)`: Attempts to begin an "Action." Returns the ID of the action. May fail and return `nil`. Only one Action may be active at a time
-* `Undo() : ()`: Reverses the state of the scene to how it was before the last Action began
+* `Undo() : ()`: Reverses the state of the scene to how it was before the last Action began. If `.CanUndo` is `false`, will throw an error
 
 ## `Mesh`
 
