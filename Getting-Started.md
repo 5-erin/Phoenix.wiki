@@ -9,6 +9,8 @@ By default, you begin in the Recents tab. This shows all Projects you have opene
 
 You can create a new Project by using the `+` button in the sidebar, or by using `File` > `New` from the menu bar at the top of the screen. The Project will be created immediately, without having a configuration step. By default, new Projects will be given the name "`New Project <X>`", where `X` is a number. You may change the name of your Project by using the `File` > `Project Settings` menu from the menu bar.
 
+The Editor supports opening a Code Editor of your choice upon loading a Project, or through `File` > `Open in Code Editor`. This behaviour may be configured through the `File` > `Settings` menu.
+
 By default, the Editor will attempt to launch Visual Studio Code as a companion Script Editor whenever you open a project. This behaviour may be disabled, or modified to open any other Text Editor of your choosing, through `File` > `Settings` in the menu bar.
 
 <img alt="New Project - Default View" src="https://github.com/user-attachments/assets/722635c9-fd40-4228-8126-a5d80d096192" />
