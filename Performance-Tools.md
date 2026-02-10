@@ -4,7 +4,7 @@ Depending on whether you are on a `Release` build or not, you will have differen
 
 <img width="292" height="534" alt="image" src="https://github.com/user-attachments/assets/6b57be80-d184-49b9-9ac5-9521a03c3929" />
 
-* The "Start Profiling" button will appear exclusively in `Debug` and `RelTracy` builds, and relates to [Tracy](https://github.com/PhoenixWhitefire/PhoenixEngine/wiki/Performance-Tools#tracy)
+* The "Start Profiling" button relates to [Tracy](https://github.com/PhoenixWhitefire/PhoenixEngine/wiki/Performance-Tools#tracy)
 
 <h2>Invariant Tools</h2>
 
@@ -51,7 +51,7 @@ Each of the categories can be expanded into a set of two graphs, showing the tot
 
 ![image](https://github.com/user-attachments/assets/8178bd95-5b43-409f-aa63-e16f544844b4)
 
-Assuming you are using a `Debug`, `RelTracy` or other custom build which has Tracy integration enabled, you will see the button `Start profiling` appear in the `Summary stats` section.
+You will see the button `Start profiling` appear in the `Summary stats` section.
 
 Additionally, assuming you have compiled the Tracy profiler in the manner the `README` suggests, clicking this button will launch an instance of it. If the button simply disappears without launching anything, then the Tracy profiler application binary is not in the expected directory or does not have the expected file name.
 
