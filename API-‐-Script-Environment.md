@@ -157,8 +157,10 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `Sphere`: A sphere collision model
 * `Hulls`: Load a set of convex hulls from `RigidBody.HullsFile`
 * `MeshComponent`: Use the mesh of the `Mesh` component attached to the same object as the `RigidBody`. Usually a bad idea unless the mesh is convex
+#### `Enum.Cursor: { Arrow: number, TextInput: number, ResizeAll: number, PointingHand: number, Crosshair: number, ResizeHorizontal: number, ResizeVertical: number, ResizeNWSE: number, ResizeNESW: number, ResizeAll: number, NotAllowed: number }`
+* The specific icon of the mouse cursor
 #### `Enum.CursorMode: { Normal: number, Hidden: number, Disabled: number, Unavailable: number, Captured: number }`
-* The appearance and behaviour of the mouse cursor
+* The behaviour of the mouse cursor
 #### `Enum.FaceCulling: { None: number, Front: number, Back: number }`
 * Culling modes for `Mesh.FaceCulling`
 #### `Enum.InputAction: { Release: number, Press: number, Repeat: number }`

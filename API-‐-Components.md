@@ -100,6 +100,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `AreScriptsBound: boolean `: If this is `true`, attempting to change `.LiveScripts` will throw an error
 * `LiveScripts: string`: May either refer to a directory of Scripts, or a single Script, to run when the DataModel is bound
 * `Time: number `: Number of seconds since the Engine started running
+* `VM: string`: The Luau Virtual Machine that Scripts bound to this Data Model will run in
 
 ### Methods:
 * `GetService('Workspace' | 'Engine' | 'PlayerInput' | 'AssetManager' | 'History' | 'Physics' | 'Renderer' | 'Collections') : GameObject`: Gets the Object representing the specified Service. If it does not exist yet in the Data Model, it is created
@@ -148,16 +149,15 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Exit(number?) : ()`: Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
 * `GetCliArguments() : { string }`: Returns the list of launch arguments given to the Engine. The first item is always a path to the Engine executable
 * `GetConfigValue(string) : (unknown)`: Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
-* `GetCurrentVM() : (string)`: Returns the name of the currently-bound VM
 * `GetExplorerSelections() : ({ GameObject })`: Returns what is currently selected in the Explorer
 * `GetToolNames() : { string }`: Returns a list of valid Engine tools
 * `IsToolEnabled(string) : (boolean)`: Returns whether the given tool is enabled
 * `OpenTextDocument(string, number?) : ()`: Opens a text file. This requires Developer Mode to be enabled to have any effect
+* `PollEvents() : ()`: Responds to signals sent to the application by the OS. This is done automatically at the start of each frame as well
 * `ResetViewport() : ()`: Resets the Engine's understanding of where the viewport is on screen back to the default (occupying the entire window)
 * `RunInVM(string, string, string?) : (boolean, string?)`: Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
 * `SaveConfig() : (boolean, string)`: Saves the Engine's current configuration state to the configuration file (`phoenix.conf`)
 * `SetConfigValue(string, unknown) : ()`: Sets `Key` to `Value` in the Engine's loaded configuration without saving it to file
-* `SetCurrentVM(string) : ()`: Binds the given VM as the "current" one. This causes all Scripts which load afterward to use the specified VM, it does *not* change the VM of any Scripts loaded beforehand
 * `SetExplorerRoot(GameObject) : ()`: Changes the Root of the built-in Explorer's hierarchy view
 * `SetExplorerSelections({ GameObject }) : ()`: Changes the built-in Explorer's Object selections to the specified Objects
 * `SetToolEnabled(string, boolean) : ()`: Enabled/disables the given tool
@@ -241,6 +241,7 @@ No members defined
 * Checking player inputs
 
 ### Properties:
+* `Cursor: number`: The look of the cursor. See `Enum.Cursor`
 * `CursorMode: number`: The current mode/behaviour of the cursor. Refer to the `Enum.CursorMode` enumeration
 * `IsKeyboardSunk: boolean `: Whether the Engine is currently using keyboard input (such as for Dear ImGui). Do not process keyboard input if this is `true`
 * `IsMouseSunk: boolean `: Whether the Engine is currently using mouse input (such as for Dear ImGui). Do not process mouse input if this is `true`
