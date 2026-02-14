@@ -27,16 +27,16 @@ Additional types with methods and properties
 #### `.Connected: boolean`
 * Whether the Connection is connected or not
 
-#### `.Signal: any`
+#### `.Signal: unknown`
 * The Event which `:Connect` was called upon to return this Connection
 
 ### `EventSignal`
 
 * An Event that can be connected to
-#### `Connect((any) -> (any)): EventConnection`
+#### `Connect((uknown) -> (unknown)): EventConnection`
 * Connect a callback to the Event
 
-#### `WaitUntil(): any`
+#### `WaitUntil(): unknown`
 * Yields the thread until the Event is fired
 
 ### `GameObject`
@@ -151,26 +151,6 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 
 ### `Enum`
 * Contains enumerations
-#### `Enum.CollisionType: { Cube: number, Sphere: number, Hulls: number, MeshComponent: number }`
-* The different modes for `RigidBody.CollisionType`
-* `Cube`: A cube collision model
-* `Sphere`: A sphere collision model
-* `Hulls`: Load a set of convex hulls from `RigidBody.HullsFile`
-* `MeshComponent`: Use the mesh of the `Mesh` component attached to the same object as the `RigidBody`. Usually a bad idea unless the mesh is convex
-#### `Enum.Cursor: { Arrow: number, TextInput: number, ResizeAll: number, PointingHand: number, Crosshair: number, ResizeHorizontal: number, ResizeVertical: number, ResizeNWSE: number, ResizeNESW: number, ResizeAll: number, NotAllowed: number }`
-* The specific icon of the mouse cursor
-#### `Enum.CursorMode: { Normal: number, Hidden: number, Disabled: number, Unavailable: number, Captured: number }`
-* The behaviour of the mouse cursor
-#### `Enum.FaceCulling: { None: number, Front: number, Back: number }`
-* Culling modes for `Mesh.FaceCulling`
-#### `Enum.InputAction: { Release: number, Press: number, Repeat: number }`
-* The action that caused an Input Event (such as `PlayerInput.KeyEvent`) to fire
-#### `Enum.Key: { [string]: number }`
-* Keys, which may be passed to `PlayerInput:IsKeyPressed`
-#### `Enum.LogType: { None: number, Info: number, Warning: number, Error: number }`
-* The different types of log messages
-#### `Enum.MouseButton: { Left: number, Middle: number, Right: number }`
-* Mouse buttons, which may be passed to `PlayerInput:IsMouseButtonPressed`
 ### `debug`
 * Extensions to the standard Luau `debug` library are documented below
 #### `debug.breakpoint((Line: number): number)) & (() -> ()`
@@ -206,7 +186,7 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `fs.promptopenfolder(Title: string, DefaultDirectory: string?): string?`
 * Prompts the user to select a folder
 * Returns `nil` if no selection was made
-#### `fs.promptsave(DefaultLocation: string? [ './' ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ]): string`
+#### `fs.promptsave(DefaultLocation: string? [ './' ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ]): string?`
 * Prompts the player to select a path to save a file to
 * Returns the path the player selected, or `nil` if they cancelled the dialog
 #### `fs.read(Path: string): string?, string?`
@@ -218,6 +198,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `fs.rename(Path: string, NewName: string): `
 * Renames the file at the given `Path` to have the `NewName`
 * Throws an error upon failure
+#### fs.resolvepath(Path: string) -> string* Resolves the aliases of the path, converting it into the form `./path` or leaving it as another qualified variant
+#### fs.resolvepathabsolute(Path: string) -> string* Same as`fs.resolvepath`, however converts path in the CWD-relative form (`./path`) to be absolute (relative to system root directory)
 #### `fs.setunqualifiedroot(Alias: string): `
 * Changes the meaning of non-qualified paths (e.g.: not beginning with `.` or `C:` etc) to act as aliases to the given path + `resources/` instead of referring to the CWD
 #### `fs.write(Path: string, Contents: string, CreateDirectories: boolean? [ false ]): `
@@ -260,6 +242,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `imgui.cursorposition(): vector`
 * Returns the current position of the Dear ImGui element cursor within the current window
 * To *set* the cursor position, use `.setcursorposition`
+#### `imgui.demowindow(HasCloseButton: boolean?): boolean`
+* Renders the Dear ImGui demo window (`ImGui::ShowDemoWindow`)
 #### `imgui.dummy(Width: number? [ 0 ], Height: number? [ 0 ]): `
 * `ImGui::Dummy`
 #### `imgui.endchild(): `
@@ -356,9 +340,9 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * Returns the size of the current window
 ### `json`
 * Encoding and decoding JSON files
-#### `json.encode(Value: any, Indent: number?): string`
+#### `json.encode(Value: JsonSerializable, Indent: number?): string`
 * Encodes the provided value into a JSON string. The default indentiation is 2 spaces
-#### `json.parse(Json: string): any`
+#### `json.parse(Json: string): JsonSerializable`
 * Decodes the JSON string and returns it as a value
 ### `task`
 * Scheduling of tasks (coroutines or functions)
@@ -379,11 +363,11 @@ Additional global variables
 
 #### `_VMNAME: string`
 * A non-unique identifier for the current Luau VM
-#### `appendlog(...: any): ()`
+#### `appendlog(...: unknown): ()`
 * Same as `print`, but does not prefix the log message with `[INFO]`
 #### `game: GameObject & DataModel`
 * The GameObject acting as the Data Model of the Engine
-#### `warn(...: any): ()`
+#### `warn(...: unknown): ()`
 * Same as `print`, except generates a Warning message
 #### `workspace: GameObject & Workspace`
 * Shorthand for `game.Workspace`

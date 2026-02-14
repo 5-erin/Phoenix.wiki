@@ -5,7 +5,6 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Properties:
 * `Enabled: boolean`: If this is `false`, the Engine will not render, compute physics for or otherwise update this Object and its subtree
-* `Exists: boolean `: Whether or not the Object still exists. Will be false after calling `:Destroy`
 * `Name: string`: The name of the Object, usually what was passed into `GameObject.new`
 * `ObjectId: number `: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
 * `Parent: GameObject?`: The hierarchal parent of the Object, or `nil` if it does not have one
@@ -17,9 +16,9 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Destroy() : ()`: Marks the Object as "pending for destruction". This may or may not remove the Object from memory immediately, depending on whether the Engine is keeping a internal reference to it
 * `Duplicate() : (GameObject)`: Creates a duplicate of the Object
 * `FindChild(string) : (GameObject?)`: Returns a child Object with the given name, or `nil` if one doesn't exist
-* `FindChildWithComponent(keyof<Creatables>) : (GameObject & any)`: Returns a child Object which has the given component, or `nil` if one doesn't exist
-* `ForEachChild((any) -> (any)) : ()`: For all children of the Object, invokes the callback. If the callback explicitly returns `false`, iteration ends early. Callback cannot yield
-* `ForEachDescendant((any) -> (any)) : ()`: For all descendants of the Object, invokes the callback. If the callback explicitly returns `false`, iteration ends early. Callback cannot yield
+* `FindChildWithComponent(keyof<Creatables>) : (GameObject)`: Returns a child Object which has the given component, or `nil` if one doesn't exist
+* `ForEachChild(self, Callback: (Object: GameObject) -> boolean?) : ()`: For all children of the Object, invokes the callback. If the callback explicitly returns `false`, iteration ends early. Callback cannot yield
+* `ForEachDescendant(self, Callback: (Object: GameObject) -> boolean?) : ()`: For all descendants of the Object, invokes the callback. If the callback explicitly returns `false`, iteration ends early. Callback cannot yield
 * `GetChildren() : { GameObject }`: Returns a list of the Object's direct children
 * `GetComponents() : keyof<Creatables>`: Returns a list of the names of all Components that the Object currently has
 * `GetDescendants() : { GameObject }`: Returns all descendants of the Object (i.e. its children, and their children, etc)
@@ -103,6 +102,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `VM: string`: The Luau Virtual Machine that Scripts bound to this Data Model will run in
 
 ### Methods:
+* `BindToClose(self, Callback: () -> ()) : ()`: Sets a callback that is invoked when the datamodel is being destroyed. May only be called once. Callback cannot yield
 * `GetService('Workspace' | 'Engine' | 'PlayerInput' | 'AssetManager' | 'History' | 'Physics' | 'Renderer' | 'Collections') : GameObject`: Gets the Object representing the specified Service. If it does not exist yet in the Data Model, it is created
 
 ### Events:
@@ -133,14 +133,10 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 ### Properties:
 * `BoundDataModel: GameObject `: The DataModel object that is currently bound
 * `CommitHash: string `: The Git commit that was used to produce this Engine build
-* `DebugWireframeRendering: boolean`: Whether the Wireframe rendering debug mode is enabled
 * `Framerate: number `: The Engine's current framerate
 * `FramerateCap: number`: The maximum framerate the Engine will reach before attempting to self-limit
-* `IsFullscreen: boolean`: Whether the Window is currently fullscreened
 * `IsHeadless: boolean `: Whether the Engine is currently running in headless mode
-* `VSync: boolean`: Whether Vertical Synchronization is enabled
 * `Version: string `: The version of the Engine build
-* `WindowSize: vector`: The size of the window, in pixels
 
 ### Methods:
 * `BindDataModel( GameObject & DataModel ) : ()`: Switches Data Models to the specified Object
@@ -148,22 +144,20 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `CreateVM(string) : ()`: Creates a new Luau VM with the given name. The `workspace` and `game` globals of the VM are taken from the currently-bound DataModel
 * `Exit(number?) : ()`: Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
 * `GetCliArguments() : { string }`: Returns the list of launch arguments given to the Engine. The first item is always a path to the Engine executable
-* `GetConfigValue(string) : (unknown)`: Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
+* `GetConfigValue(self, Key: string) : (JsonSerializable)`: Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
 * `GetExplorerSelections() : ({ GameObject })`: Returns what is currently selected in the Explorer
 * `GetToolNames() : { string }`: Returns a list of valid Engine tools
 * `IsToolEnabled(string) : (boolean)`: Returns whether the given tool is enabled
 * `OpenTextDocument(string, number?) : ()`: Opens a text file. This requires Developer Mode to be enabled to have any effect
-* `PollEvents() : ()`: Responds to signals sent to the application by the OS. This is done automatically at the start of each frame as well
-* `ResetViewport() : ()`: Resets the Engine's understanding of where the viewport is on screen back to the default (occupying the entire window)
+* `ResetViewportInputRect() : ()`: Resets the Engine's understanding of where the viewport is on screen back to the default (occupying the entire window)
 * `RunInVM(string, string, string?) : (boolean, string?)`: Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
 * `SaveConfig() : (boolean, string)`: Saves the Engine's current configuration state to the configuration file (`phoenix.conf`)
-* `SetConfigValue(string, unknown) : ()`: Sets `Key` to `Value` in the Engine's loaded configuration without saving it to file
+* `SetConfigValue(self, Key: string, Value: JsonSerializable) : ()`: Sets `Key` to `Value` in the Engine's loaded configuration without saving it to file
 * `SetExplorerRoot(GameObject) : ()`: Changes the Root of the built-in Explorer's hierarchy view
 * `SetExplorerSelections({ GameObject }) : ()`: Changes the built-in Explorer's Object selections to the specified Objects
 * `SetToolEnabled(string, boolean) : ()`: Enabled/disables the given tool
-* `SetViewport(vector, vector) : ()`: Configures the Engine to act as through the Viewport is at the given position with the given size. Does *not* change where the viewport is actually rendered
-* `ShowMessageBox(string, string, string?, string?, number?) : (number)`: Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
-* `UnloadTexture(string) : ()`: Removes the given texture from the Engine's cache, forcing it to be reloaded upon next use
+* `SetViewportInputRect(vector, vector) : ()`: Configures the Engine to act as through the Viewport is at the given position with the given size. Does *not* change where the viewport is actually rendered
+* `ShowMessageBox(self, Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?) : (number)`: Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
 
 ### Events:
 * `OnMessageLogged(number, string, string)`: Fires whenever a Log Message is created
@@ -200,7 +194,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Properties:
 * `CastsShadows: boolean`: Whether it casts shadows
-* `FaceCulling: number`: Which faces of the mesh to cull based on viewing direction. See the `FaceCulling` enum
+* `FaceCulling: EnumFaceCulling`: Which faces of the mesh to cull based on viewing direction. See the `FaceCulling` enum
 * `Material: string`: The name of the `.mtl` in the `resources/materials/` directory it should use
 * `MeshAsset: string`: The path to the underlying `.hxmesh` file, or a built-in identifier like `!Quad` or `!Cube`
 * `MetallnessFactor: number`: Metallness modifier
@@ -241,15 +235,15 @@ No members defined
 * Checking player inputs
 
 ### Properties:
-* `Cursor: number`: The look of the cursor. See `Enum.Cursor`
-* `CursorMode: number`: The current mode/behaviour of the cursor. Refer to the `Enum.CursorMode` enumeration
+* `Cursor: EnumCursor`: The look of the cursor. See `Enum.Cursor`
+* `CursorMode: EnumCursorMode`: The current mode/behaviour of the cursor. Refer to the `Enum.CursorMode` enumeration
 * `IsKeyboardSunk: boolean `: Whether the Engine is currently using keyboard input (such as for Dear ImGui). Do not process keyboard input if this is `true`
 * `IsMouseSunk: boolean `: Whether the Engine is currently using mouse input (such as for Dear ImGui). Do not process mouse input if this is `true`
 
 ### Methods:
 * `GetCursorPosition() : (vector)`: Returns the current position of the mouse cursor relative to the window as a `vector`
-* `IsKeyPressed(number) : (boolean)`: Returns whether the specified key (e.g. `Enum.Key.A`, `Enum.Key.One`) is currently being pressed
-* `IsMouseButtonPressed(number) : (boolean)`: Returns whether the specified mouse button (`Enum.MouseButton.Left/Middle/Right`) is currently being pressed
+* `IsKeyPressed(self, Key: EnumKey) : (boolean)`: Returns whether the specified key (e.g. `Enum.Key.A`, `Enum.Key.One`) is currently being pressed
+* `IsMouseButtonPressed(self, Button: EnumMouseButton) : (boolean)`: Returns whether the specified mouse button (`Enum.MouseButton.Left/Middle/Right`) is currently being pressed
 
 ### Events:
 * `KeyEvent(InputEvent)`: Fires whenever a key-related event occurs
@@ -269,7 +263,15 @@ No members defined
 
 * Interfacing with the Engine's rendering systems
 
-No members defined
+### Properties:
+* `DebugWireframeRendering: boolean`: Whether the Wireframe rendering debug mode is enabled
+* `IsFullscreen: boolean`: Whether the Window is currently fullscreened
+* `Resolution: vector`: The size of the window, in pixels
+* `VSync: boolean`: Whether Vertical Synchronization is enabled
+
+### Methods:
+* `SetShaderVariable(self, Shader: string, Variable: string, Value: boolean | number | vector | Color | Matrix, Type: EnumValueType?) : ()`: Sets a variable in a shader program (qualified `uniform`). The program will be loaded if it is not already in memory. `Type` is required when passing a `vector`, to differentiate between `Vector2` and `Vector3`. See `Enum.ValueType`
+* `UnloadTexture(string) : ()`: Removes the given texture from the Engine's cache, forcing it to be reloaded upon next use
 
 ## `RigidBody`
 
@@ -277,7 +279,7 @@ No members defined
 
 ### Properties:
 * `AngularVelocity: vector`: Its rotational velocity
-* `CollisionType: number`: Determines how collisions are detected. See the `CollisionType` enum
+* `CollisionType: EnumCollisionType`: Determines how collisions are detected. See the `CollisionType` enum
 * `Density: number`: Its density (`Mass = Density * Size`)
 * `Friction: number`: Fraction of Velocity it should lose per second while in contact with another object while `PhysicsDynamics` is `true`
 * `GravityFactor: number`: Influence of the force of gravity
