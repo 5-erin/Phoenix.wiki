@@ -9,6 +9,7 @@ Additional types with methods and properties
 #### `Color.new(Color: vector): Color`
 * Returns a Color with the provided R, G, and B values
 * Values are expected to be in the range 0 to 1
+* This datatype is not hash consed! Two separate value-identical colors are not `rawequal` and will not behave as expected when used as table keys
 #### `.B: number`
 * The Blue channel
 
@@ -33,6 +34,7 @@ Additional types with methods and properties
 ### `EventSignal`
 
 * An Event that can be connected to
+* This datatype is not hash consed! Two separate value-identical signals are not `rawequal` and will not behave as expected when used as table keys (e.g. `rawequal(game.OnFrameBegin, game.OnFrameBegin) == false`)
 #### `Connect((uknown) -> (unknown)): EventConnection`
 * Connect a callback to the Event
 
@@ -44,15 +46,19 @@ Additional types with methods and properties
 * A Game Object
 * Game Objects have a "base" API (properties, methods, and events) that can be extended by giving them Components
 * The base API will be documented on the Component APIs page
+* This datatype is hash consed, `t[game]` and `t[workspace.Parent]` are guaranteed to access the same value as `game` and `workspace.Parent` are `rawequal`
+#### `GameObject.fromComponents(Components: { string }): GameObject`
+* Creates an Object with only the specified Components
 #### `GameObject.fromId(Id: number): GameObject?`
 * Finds an Object by it's internal ID. Do not rely on the ID
-#### `GameObject.new(...: string): GameObject`
-* Creates a new GameObject with the provided Components, such as `GameObject.new("Mesh")` or `GameObject.new("Model", "Animation")`
+#### `GameObject.new(MainComponent: string): GameObject`
+* Creates a new Object based on the specified Component, adding additional Components to make it more complete (such as `Mesh` receiving `Mesh`, `RigidBody` and `Transform` to make it fully functional)
 #### `GameObject.validComponents: { string }`
 * A list of all valid component names which can be passed into `.new`
 ### `Matrix`
 
 * A 4x4 transformation matrix
+* This datatype is not hash consed! Two separate value-identical matrices are not `rawequal` and will not behave as expected when used as table keys
 #### `Matrix.fromAngles(X: number, Y: number, Z: number): Matrix`
 #### `Matrix.fromAngles(Angles: vector): Matrix`
 * Alias of `.fromEulerAnglesYXZ`
@@ -82,8 +88,14 @@ Additional types with methods and properties
 #### `Lerp(Target: Matrix, Delta: number): Matrix`
 * Linearly interpolates to the given Matrix
 
-#### `__mul(Matrix): Matrix`
-* Two Matrices may be multiplied together with the `*` operator
+#### `__add(vector): Matrix`
+* Add a `vector` to a Matrix to directly offset its position by world space
+
+#### `__mul(Matrix | vector): Matrix`
+* Two Matrices, or a Matrix and a `vector`, may be multiplied together with the `*` operator
+
+#### `__sub(vector): Matrix`
+* Subtract a `vector` from a Matrix to directly offset its position by world space
 
 #### `.C1R1: number`
 * The value at Column 1, Row 1
@@ -229,6 +241,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::BeginPopup`
 #### `imgui.beginpopupmodal(Name: string, HasCloseButton: boolean? [ false ]): boolean`
 * `ImGui::BeginPopupModal`
+#### `imgui.begintooltip(): boolean`
+* `ImGui::BeginTooltip`
 #### `imgui.button(Text: string, Width: number?, Height: number?): boolean`
 * `ImGui::Button`
 #### `imgui.checkbox(Name: string, Value: boolean): boolean`
@@ -256,6 +270,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::EndMenuBar`
 #### `imgui.endpopup(): `
 * `ImGui::EndPopup`
+#### `imgui.endtooltip(): `
+* `ImGui::EndTooltip`
 #### `imgui.endw(): `
 * `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
 #### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ], DoBilinearSmoothing: boolean? [ true ]): `
@@ -266,14 +282,18 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::Indent`
 #### `imgui.inputnumber(Text: string, Value: number): number`
 * `ImGui::InputDouble`
-#### `imgui.inputstring(Name: string, Value: string): string`
+#### `imgui.inputstring(Name: string, Value: string, IsPassword: boolean?): string`
 * `ImGui::InputText`
-#### `imgui.itemclicked(): boolean`
+#### `imgui.itemactive(): boolean`
+* `ImGui::IsItemActive`
+#### `imgui.itemclicked(EnumMouseButton?): boolean`
 * `ImGui::IsItemClicked`
 #### `imgui.itemhovered(): boolean`
 * `ImGui::IsItemHovered`
 #### `imgui.menuitem(Text: string, Enabled: boolean? [ true ]): boolean`
 * `ImGui::MenuItem`
+#### `imgui.newline(): `
+* `ImGui::Newline`
 #### `imgui.openpopup(Name: string): `
 * `ImGui::OpenPopup`
 #### `imgui.popid(): `
@@ -293,8 +313,7 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::Separator`
 #### `imgui.separatortext(Text: string): `
 * `ImGui::SeparatorText`
-#### `imgui.setcursorposition(X: number, Y: number): `
-* Sets the position of the Dear ImGui element cursor within the current window
+#### imgui.setcursorposition((Position: vector) -> ()) & ((X: number, Y: number) -> ())* Sets the position of the Dear ImGui element cursor within the current window
 #### `imgui.setitemtooltip(Text: string): `
 * `ImGui::SetItemTooltip`
 #### `imgui.setnextitemwidth(Width: number): `

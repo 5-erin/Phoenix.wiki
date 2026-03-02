@@ -103,7 +103,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Methods:
 * `BindToClose(self, Callback: () -> ()) : ()`: Sets a callback that is invoked when the datamodel is being destroyed. May only be called once. Callback cannot yield
-* `GetService('Workspace' | 'Engine' | 'PlayerInput' | 'AssetManager' | 'History' | 'Physics' | 'Renderer' | 'Collections') : GameObject`: Gets the Object representing the specified Service. If it does not exist yet in the Data Model, it is created
+* `GetService('Engine' | 'PlayerInput' | 'AssetManager' | 'History' | 'Physics' | 'Renderer' | 'Collections' | 'Network' | 'Logging') : GameObject`: Gets the Object representing the specified Service. If it does not exist yet in the Data Model, it is created
 
 ### Events:
 * `OnFrameBegin(number)`: Fires at the beginning of a frame, passing in the time elapsed since the last frame (delta time)
@@ -136,6 +136,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Framerate: number `: The Engine's current framerate
 * `FramerateCap: number`: The maximum framerate the Engine will reach before attempting to self-limit
 * `IsHeadless: boolean `: Whether the Engine is currently running in headless mode
+* `TargetPlatform: string `: The target platform the Engine was compiled for (Windows or Linux, usually)
 * `Version: string `: The version of the Engine build
 
 ### Methods:
@@ -158,9 +159,6 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `SetToolEnabled(string, boolean) : ()`: Enabled/disables the given tool
 * `SetViewportInputRect(vector, vector) : ()`: Configures the Engine to act as through the Viewport is at the given position with the given size. Does *not* change where the viewport is actually rendered
 * `ShowMessageBox(self, Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?) : (number)`: Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
-
-### Events:
-* `OnMessageLogged(number, string, string)`: Fires whenever a Log Message is created
 
 ## `History`
 
@@ -188,6 +186,17 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `TryBeginAction(string) : (number?)`: Attempts to begin an "Action." Returns the ID of the action. May fail and return `nil`. Only one Action may be active at a time
 * `Undo() : ()`: Reverses the state of the scene to how it was before the last Action began. If `.CanUndo` is `false`, will throw an error
 
+## `Logging`
+
+* Engine logging
+
+
+### Methods:
+* `Write(self, Message: string, Type: EnumLogType, ExtraTags: string?) : ()`: Log a message
+
+### Events:
+* `OnMessaged(number, string, string, unknown)`: Fires whenever a Log Message is created
+
 ## `Mesh`
 
 * A mesh composed of triangles
@@ -207,6 +216,14 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * A container
 
 No members defined
+
+## `Network`
+
+* Networking
+
+
+### Methods:
+* `MakeHttpRequestAsync(self, { Url: string, Method: nil | 'GET' | 'HEAD' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', Headers: { [string]: string }?, Body: string? }) : ({ Ok: false, Status: number, Error: string?, Headers: { [string]: string }, Body: string } | { Ok: true, Status: number, Headers: { [string]: string }, Body: string })`: Makes an HTTP request to the provided URL
 
 ## `ParticleEmitter`
 
@@ -345,10 +362,11 @@ No members defined
 * If this is `Destroy`'d, the application closes
 
 ### Properties:
-* `SceneCamera: GameObject & Camera`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin
+* `SceneCamera: GameObject & Camera & Transform`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin
 
 ### Methods:
 * `GetObjectsInAabb (Position: vector, Size: vector, IgnoreList: { GameObject }?) : { GameObject & RigidBody & Transform }`: Get a list of Objects whose bounds are within the AABB
 * `Raycast (Origin: vector, CastVector: vector, FilterList: { GameObject }?, FilterIsIgnoreList: boolean?) : { Object: GameObject & RigidBody & Transform, Position: vector, Normal: vector }?`: Cast a ray
 * `ScreenPointToVector(vector, number?) : (vector)`: Converts the provided screen coordinates to a world-space direction. `Length` is optional and `1.0` by default
+* `WorldToScreenPoint(vector) : (vector, number)`: Converts the provided world coordinate (`vector`) into its location in screen-space pixel coordinates, additionally returning the depth
 
