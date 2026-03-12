@@ -327,6 +327,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::SetNextWindowPos
 #### `imgui.setnextwindowsize(Width: number, Height: number): `
 * `ImGui::SetNextWindowSize`
+#### `imgui.setstylecolor(StyleIndex: number, Color: { number }): `
+* Directly sets a style color. "Colors" are 4-channel RGBA
 #### `imgui.settooltip(Tooltip: string): `
 * `ImGui::SetTooltip`
 #### `imgui.setviewportdockspace(PositionX: number, PositionY: number, SizeX: number, SizeY: number): `

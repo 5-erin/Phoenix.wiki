@@ -14,7 +14,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `AddComponent(keyof<Creatables>) : ()`: Adds the specified Component to the Object. Will error if it already has it (use `:HasComponent` to check beforehand)
 * `AddTag(string) : ()`: Adds a `Collections` tag to the Object. Has no effect if the Object already has the tag
 * `Destroy() : ()`: Marks the Object as "pending for destruction". This may or may not remove the Object from memory immediately, depending on whether the Engine is keeping a internal reference to it
-* `Duplicate() : (GameObject)`: Creates a duplicate of the Object
+* `Duplicate<T>(self & T) : (GameObject & T)`: Creates a duplicate of the Object
 * `FindChild(string) : (GameObject?)`: Returns a child Object with the given name, or `nil` if one doesn't exist
 * `FindChildWithComponent(keyof<Creatables>) : (GameObject)`: Returns a child Object which has the given component, or `nil` if one doesn't exist
 * `ForEachChild(self, Callback: (Object: GameObject) -> boolean?) : ()`: For all children of the Object, invokes the callback. If the callback explicitly returns `false`, iteration ends early. Callback cannot yield
@@ -52,12 +52,12 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 
 ### Methods:
-* `GetMeshData(string) : { Vertices: { { Position: vector, Normal: vector, Paint: { R: number, G: number, B: number, A: number }, UV: { number } } }, Indices: { number } }`: Returns the provided mesh data associated with the provided path
+* `GetMeshData(string) : { Vertices: { { Position: vector, Normal: vector, Paint: { number }, UV: vector } }, Indices: { number } }`: Returns the provided mesh data associated with the provided path
 * `ImportModel(string) : GameObject & Model`: Imports the glTF 2.0 model at the provided path and returns it as a `Model` GameObject
 * `LoadScene(string) : ({ GameObject }?, string)`: Loads `GameObject`s from the scene file at the provided path, returning a list of the root objects or `nil` and an error message upon failure
 * `SaveMesh(string, string) : ()`: Saves the mesh data at the provided path to a file
 * `SaveScene(self, RootNodes: { GameObject }, Path: string) : (boolean, string?)`: Saves the list of `GameObject`s to the provided path, returning whether the operation succeeded
-* `SetMeshData(self, Id: string, MeshData: { Vertices: { { Position: vector, Normal: vector, Paint: { R: number, G: number, B: number, A: number }, UV: { number } } }, Indices: { number } }) : ()`: Associates the provided mesh data with the provided path
+* `SetMeshData(self, Id: string, MeshData: { Vertices: { { Position: vector, Normal: vector, Paint: { number }, UV: vector } }, Indices: { number } }) : ()`: Associates the provided mesh data with the provided path
 
 ## `Bone`
 
@@ -103,7 +103,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Methods:
 * `BindToClose(self, Callback: () -> ()) : ()`: Sets a callback that is invoked when the datamodel is being destroyed. May only be called once. Callback cannot yield
-* `GetService('Engine' | 'PlayerInput' | 'AssetManager' | 'History' | 'Physics' | 'Renderer' | 'Collections' | 'Network' | 'Logging') : GameObject`: Gets the Object representing the specified Service. If it does not exist yet in the Data Model, it is created
+* `GetService<T>(self, Service: keyof<Services> & T) : GameObject & index<Services, T>`: Gets the Object representing the specified Service. If it does not exist yet in the Data Model, it is created
 
 ### Events:
 * `OnFrameBegin(number)`: Fires at the beginning of a frame, passing in the time elapsed since the last frame (delta time)
@@ -178,13 +178,20 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `DiscardAction(number) : ()`: Discards the Action by its ID
 * `EnableRecording() : ()`: Enables the main functionality of this service
 * `FinishAction(number) : ()`: Finishes the Action by its ID. Only one Action may be active at a time
-* `GetActionData(number) : { Name: string, Events: { { Target: GameObject, Property: string, NewValue: unknown, PreviousValue: unknown } } }`: Retrives information about a previously-recorded Action by its Index (Indexes, separate from IDs, are in the range 0 <= Index < `ActionHistorySize`)
+* `GetActionData(number) : HistoryAction`: Retrives information about a previously-recorded Action by its Index (Indexes, separate from IDs, are in the range 0 <= Index < `ActionHistorySize`)
 * `GetCannotRedoReason() : (string)`: Returns a message explaining why `.CanRedo` is `false`
 * `GetCannotUndoReason() : (string)`: Returns a message explaining why `.CanUndo` is `false`
-* `GetCurrentActionData() : { Name: string, Events: { { Target: GameObject, Property: string, NewValue: unknown, PreviousValue: unknown } } }?`: Retrieves information about the current Action being recorded
+* `GetCurrentActionData() : HistoryAction?`: Retrieves information about the current Action being recorded
 * `Redo() : ()`: Forwards the state of the scene to how it was before the last Undo. If `.CanRedo` is `false`, will throw an error
 * `TryBeginAction(string) : (number?)`: Attempts to begin an "Action." Returns the ID of the action. May fail and return `nil`. Only one Action may be active at a time
 * `Undo() : ()`: Reverses the state of the scene to how it was before the last Action began. If `.CanUndo` is `false`, will throw an error
+
+## `Interface`
+
+* Contains the player's interface elements
+* See `UITransform`, `UIFrame`, `UIText`, `UIImage`, and `UIButton`
+
+No members defined
 
 ## `Logging`
 
@@ -223,7 +230,7 @@ No members defined
 
 
 ### Methods:
-* `MakeHttpRequestAsync(self, { Url: string, Method: nil | 'GET' | 'HEAD' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', Headers: { [string]: string }?, Body: string? }) : ({ Ok: false, Status: number, Error: string?, Headers: { [string]: string }, Body: string } | { Ok: true, Status: number, Headers: { [string]: string }, Body: string })`: Makes an HTTP request to the provided URL
+* `MakeHttpRequestAsync(self, { Url: string, Method: nil | 'GET' | 'HEAD' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', Headers: { [string]: string }?, Body: string? }) : ({ Ok: boolean, Status: number, Headers: { [string]: string }, Body: string })`: Makes an HTTP request to the provided URL. `Ok` will be false upon failure, and `Body` will contain the error message
 
 ## `ParticleEmitter`
 
@@ -252,7 +259,7 @@ No members defined
 * Checking player inputs
 
 ### Properties:
-* `Cursor: EnumCursor`: The look of the cursor. See `Enum.Cursor`
+* `Cursor: EnumCursor`: The look of the cursor. See `Enum.Cursor`. Setting this property is *slow* as it needs to poll the OS, avoid placing it in hot loops
 * `CursorMode: EnumCursorMode`: The current mode/behaviour of the cursor. Refer to the `Enum.CursorMode` enumeration
 * `IsKeyboardSunk: boolean `: Whether the Engine is currently using keyboard input (such as for Dear ImGui). Do not process keyboard input if this is `true`
 * `IsMouseSunk: boolean `: Whether the Engine is currently using mouse input (such as for Dear ImGui). Do not process mouse input if this is `true`
@@ -355,6 +362,48 @@ No members defined
 
 ### Properties:
 * `Target: GameObject?`: The target to link
+
+## `UIButton`
+
+* Button behaviour
+
+
+### Events:
+* `OnClicked()`: nil
+
+## `UIFrame`
+
+* A frame
+
+### Properties:
+* `BackgroundColor: Color`: The color of the frame
+* `BackgroundTransparency: number`: Its transparency
+
+## `UIImage`
+
+* An image element
+
+### Properties:
+* `Image: string`: The path to the image
+* `ImageTint: Color`: The color the image is tinted with
+* `ImageTransparency: number`: Its transparency
+
+## `UIText`
+
+* Text (not functional)
+
+### Properties:
+* `Text: string`: The text string to be displayed
+
+## `UITransform`
+
+* Offsets the element tree
+
+### Properties:
+* `Position: vector`: The 2D position, from `0`-`1`
+* `Rotation: number`: The 2D rotation (not functional)
+* `Size: vector`: The 2D scale, from `0`-`1`
+* `ZIndex: number`: The ordering indexing, higher being further in front (not functional)
 
 ## `Workspace`
 
