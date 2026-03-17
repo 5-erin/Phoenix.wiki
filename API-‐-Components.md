@@ -213,7 +213,7 @@ No members defined
 * `FaceCulling: EnumFaceCulling`: Which faces of the mesh to cull based on viewing direction. See the `FaceCulling` enum
 * `Material: string`: The name of the `.mtl` in the `resources/materials/` directory it should use
 * `MeshAsset: string`: The path to the underlying `.hxmesh` file, or a built-in identifier like `!Quad` or `!Cube`
-* `MetallnessFactor: number`: Metallness modifier
+* `MetalnessFactor: number`: Metalness modifier
 * `RoughnessFactor: number`: Roughness modifier
 * `Tint: Color`: The Color it should be tinted with
 * `Transparency: number`: Its transparency/translucency

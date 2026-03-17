@@ -16,7 +16,7 @@ These ones are in every build.
 
 * FPS and Frame time are relatively self-explanatory
 * "Draw calls" refer to individual requests sent to the GPU to render some geometry
-* Every single Draw Call has a fixed cost that can add up quickly, which the Engine tries to minimize by "Instancing" geometry that is similar into one single Draw Call. "Similar" geometry is geometry that shares the same Mesh, Material, Metallness and Roughness factors
+* Every single Draw Call has a fixed cost that can add up quickly, which the Engine tries to minimize by "Instancing" geometry that is similar into one single Draw Call. "Similar" geometry is geometry that shares the same Mesh, Material, Metalness and Roughness factors
 * Transparency is a special case, where translucent objects are in a separate Instancing group from opaque objects
 * Other visual properties, such as Color, Transform and Size can all be modified without reducing the effectiveness of Instancing. Non-visual properties do not affect Instancing
 

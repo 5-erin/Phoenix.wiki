@@ -91,7 +91,7 @@ Additional types with methods and properties
 #### `__add(vector): Matrix`
 * Add a `vector` to a Matrix to directly offset its position by world space
 
-#### `__mul(Matrix | vector): Matrix`
+#### `__mul((self: Matrix, b: Matrix) -> Matrix) & ((self: Matrix, v: vector) -> vector)`
 * Two Matrices, or a Matrix and a `vector`, may be multiplied together with the `*` operator
 
 #### `__sub(vector): Matrix`
@@ -159,7 +159,7 @@ Additional types with methods and properties
 
 ## Libraries
 
-Libraries specific to the Phoenix Engine Luau runtime (Luhx)
+Libraries specific to the Phoenix Engine Luau runtime
 
 ### `Enum`
 * Contains enumerations
@@ -207,6 +207,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 #### `fs.remove(Path: string): `
 * Removes everything at the given path
 * Throws an error upon failure
+#### `fs.removealias(Alias: string): `
+* Removes an alias previously defined with `fs.definealias`
 #### `fs.rename(Path: string, NewName: string): `
 * Renames the file at the given `Path` to have the `NewName`
 * Throws an error upon failure
@@ -274,6 +276,8 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 * `ImGui::EndTooltip`
 #### `imgui.endw(): `
 * `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
+#### `imgui.focuskeyboardhere(Offset: number?): `
+* `ImGui::SetKeyboardFocusHere`
 #### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ], DoBilinearSmoothing: boolean? [ true ]): `
 * `ImGui::Image`
 #### `imgui.imagebutton(Name: string, Image: string, Size: vector?): boolean`
@@ -362,7 +366,7 @@ Libraries specific to the Phoenix Engine Luau runtime (Luhx)
 ### `json`
 * Encoding and decoding JSON files
 #### `json.encode(Value: JsonSerializable, Indent: number?): string`
-* Encodes the provided value into a JSON string. The default indentiation is 2 spaces
+* Encodes the provided value into a JSON string. The default indentation is 2 spaces
 #### `json.parse(Json: string): JsonSerializable`
 * Decodes the JSON string and returns it as a value
 ### `task`
@@ -384,11 +388,11 @@ Additional global variables
 
 #### `_VMNAME: string`
 * A non-unique identifier for the current Luau VM
-#### `appendlog(...: unknown): ()`
+#### `appendlog<T...>(...: T...): ()`
 * Same as `print`, but does not prefix the log message with `[INFO]`
 #### `game: GameObject & DataModel`
 * The GameObject acting as the Data Model of the Engine
-#### `warn(...: unknown): ()`
+#### `warn<T...>(...: T...): ()`
 * Same as `print`, except generates a Warning message
 #### `workspace: GameObject & Workspace`
 * Shorthand for `game.Workspace`
