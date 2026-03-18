@@ -320,6 +320,9 @@ Libraries specific to the Phoenix Engine Luau runtime
 #### imgui.setcursorposition((Position: vector) -> ()) & ((X: number, Y: number) -> ())* Sets the position of the Dear ImGui element cursor within the current window
 #### `imgui.setitemtooltip(Text: string): `
 * `ImGui::SetItemTooltip`
+#### `imgui.setnextitemopen(Open: boolean?): `
+* Forces the state of the next item to be open or closed
+* `ImGui::SetNextItemOpen`
 #### `imgui.setnextitemwidth(Width: number): `
 * Sets the width of the next item
 * `ImGui::SetNextItemWidth`
