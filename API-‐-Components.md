@@ -160,6 +160,17 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `SetViewportInputRect(vector, vector) : ()`: Configures the Engine to act as through the Viewport is at the given position with the given size. Does *not* change where the viewport is actually rendered
 * `ShowMessageBox(self, Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?) : (number)`: Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
 
+## `Environment`
+
+* World lighting and ambiance
+
+### Properties:
+* `AmbientLight: Color`: Base environment ambient light color (Uniform: `LightAmbient`)
+* `Fog: boolean`: Fog enablement (Uniform: `Fog`)
+* `FogColor: Color`: Color of the fog (Uniform: `FogColor`)
+* `GammaCorrection: number`: Post-processor gamma correction amount (Uniform: `Gamma`)
+* `PostProcess: boolean`: Post-processor enablement (Uniform: `PostFxEnabled`)
+
 ## `History`
 
 * Service for implementing Undo/Redo systems
@@ -237,7 +248,9 @@ No members defined
 * An emitter of 2D particles
 
 ### Properties:
+* `BilinearFiltering: boolean`: Whether the particle image is smoothened
 * `Emitting: boolean`: Whether the emitter should emit new particles
+* `Image: string`: The path to the image to use for the particles
 * `Lifetime: vector`: The X and Y components act as a range of how long any particle can last, in seconds
 * `ParticlesAreAttached: boolean`: Whether the particles are attached to and move with the emitter
 * `Rate: number`: An integer indicating how many particles should be emitted per second (must be above or equal to `0`)
@@ -350,10 +363,10 @@ No members defined
 * Gives a physical position and size to an Object
 
 ### Properties:
-* `LocalSize: vector `: The Object's scale factor, relative to it's parent Transform ancestor or the world origin
-* `LocalTransform: Matrix `: The Object's transformation, relative to it's parent Transform ancestor or the world origin
-* `Size: vector`: The Object's world-space scale factor
-* `Transform: Matrix`: The Object's world-space transformation
+* `LocalSize: vector`: The Object's scale factor, relative to it's parent Transform ancestor or the world origin
+* `LocalTransform: Matrix`: The Object's transformation, relative to it's parent Transform ancestor or the world origin
+* `Size: vector `: The Object's world-space scale factor
+* `Transform: Matrix `: The Object's world-space transformation
 
 ## `TreeLink`
 
