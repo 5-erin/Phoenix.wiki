@@ -428,7 +428,7 @@ No members defined
 
 ### Methods:
 * `GetObjectsInAabb (Position: vector, Size: vector, IgnoreList: { GameObject }?) : { GameObject & RigidBody & Transform }`: Get a list of Objects whose bounds are within the AABB
-* `Raycast (Origin: vector, CastVector: vector, FilterList: { GameObject }?, FilterIsIgnoreList: boolean?) : { Object: GameObject & RigidBody & Transform, Position: vector, Normal: vector }?`: Cast a ray
+* `Raycast (Origin: vector, CastVector: vector, FilterList: { GameObject }?, FilterIsIgnoreList: boolean?) : { Object: GameObject & RigidBody & Transform, Position: vector, Normal: vector }?`: Cast a ray. This currently treats collisions as Axis-Aligned Bounding Boxes!
 * `ScreenPointToVector(vector, number?) : (vector)`: Converts the provided screen coordinates to a world-space direction. `Length` is optional and `1.0` by default
 * `WorldToScreenPoint(vector) : (vector, number)`: Converts the provided world coordinate (`vector`) into its location in screen-space pixel coordinates, additionally returning the depth
 
