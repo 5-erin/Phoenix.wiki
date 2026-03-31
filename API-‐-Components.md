@@ -108,6 +108,32 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 ### Events:
 * `OnFrameBegin(number)`: Fires at the beginning of a frame, passing in the time elapsed since the last frame (delta time)
 
+## `DeveloperTools`
+
+* Built-in development tools
+
+### Properties:
+* `DocumentationShown: boolean`: Whether the Documentation tool is enabled
+* `ExplorerShown: boolean`: Whether the Explorer tool is enabled
+* `InfoShown: boolean`: Whether the Info tool is enabled
+* `Initialized: boolean `: Whether developer tools were ever initialized
+* `MaterialsShown: boolean`: Whether the Materials tool is enabled
+* `PropertiesShown: boolean`: Whether the Properties tool is enabled
+* `RendererShown: boolean`: Whether the Renderer tool is enabled
+* `ScriptsShown: boolean`: Whether the Scripts tool is enabled
+* `SettingsShown: boolean`: Whether the Settings tool is enabled
+* `ShadersShown: boolean`: Whether the Shaders tool is enabled
+
+### Methods:
+* `GetExplorerSelections() : ({ GameObject })`: Returns what is currently selected in the Explorer
+* `GetToolNames() : { string }`: Returns a list of valid Engine tools
+* `Initialize() : ()`: Initializes the developer tools system if it was not already initialized
+* `IsToolEnabled(string) : (boolean)`: Returns whether the given tool is enabled
+* `OpenTextDocument(string, number?) : ()`: Opens a text file. This requires Developer Mode to be enabled to have any effect
+* `SetExplorerRoot(GameObject) : ()`: Changes the Root of the built-in Explorer's hierarchy view
+* `SetExplorerSelections({ GameObject }) : ()`: Changes the built-in Explorer's Object selections to the specified Objects
+* `SetToolEnabled(string, boolean) : ()`: Enabled/disables the given tool
+
 ## `DirectionalLight`
 
 * Intended to model a large light source infinitely far away, like the Sun
@@ -146,18 +172,9 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Exit(number?) : ()`: Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
 * `GetCliArguments() : { string }`: Returns the list of launch arguments given to the Engine. The first item is always a path to the Engine executable
 * `GetConfigValue(self, Key: string) : (JsonSerializable)`: Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
-* `GetExplorerSelections() : ({ GameObject })`: Returns what is currently selected in the Explorer
-* `GetToolNames() : { string }`: Returns a list of valid Engine tools
-* `IsToolEnabled(string) : (boolean)`: Returns whether the given tool is enabled
-* `OpenTextDocument(string, number?) : ()`: Opens a text file. This requires Developer Mode to be enabled to have any effect
-* `ResetViewportInputRect() : ()`: Resets the Engine's understanding of where the viewport is on screen back to the default (occupying the entire window)
 * `RunInVM(string, string, string?) : (boolean, string?)`: Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
 * `SaveConfig() : (boolean, string)`: Saves the Engine's current configuration state to the configuration file (`phoenix.conf`)
 * `SetConfigValue(self, Key: string, Value: JsonSerializable) : ()`: Sets `Key` to `Value` in the Engine's loaded configuration without saving it to file
-* `SetExplorerRoot(GameObject) : ()`: Changes the Root of the built-in Explorer's hierarchy view
-* `SetExplorerSelections({ GameObject }) : ()`: Changes the built-in Explorer's Object selections to the specified Objects
-* `SetToolEnabled(string, boolean) : ()`: Enabled/disables the given tool
-* `SetViewportInputRect(vector, vector) : ()`: Configures the Engine to act as through the Viewport is at the given position with the given size. Does *not* change where the viewport is actually rendered
 * `ShowMessageBox(self, Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?) : (number)`: Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
 
 ## `Environment`
@@ -281,6 +298,8 @@ No members defined
 * `GetCursorPosition() : (vector)`: Returns the current position of the mouse cursor relative to the window as a `vector`
 * `IsKeyPressed(self, Key: EnumKey) : (boolean)`: Returns whether the specified key (e.g. `Enum.Key.A`, `Enum.Key.One`) is currently being pressed
 * `IsMouseButtonPressed(self, Button: EnumMouseButton) : (boolean)`: Returns whether the specified mouse button (`Enum.MouseButton.Left/Middle/Right`) is currently being pressed
+* `ResetViewportInputRect() : ()`: Resets the Engine's understanding of where the viewport is on screen back to the default (occupying the entire window)
+* `SetViewportInputRect(vector, vector) : ()`: Configures the Engine to act as through the Viewport is at the given position with the given size. Does *not* change where the viewport is actually rendered
 
 ### Events:
 * `KeyEvent(InputEvent)`: Fires whenever a key-related event occurs
