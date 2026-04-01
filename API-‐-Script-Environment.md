@@ -191,6 +191,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 #### `fs.mkdir(Path: string): `
 * Creates a directory at the given path
 * Throws an error upon failure
+#### `fs.move(CurrentPath: string, NewPath: string): `
+* Moves a file or folder to a new path
 #### `fs.promptopen(DefaultLocation: string? [ './'  ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ], AllowMultipleFiles: boolean? [ false ]): { string }`
 * Prompts the player to select a file to open
 * Returns the list of files the player selected, or an empty list if the player cancelled the dialog
@@ -216,6 +218,9 @@ Libraries specific to the Phoenix Engine Luau runtime
 #### fs.resolvepathabsolute(Path: string) -> string* Same as`fs.resolvepath`, however converts path in the CWD-relative form (`./path`) to be absolute (relative to system root directory)
 #### `fs.setunqualifiedroot(Alias: string): `
 * Changes the meaning of non-qualified paths (e.g.: not beginning with `.` or `C:` etc) to act as aliases to the given path + `resources/` instead of referring to the CWD
+#### `fs.watch(Path: string, Callback: (Path: string, Event: EnumFileSystemEvent) -> ()): () -> ()`
+* Watch a file or directory for changes
+* Returns a function that, when called, disconnects the listener
 #### `fs.write(Path: string, Contents: string, CreateDirectories: boolean? [ false ]): `
 * Overwrites/creates the file at `Path` with the provided `Contents`
 * Throws an error upon failure
