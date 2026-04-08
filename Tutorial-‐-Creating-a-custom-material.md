@@ -21,17 +21,17 @@ Select your new Pipeline from the list, and you will be presented with the follo
 
 ## The Shader Code
 
-First, let's write some Vertex Shader code. Click on the hyperlink labelled "Vertex Shader" to open it in the built-in Text Editor:
+First, let's write some Vertex Shader code. Before that, we need to create a new vertex shader. Click on the `Scripts` tab in the Explorer window on the right of your screen:
 
-![image](https://github.com/user-attachments/assets/847cf9ef-dce0-4346-89c0-94c23e75d403)
+<img width="345" height="497" alt="image" src="https://github.com/user-attachments/assets/cd405a06-64ef-4eac-98f7-dffc986a6c73" />
 
-For demonstration purposes, let's use a custom vertex shader. From the `File` menu of the Text Editor, hit the `New` button:
+Right-click on the empty space, and click "Focus parent". Then, create your vertex and fragment shaders files in the `shaders` directory, I will name mine `awesome.vert` and `awesome.frag` respectively:
 
-![image](https://github.com/user-attachments/assets/06e0a956-e296-4b1f-961c-c56c507ed3ec)
+<img width="345" height="497" alt="image" src="https://github.com/user-attachments/assets/0aa5f8cb-cb4f-4237-ba64-72ef1411962a" />
 
-Note that this is not supposed to be a GLSL or graphics programming tutorial. Copy the following code into the window:
+Double-click your vertex shader file to open it in the built-in Text Editor, and copy the following code into the window:
 
-```
+```glsl
 #version 460 core
 
 layout (location = 0) in vec3 VertexPosition;
@@ -51,21 +51,11 @@ void main()
 }
 ```
 
-Go back to the `File` menu, and hit `Save as`.
+<img width="685" height="743" alt="image" src="https://github.com/user-attachments/assets/e8972203-4a98-412e-bfc8-84c55c671f00" />
 
-![image](https://github.com/user-attachments/assets/c3931288-9079-498d-ba48-c1db11cbdf5a)
+Now, double-click your fragment shader and copy the following code into it:
 
-In the opened File Dialog, save your shader file somewhere inside your `resources/shaders` directory.
-
-Go back to the Shader Pipelines widget, and hit the `...` button next to the Vertex Shader hyperlink:
-
-![image](https://github.com/user-attachments/assets/b3901146-3ac8-4a18-8bb0-8eb597912fae)
-
-In the opened Dialog, find and select your newly-created Vertex Shader.
-
-Next, the Fragment shader. Click the `File` > `New` button from the Text Editor again, and copy in the following code:
-
-```
+```glsl
 #version 460 core
 
 in vec3 Frag_VertexNormal;
@@ -79,28 +69,28 @@ void main()
 }
 ```
 
-Then, hit `Save as` again, saving it with `.frag` as the extension instead within the `resources/shaders` folder.
+<img width="685" height="743" alt="image" src="https://github.com/user-attachments/assets/b14f31ba-296a-47be-ad7d-eadd83100610" />
 
-Now, hit `Close` in the `File` menu to close the Text Editor. Go back to the Shader Pipelines window, hit the `...` next to the *Fragment* Shader hyperlink, and choose the Fragment Shader file you created.
+Go back to the Shader Pipelines widget, and hit the `...` button next to the Vertex Shader hyperlink:
 
-Then, scroll to the bottom of the Shader Pipelines widget, and hit `Save & Reload`:
+![image](https://github.com/user-attachments/assets/b3901146-3ac8-4a18-8bb0-8eb597912fae)
 
-![image](https://github.com/user-attachments/assets/4f7da951-5825-4b28-8b97-dd0dac738bde)
+In the opened Dialog, find and select your newly-created Vertex Shader. Do the same for the fragment shader:
+
+<img width="396" height="740" alt="image" src="https://github.com/user-attachments/assets/2d386637-2aec-478a-b159-9de63581b5cf" />
+
+Then, scroll to the bottom of the Shader Pipelines widget, and `Save & Reload`.
 
 ## The Material
 A Material is simply a set of textures and a Shader Pipeline, that, at a high-level, describes how something looks in the Engine. To create a Material, we should use the "Materials" window:
 
 ![image](https://github.com/user-attachments/assets/0ccd4dbe-a112-4966-baa1-c5b9130297fa)
 
-To create your Material, type the desired name into the box labelled "New blank material", and hit `Create`:
-
-![image](https://github.com/user-attachments/assets/ecfc9b7c-fecf-4a25-b428-0c03c309e8b9)
-
-Select your new Material from the "Loaded Materials" list:
+To create your Material, type the desired name into the box labelled "New blank material", and hit `Create`. Then, select your new Material from the "Loaded Materials" list.
 
 ![image](https://github.com/user-attachments/assets/7b04435f-e8a4-42ff-9a3b-f8b7464efdec)
 
-Uh oh! Looks like the Material Editor has assigned an invalid default texture. Instead of `textures/materials/plastic.jpg`, it has assigned `textures/materials/plastic.png`. To fix this, scroll down to the "Color Map" input box, and change the value to the correct version. Then, scroll to the bottom, and hit `Save changes`:
+Uh oh! Looks like the Material Editor has assigned an invalid default texture. Instead of `textures/materials/plastic.jpg`, it has assigned `textures/materials/plastic.png`. To fix this, scroll down to the "Color Map" input box, and change the value to the correct version. Then, scroll to the bottom, and `Save changes`:
 
 ![image](https://github.com/user-attachments/assets/8c498714-0b1d-4043-af6b-8ec822f72585)
 
@@ -124,9 +114,9 @@ Now, if you scroll back up to the preview, you will see a colored cube:
 
 ![image](https://github.com/user-attachments/assets/be40ba0c-a41f-4dd2-80fb-4fc2eef9a6a3)
 
-At this point, we have a valid Material, but hold on, what if we want to actually display it in the world? To do this, expand the Editor window:
+At this point, we have a valid Material, but hold on, what if we want to actually display it in the world? To do this, expand the Explorer window:
 
-![image](https://github.com/user-attachments/assets/804bfa9b-979d-4ede-9689-8e83cf0d0dd0)
+<img width="344" height="487" alt="image" src="https://github.com/user-attachments/assets/b87d80cd-7d09-40aa-b3cf-c06eb0d586e5" />
 
 Then, click on the `+` next to the `Workspace` item:
 
@@ -136,11 +126,9 @@ From the new menu, select `Mesh` at the very top:
 
 ![image](https://github.com/user-attachments/assets/ffa1b33d-a4b6-40cd-909c-ffc6da7dd490)
 
-Then, in the Properties section, scroll down to `Material` and enter the name of our Material:
+Then, in the Properties section, scroll down to `Material` and use the `...` dropdown to select your material from the list:
 
-![image](https://github.com/user-attachments/assets/7306a02c-90e1-4a2e-9022-c58c2c2ad227)
-
-
+<img width="344" height="243" alt="image" src="https://github.com/user-attachments/assets/0a040798-cb54-4694-bde2-7b89d2db3bfb" />
 
 ![image](https://github.com/user-attachments/assets/e6414354-ccf0-4820-8cf2-150180db1548)
 
