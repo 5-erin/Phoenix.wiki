@@ -5,29 +5,29 @@ From here on out, a "Shader Pipeline" will simply refer to a linking of 2 or 3 s
 
 In order to create a new Pipeline, open the "Shaders" tool in your "Tools" tab:
 
-<img width="598" height="188" alt="image" src="https://github.com/user-attachments/assets/69f2411b-7c23-4c2c-9e8f-e33d041c8c8b" />
+<img alt="Tools tab" src="https://github.com/user-attachments/assets/69f2411b-7c23-4c2c-9e8f-e33d041c8c8b" />
 
 <br>
 
-<img width="490" height="318" alt="image" src="https://github.com/user-attachments/assets/a1aa59a4-5d52-46d5-95f3-34b68ec8f50e" />
+<img alt="Shaders tool" src="https://github.com/user-attachments/assets/a1aa59a4-5d52-46d5-95f3-34b68ec8f50e" />
 
 Enter a memorable name into the "New Blank Pipeline" entry box, and hit "Create":
 
-![image](https://github.com/user-attachments/assets/1bdad160-91c0-45a5-bb1d-497afd169f2a)
+![Creating a new shader](https://github.com/user-attachments/assets/1bdad160-91c0-45a5-bb1d-497afd169f2a)
 
 Select your new Pipeline from the list, and you will be presented with the following set of options:
 
-![image](https://github.com/user-attachments/assets/79c9c006-b939-4880-8914-0fc6af94ae0f)
+![Default shader configuration](https://github.com/user-attachments/assets/79c9c006-b939-4880-8914-0fc6af94ae0f)
 
 ## The Shader Code
 
 First, let's write some Vertex Shader code. Before that, we need to create a new vertex shader. Click on the `Scripts` tab in the Explorer window on the right of your screen:
 
-<img width="345" height="497" alt="image" src="https://github.com/user-attachments/assets/cd405a06-64ef-4eac-98f7-dffc986a6c73" />
+<img alt="Scripts tab" src="https://github.com/user-attachments/assets/cd405a06-64ef-4eac-98f7-dffc986a6c73" />
 
 Right-click on the empty space, and click "Focus parent". Then, create your vertex and fragment shaders files in the `shaders` directory, I will name mine `awesome.vert` and `awesome.frag` respectively:
 
-<img width="345" height="497" alt="image" src="https://github.com/user-attachments/assets/0aa5f8cb-cb4f-4237-ba64-72ef1411962a" />
+<img alt="Shader files" src="https://github.com/user-attachments/assets/0aa5f8cb-cb4f-4237-ba64-72ef1411962a" />
 
 Double-click your vertex shader file to open it in the built-in Text Editor, and copy the following code into the window:
 
@@ -51,7 +51,7 @@ void main()
 }
 ```
 
-<img width="685" height="743" alt="image" src="https://github.com/user-attachments/assets/e8972203-4a98-412e-bfc8-84c55c671f00" />
+<img alt="Vertex shader code" src="https://github.com/user-attachments/assets/e8972203-4a98-412e-bfc8-84c55c671f00" />
 
 Now, double-click your fragment shader and copy the following code into it:
 
@@ -69,71 +69,70 @@ void main()
 }
 ```
 
-<img width="685" height="743" alt="image" src="https://github.com/user-attachments/assets/b14f31ba-296a-47be-ad7d-eadd83100610" />
+<img alt="Fragment shader code" src="https://github.com/user-attachments/assets/b14f31ba-296a-47be-ad7d-eadd83100610" />
 
 Go back to the Shader Pipelines widget, and hit the `...` button next to the Vertex Shader hyperlink:
 
-![image](https://github.com/user-attachments/assets/b3901146-3ac8-4a18-8bb0-8eb597912fae)
+![Select file](https://github.com/user-attachments/assets/b3901146-3ac8-4a18-8bb0-8eb597912fae)
 
 In the opened Dialog, find and select your newly-created Vertex Shader. Do the same for the fragment shader:
 
-<img width="396" height="740" alt="image" src="https://github.com/user-attachments/assets/2d386637-2aec-478a-b159-9de63581b5cf" />
+<img alt="Shader configuration" src="https://github.com/user-attachments/assets/2d386637-2aec-478a-b159-9de63581b5cf" />
 
 Then, scroll to the bottom of the Shader Pipelines widget, and `Save & Reload`.
 
 ## The Material
 A Material is simply a set of textures and a Shader Pipeline, that, at a high-level, describes how something looks in the Engine. To create a Material, we should use the "Materials" window:
 
-![image](https://github.com/user-attachments/assets/0ccd4dbe-a112-4966-baa1-c5b9130297fa)
+![Materials tool](https://github.com/user-attachments/assets/0ccd4dbe-a112-4966-baa1-c5b9130297fa)
 
 To create your Material, type the desired name into the box labelled "New blank material", and hit `Create`. Then, select your new Material from the "Loaded Materials" list.
 
-![image](https://github.com/user-attachments/assets/7b04435f-e8a4-42ff-9a3b-f8b7464efdec)
+![Material configuration with purple-and-black checkerboard cube](https://github.com/user-attachments/assets/7b04435f-e8a4-42ff-9a3b-f8b7464efdec)
 
 Uh oh! Looks like the Material Editor has assigned an invalid default texture. Instead of `textures/materials/plastic.jpg`, it has assigned `textures/materials/plastic.png`. To fix this, scroll down to the "Color Map" input box, and change the value to the correct version. Then, scroll to the bottom, and `Save changes`:
 
-![image](https://github.com/user-attachments/assets/8c498714-0b1d-4043-af6b-8ec822f72585)
+![Change file](https://github.com/user-attachments/assets/8c498714-0b1d-4043-af6b-8ec822f72585)
 
 <hr>
 
-![image](https://github.com/user-attachments/assets/7df7b555-f5ea-4af1-9279-61dea4b0e41f)
+![Save changes](https://github.com/user-attachments/assets/7df7b555-f5ea-4af1-9279-61dea4b0e41f)
 
 <hr>
 
-![image](https://github.com/user-attachments/assets/659d96a9-9337-4dec-8e61-14da64088a2a)
+![Fixed cube view, no checkerboard](https://github.com/user-attachments/assets/659d96a9-9337-4dec-8e61-14da64088a2a)
 
 Now it looks like the default `plastic` material, but we want to apply a custom shader to it.
 
 Scroll back up to the `Shader` input box, and enter in the file name of your shader, without the extension:
 
-![image](https://github.com/user-attachments/assets/a00c40d6-3b18-4332-9fb7-7279fffdc90b)
+![Changing shader](https://github.com/user-attachments/assets/a00c40d6-3b18-4332-9fb7-7279fffdc90b)
 
 Then, hit `Save changes` again.
 
 Now, if you scroll back up to the preview, you will see a colored cube:
 
-![image](https://github.com/user-attachments/assets/be40ba0c-a41f-4dd2-80fb-4fc2eef9a6a3)
+![Colored cube](https://github.com/user-attachments/assets/be40ba0c-a41f-4dd2-80fb-4fc2eef9a6a3)
 
 At this point, we have a valid Material, but hold on, what if we want to actually display it in the world? To do this, expand the Explorer window:
 
-<img width="344" height="487" alt="image" src="https://github.com/user-attachments/assets/b87d80cd-7d09-40aa-b3cf-c06eb0d586e5" />
+<img alt="Explorer tool" src="https://github.com/user-attachments/assets/b87d80cd-7d09-40aa-b3cf-c06eb0d586e5" />
 
 Then, click on the `+` next to the `Workspace` item:
 
-![image](https://github.com/user-attachments/assets/b30cd8aa-2334-4da9-ab29-abcea737122f)
+![Inserting object into Workspace](https://github.com/user-attachments/assets/b30cd8aa-2334-4da9-ab29-abcea737122f)
 
 From the new menu, select `Mesh` at the very top:
 
-![image](https://github.com/user-attachments/assets/ffa1b33d-a4b6-40cd-909c-ffc6da7dd490)
+![Selecting Mesh as inserted object](https://github.com/user-attachments/assets/ffa1b33d-a4b6-40cd-909c-ffc6da7dd490)
 
 Then, in the Properties section, scroll down to `Material` and use the `...` dropdown to select your material from the list:
 
-<img width="344" height="243" alt="image" src="https://github.com/user-attachments/assets/0a040798-cb54-4694-bde2-7b89d2db3bfb" />
+<img alt="Material selector" src="https://github.com/user-attachments/assets/0a040798-cb54-4694-bde2-7b89d2db3bfb" />
 
-![image](https://github.com/user-attachments/assets/e6414354-ccf0-4820-8cf2-150180db1548)
+![Colored cube in world](https://github.com/user-attachments/assets/e6414354-ccf0-4820-8cf2-150180db1548)
 
-![image](https://github.com/user-attachments/assets/b143bd55-7461-4047-a1af-2c4268d8ba51)
-
+![Colored cube in world, different angle](https://github.com/user-attachments/assets/b143bd55-7461-4047-a1af-2c4268d8ba51)
 
 That concludes this tutorial.
 
