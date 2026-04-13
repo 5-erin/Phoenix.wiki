@@ -234,7 +234,7 @@
 |Vector3|`vector`|7|
 |Matrix|The `Matrix` datatype|8|
 |GameObject|The `GameObject` datatype|9|
-|Function|A function, equivalent to `(...unknown) -> (...unknown)|10|
+|Function|A function, equivalent to `(...unknown) -> (...unknown)`|10|
 |Array|Equivalent to `{ unknown }`. An Array of anything|11|
 |Map|Equivalent to `{ [unknown]: unknown }`|12|
 |EventSignal|The `EventSignal` datatype|13|
