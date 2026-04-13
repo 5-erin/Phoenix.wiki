@@ -163,6 +163,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 
 ### `Enum`
 * Contains enumerations
+* See the Enums page for details
 ### `debug`
 * Extensions to the standard Luau `debug` library are documented below
 #### `debug.breakpoint((Line: number): number)) & (() -> ()`
@@ -184,6 +185,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Returns whether the specified Path refers to a directory
 #### `fs.isfile(string): boolean`
 * Returns whether the specified Path refers to a file
+#### `fs.lastwritten(Path: string): number`
+* Returns the timestamp for when the file was last modified, in seconds since epoch
 #### `fs.listdir(Path: string, Filter: ('a' | 'f' | 'd')? [ 'a' ]): { [string]: 'f' | 'd' }`
 * Returns a table of all the entries in the specified directory
 * The keys of the table is the path of the entry, while the values are the type of the entry
@@ -379,6 +382,11 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Decodes the JSON string and returns it as a value
 ### `task`
 * Scheduling of tasks (coroutines or functions)
+#### task._pfork<T...>(fn: (T...) -> (), T...) -> boolean* Obtuse rubber goose
+* Re-executes a copy of the script from the beginning in Parallel, then calls the global function given to it, passing arguments
+* Returns `true` if this is parallel execution, or `false` if this is the serial execution
+* In the parallel execution, the script cannot yield
+* Using this API will likely result in a crash or memory corruption, as no thread synchronization is used
 #### `task.defer<A...>(Task: ((A...) -> ()) | thread, A...): `
 * Schedules the given function or coroutine to be resumed at the next scheduler step
 #### `task.delay<A...>(Delay: number, Task: ((A...) -> ()) | thread, A...): `
