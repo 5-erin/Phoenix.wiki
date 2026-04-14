@@ -52,13 +52,13 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 
 ### Methods:
-* `GetMeshData(string) : { Vertices: { { Position: vector, Normal: vector, Paint: { number }, UV: vector } }, Indices: { number } }`: Returns the provided mesh data associated with the provided path
+* `GetMeshData(string) : MeshAssetData`: Returns the provided mesh data associated with the provided path
 * `ImportModel(string) : GameObject & Model`: Imports the glTF 2.0 model at the provided path and returns it as a `Model` GameObject
 * `LoadScene(string) : ({ GameObject }?, string)`: Loads `GameObject`s from the scene file at the provided path, returning a list of the root objects or `nil` and an error message upon failure
 * `QueueLoadTexture(string, boolean, boolean) : ()`: Queues a texture to be loaded
 * `SaveMesh(string, string) : ()`: Saves the mesh data at the provided path to a file
 * `SaveScene(self, RootNodes: { GameObject }, Path: string) : (boolean, string?)`: Saves the list of `GameObject`s to the provided path, returning whether the operation succeeded
-* `SetMeshData(self, Id: string, MeshData: { Vertices: { { Position: vector, Normal: vector, Paint: { number }, UV: vector } }, Indices: { number } }) : ()`: Associates the provided mesh data with the provided path
+* `SetMeshData(self, Id: string, MeshData: MeshAssetData) : ()`: Associates the provided mesh data with the provided path
 * `UnloadMaterial(string) : ()`: Removes the given Material path from the Engine's cache
 * `UnloadMesh(string) : ()`: Removes the given Mesh path from the Engine's cache
 * `UnloadTexture(string) : ()`: Removes the given texture from the Engine's cache, forcing it to be reloaded upon next use
