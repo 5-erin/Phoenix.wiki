@@ -382,11 +382,13 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Decodes the JSON string and returns it as a value
 ### `task`
 * Scheduling of tasks (coroutines or functions)
-#### task._pfork<T...>(fn: (T...) -> (), T...) -> boolean* Obtuse rubber goose
+#### task._pfork<A..., R...>(fn: (A...) -> (R...), callback: ((R...) -> ())?, A...) -> boolean* Obtuse rubber goose
 * Re-executes a copy of the script from the beginning in Parallel, then calls the global function given to it, passing arguments
 * Returns `true` if this is parallel execution, or `false` if this is the serial execution
 * In the parallel execution, the script cannot yield
 * Using this API will likely result in a crash or memory corruption, as no thread synchronization is used
+* After the function has run, the callback will be invoked with the return values
+* Callback can be omitted by providing `nil`
 #### `task.defer<A...>(Task: ((A...) -> ()) | thread, A...): `
 * Schedules the given function or coroutine to be resumed at the next scheduler step
 #### `task.delay<A...>(Delay: number, Task: ((A...) -> ()) | thread, A...): `
