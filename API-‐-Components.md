@@ -58,7 +58,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `QueueLoadTexture(string, boolean, boolean) : ()`: Queues a texture to be loaded
 * `SaveMesh(string, string) : ()`: Saves the mesh data at the provided path to a file
 * `SaveScene(self, RootNodes: { GameObject }, Path: string) : (boolean, string?)`: Saves the list of `GameObject`s to the provided path, returning whether the operation succeeded
-* `SetMeshData(self, Id: string, MeshData: MeshAssetData) : ()`: Associates the provided mesh data with the provided path
+* `SetMeshData(self, Id: string, MeshData: MeshAssetData | buffer) : ()`: Associates the provided mesh data with the provided path
 * `UnloadMaterial(string) : ()`: Removes the given Material path from the Engine's cache
 * `UnloadMesh(string) : ()`: Removes the given Mesh path from the Engine's cache
 * `UnloadTexture(string) : ()`: Removes the given texture from the Engine's cache, forcing it to be reloaded upon next use

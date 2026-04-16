@@ -229,19 +229,20 @@
 |Integer|A whole number. Will be represented as `number` to Scripts|2|
 |Double|The `number` type|3|
 |String|`string`|4|
-|Color|The `Color` datatype|5|
-|Vector2|A `vector` with `0` as the Z-component|6|
-|Vector3|`vector`|7|
-|Matrix|The `Matrix` datatype|8|
-|GameObject|The `GameObject` datatype|9|
-|Function|A function, equivalent to `(...unknown) -> (...unknown)`|10|
-|Array|Equivalent to `{ unknown }`. An Array of anything|11|
-|Map|Equivalent to `{ [unknown]: unknown }`|12|
-|EventSignal|The `EventSignal` datatype|13|
-|InputEvent|A union of `KeyInputEvent`, `MouseInputEvent` and `ScrollInputEvent`|14|
-|NumberGradient|Number gradient (not implemented)|15|
-|VectorGradient|Vector3 gradient (not implemented)|16|
-|ColorGradient|Color gradient (not implemented)|17|
+|Buffer|Luau `buffer`s|5|
+|Color|The `Color` datatype|6|
+|Vector2|A `vector` with `0` as the Z-component|7|
+|Vector3|`vector`|8|
+|Matrix|The `Matrix` datatype|9|
+|GameObject|The `GameObject` datatype|10|
+|Function|A function, equivalent to `(...unknown) -> (...unknown)`|11|
+|Array|Equivalent to `{ unknown }`. An Array of anything|12|
+|Map|Equivalent to `{ [unknown]: unknown }`|13|
+|EventSignal|The `EventSignal` datatype|14|
+|InputEvent|A union of `KeyInputEvent`, `MouseInputEvent` and `ScrollInputEvent`|15|
+|NumberGradient|Number gradient (not implemented)|16|
+|VectorGradient|Vector3 gradient (not implemented)|17|
+|ColorGradient|Color gradient (not implemented)|18|
 |Null|`nil`|64|
 |Any|Equivalent to `unknown`. Can be any type|128|
 
