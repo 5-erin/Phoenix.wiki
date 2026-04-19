@@ -185,6 +185,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Returns whether the specified Path refers to a directory
 #### `fs.isfile(string): boolean`
 * Returns whether the specified Path refers to a file
+#### `fs.issymlink(Path: string): boolean`
+* Returns whether the node at the specified path is a symbolic link
 #### `fs.lastwritten(Path: string): number`
 * Returns the timestamp for when the file was last modified, in seconds since epoch
 #### `fs.listdir(Path: string, Filter: ('a' | 'f' | 'd')? [ 'a' ]): { [string]: 'f' | 'd' }`
@@ -221,6 +223,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 #### fs.resolvepathabsolute(Path: string) -> string* Same as`fs.resolvepath`, however converts path in the CWD-relative form (`./path`) to be absolute (relative to system root directory)
 #### `fs.setunqualifiedroot(Alias: string): `
 * Changes the meaning of non-qualified paths (e.g.: not beginning with `.` or `C:` etc) to act as aliases to the given path + `resources/` instead of referring to the CWD
+#### `fs.symlink(Path: string, Target: string): `
+* Creates a symlink at `Path` referring to `Target`
 #### `fs.watch(Path: string, Callback: (Path: string, Event: EnumFileSystemEvent) -> ()): () -> ()`
 * Watch a file or directory for changes
 * Returns a function that, when called, disconnects the listener
