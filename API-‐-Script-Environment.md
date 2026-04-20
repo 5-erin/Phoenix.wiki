@@ -211,6 +211,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 #### `fs.read(Path: string): string?, string?`
 * Reads the file at the given address, and returns the contents
 * If the file could not be read, returns `nil` and an error message
+#### `fs.readsymlink(Path: string): string`
+* Returns what the target of the symlink at the given path is
 #### `fs.remove(Path: string): `
 * Removes everything at the given path
 * Throws an error upon failure
