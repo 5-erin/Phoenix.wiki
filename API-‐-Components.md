@@ -186,11 +186,11 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * World lighting and ambiance
 
 ### Properties:
-* `AmbientLight: Color`: Base environment ambient light color (Uniform: `LightAmbient`)
-* `Fog: boolean`: Fog enablement (Uniform: `Fog`)
-* `FogColor: Color`: Color of the fog (Uniform: `FogColor`)
-* `GammaCorrection: number`: Post-processor gamma correction amount (Uniform: `Gamma`)
-* `PostProcess: boolean`: Post-processor enablement (Uniform: `PostFxEnabled`)
+* `AmbientLight: Color`: Base environment ambient light color (Uniform: `Phoenix_LightAmbient`)
+* `Fog: boolean`: Fog enablement (Uniform: `Phoenix_Fog`)
+* `FogColor: Color`: Color of the fog (Uniform: `Phoenix_FogColor`)
+* `GammaCorrection: number`: Post-processor gamma correction amount (Uniform: `Phoenix_Gamma`)
+* `PostProcess: boolean`: Post-processor enablement (Uniform: `Phoenix_PostFxEnabled`)
 
 ## `History`
 
