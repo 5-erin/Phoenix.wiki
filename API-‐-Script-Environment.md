@@ -181,6 +181,9 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Defines an alias for the filesystem, such that `@<Alias>/` refers to `<For>/` to the Engine
 #### `fs.execute(Command: string): string`
 * Executes a shell command
+#### `fs.home(): string?`
+* Fetches the user's 'home' or profile directory
+* Returns the Current Working Directory if it cannot be determined
 #### `fs.isdirectory(string): boolean`
 * Returns whether the specified Path refers to a directory
 #### `fs.isfile(string): boolean`
