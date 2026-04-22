@@ -181,7 +181,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Defines an alias for the filesystem, such that `@<Alias>/` refers to `<For>/` to the Engine
 #### `fs.execute(Command: string): string`
 * Executes a shell command
-#### `fs.home(): string?`
+#### `fs.home(): string`
 * Fetches the user's 'home' or profile directory
 * Returns the Current Working Directory if it cannot be determined
 #### `fs.isdirectory(string): boolean`
@@ -228,6 +228,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 #### fs.resolvepathabsolute(Path: string) -> string* Same as`fs.resolvepath`, however converts path in the CWD-relative form (`./path`) to be absolute (relative to system root directory)
 #### `fs.setunqualifiedroot(Alias: string): `
 * Changes the meaning of non-qualified paths (e.g.: not beginning with `.` or `C:` etc) to act as aliases to the given path + `resources/` instead of referring to the CWD
+* The default is `./`
 #### `fs.symlink(Path: string, Target: string): `
 * Creates a symlink at `Path` referring to `Target`
 #### `fs.watch(Path: string, Callback: (Path: string, Event: EnumFileSystemEvent) -> ()): () -> ()`
@@ -376,6 +377,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Similar to `imgui.textlink`, however, will open the given URL upon being clicked
 * `Url` will be `Text` if not provided
 * `ImGui::TextLinkOpenUrl`
+#### `imgui.windowappearing(): boolean`
+* `ImGui::WindowAppearing`
 #### `imgui.windowhovered(Flags: string? [ nil ]): boolean`
 * `ImGui::IsWindowHovered`
 #### `imgui.windowposition(): vector`
