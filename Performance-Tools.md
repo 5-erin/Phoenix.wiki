@@ -57,4 +57,4 @@ Additionally, assuming you have compiled the Tracy profiler in the manner the `R
 
 ![image](https://github.com/user-attachments/assets/9b9b6819-819b-4250-a8d4-46978143e68a)
 
-Tracy may be launched at start-up by providing the command-line argument `-tracyim`.
+Tracy may be launched at start-up by providing the command-line argument `--tracy`.
