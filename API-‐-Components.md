@@ -26,7 +26,6 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `GetTags() : { string }`: Returns a list of all tags the Object has
 * `HasComponent(keyof<Creatables>) : (boolean)`: Returns whether or not the Object has the given Component
 * `HasTag(string) : (boolean)`: Returns whether or not the Object has the given `Collections` tag
-* `MergeWith(GameObject) : ()`: Merges the Objects together, replacing descendants with the same name
 * `RemoveComponent(keyof<Creatables>) : ()`: Removes the specified Component from the Object. Will error if does not have it (use `:HasComponent` to check beforehand)
 * `RemoveTag(string) : ()`: Removes the given `Collections` tag from the Object. Has no effect if the Object does not have the tag
 
