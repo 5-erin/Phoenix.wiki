@@ -178,6 +178,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 ### Properties:
 * `read BoundDataModel: GameObject `: The DataModel object that is currently bound
 * `read CommitHash: string `: The Git commit that was used to produce this Engine build
+* `read CommitTag: string `: The relationship between the Engine's commit at the nearest Release tag
 * `read Framerate: number `: The Engine's current framerate
 * `FramerateCap: number`: The maximum framerate the Engine will reach before attempting to self-limit
 * `read IsHeadless: boolean `: Whether the Engine is currently running in headless mode
