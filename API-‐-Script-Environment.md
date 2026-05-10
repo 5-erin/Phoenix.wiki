@@ -59,26 +59,24 @@ Additional types with methods and properties
 
 * A 4x4 transformation matrix
 * This datatype is not hash consed! Two separate value-identical matrices are not `rawequal` and will not behave as expected when used as table keys
-#### `Matrix.fromAngles(X: number, Y: number, Z: number): Matrix`
-#### `Matrix.fromAngles(Angles: vector): Matrix`
-* Alias of `.fromEulerAnglesYXZ`
-#### `Matrix.fromEulerAnglesXYZ(X: number, Y: number, Z: number): Matrix`
-#### `Matrix.fromEulerAnglesXYZ(Angles: vector): Matrix`
-* Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order X-Y-Z
-#### `Matrix.fromEulerAnglesYXZ(X: number, Y: number, Z: number): Matrix`
-#### `Matrix.fromEulerAnglesYXZ(Angles: vector): Matrix`
-* Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order Y-X-Z
-#### `Matrix.fromTranslation(Position: vector): Matrix`
-#### `Matrix.fromTranslation(X: number, Y: number, Z: number): Matrix`
-* Creates a Matrix which has been translated to the given coordinates (specified as either a `vector` or the individual X, Y, and Z components)
 #### `Matrix.identity: Matrix`
 * An identity matrix, the same value as what gets returned with `.new()` with no arguments
 #### `Matrix.lookAt(Eye: vector, Target: vector): Matrix`
 * Creates a Matrix at position `Eye` oriented such that the `.Forward` vector moves toward `Target`
 #### `Matrix.new(): Matrix`
-#### `Matrix.new(X: number, Y: number, Z: number): Matrix`
-#### `Matrix.new(Position: vector): Matrix`
-* Creates a new identity matrix when given no arguments, or a translated matrix otherwise (like `.fromTranslation`)
+* Returns a new identity matrix
+#### `Matrix.rotated(X: number, Y: number, Z: number): Matrix`
+#### `Matrix.rotated(Angles: vector): Matrix`
+* Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order Y-X-Z
+#### `Matrix.rotatedXYZ(X: number, Y: number, Z: number): Matrix`
+#### `Matrix.rotatedXYZ(Angles: vector): Matrix`
+* Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order X-Y-Z
+#### `Matrix.rotatedYXZ(X: number, Y: number, Z: number): Matrix`
+#### `Matrix.rotatedYXZ(Angles: vector): Matrix`
+* Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order Y-X-Z
+#### `Matrix.translated(Position: vector): Matrix`
+#### `Matrix.translated(X: number, Y: number, Z: number): Matrix`
+* Creates a Matrix which has been translated to the given coordinates (specified as either a `vector` or the individual X, Y, and Z components)
 #### `ExtractAngles(): vector`
 * Extracts the orientation of the Matrix as euler angles in the YXZ rotation order
 
@@ -234,7 +232,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 #### `fs.watch(Path: string, Callback: (Path: string, Event: EnumFileSystemEvent) -> ()): () -> ()`
 * Watch a file or directory for changes
 * Returns a function that, when called, disconnects the listener
-#### `fs.write(Path: string, Contents: string, CreateDirectories: boolean? [ false ]): `
+#### `fs.write(Path: string, Contents: string | buffer, CreateDirectories: boolean? [ false ]): `
 * Overwrites/creates the file at `Path` with the provided `Contents`
 * Throws an error upon failure
 * If `CreateDirectories` is `true`, will automatically create missing intermediate directories to the file
@@ -420,9 +418,9 @@ Additional global variables
 * A non-unique identifier for the current Luau VM
 #### `appendlog<T...>(...: T...): ()`
 * Same as `print`, but does not prefix the log message with `[INFO]`
-#### `game: GameObject & DataModel`
+#### `game: GameObject & EcDataModel`
 * The GameObject acting as the Data Model of the Engine
 #### `warn<T...>(...: T...): ()`
 * Same as `print`, except generates a Warning message
-#### `workspace: GameObject & Workspace`
+#### `workspace: GameObject & EcWorkspace`
 * Shorthand for `game.Workspace`

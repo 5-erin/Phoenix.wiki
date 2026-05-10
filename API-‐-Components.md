@@ -59,7 +59,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Animating: boolean`: Whether the `Animator` will step its animations
 
 ### Methods:
-* `LoadAnimation (AnimationAsset) : AnimationState`: Load an animation asset into the `Animator` to prepare it for playback
+* `LoadAnimation (EcAnimationAsset) : EcAnimationState`: Load an animation asset into the `Animator` to prepare it for playback
 
 ## `AssetManager`
 
@@ -68,7 +68,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Methods:
 * `GetMeshData(string) : MeshAssetData`: Returns the provided mesh data associated with the provided path
-* `ImportModel(string) : GameObject & Model`: Imports the glTF 2.0 model at the provided path and returns it as a `Model` GameObject
+* `ImportModel(string) : GameObject & EcModel`: Imports the glTF 2.0 model at the provided path and returns it as a `Model` GameObject
 * `LoadScene(string) : ({ GameObject }?, string)`: Loads `GameObject`s from the scene file at the provided path, returning a list of the root objects or `nil` and an error message upon failure
 * `QueueLoadTexture(string, boolean, boolean) : ()`: Queues a texture to be loaded
 * `SaveMesh(string, string) : ()`: Saves the mesh data at the provided path to a file
@@ -122,9 +122,11 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Methods:
 * `BindToClose(self, Callback: () -> ()) : ()`: Sets a callback that is invoked when the datamodel is being destroyed. May only be called once. Callback cannot yield
+* `Close(number?) : ()`: Closes the application with the specified exit code integer or 0
 * `GetService<T>(self, Service: keyof<Services> & T) : GameObject & index<Services, T>`: Gets the Object representing the specified Service. If it does not exist yet in the Data Model, it is created
 
 ### Events:
+* `Closing()`: This event fires when the datamodel is closing. Do not yield within the callback as the thread may never be resumed again
 * `OnFrameBegin(number)`: Fires at the beginning of a frame, passing in the time elapsed since the last frame (delta time)
 
 ## `DeveloperTools`
@@ -186,13 +188,9 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `read Version: string `: The version of the Engine build
 
 ### Methods:
-* `BindDataModel( GameObject & DataModel ) : ()`: Switches Data Models to the specified Object
-* `CloseVM(string) : ()`: Closes the specified Luau VM, releasing its resources
-* `CreateVM(string) : ()`: Creates a new Luau VM with the given name. The `workspace` and `game` globals of the VM are taken from the currently-bound DataModel
-* `Exit(number?) : ()`: Shuts down the Engine and exits the process with the specified Exit Code (or 0 by default)
+* `BindDataModel( GameObject & EcDataModel ) : ()`: Switches Data Models to the specified Object
 * `GetCliArguments() : { string }`: Returns the list of launch arguments given to the Engine. The first item is always a path to the Engine executable
 * `GetConfigValue(self, Key: string) : (JsonSerializable)`: Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
-* `RunInVM(string, string, string?) : (boolean, string?)`: Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
 * `SaveConfig() : (boolean, string)`: Saves the Engine's current configuration state to the configuration file (`phoenix.conf`)
 * `SetConfigValue(self, Key: string, Value: JsonSerializable) : ()`: Sets `Key` to `Value` in the Engine's loaded configuration without saving it to file
 * `ShowMessageBox(self, Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?) : (number)`: Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
@@ -367,6 +365,17 @@ No members defined
 * `PhysicsRotations: boolean`: Whether the Physics engine will apply angular impulses to rotate the object on collisions. Prefer to keep this at `false` as the simulation is not very precise
 * `Restitution: number`: Restitution
 
+## `ScriptEngine`
+
+* Managing Luau
+
+
+### Methods:
+* `CloseVM(string) : ()`: Closes the specified Luau VM, releasing its resources
+* `CompileToBytecode(string) : (buffer)`: Compiles the given Luau source code to Luau bytecode
+* `CreateVM(string) : ()`: Creates a new Luau VM with the given name. The `workspace` and `game` globals of the VM are taken from the currently-bound DataModel
+* `RunInVM(string, string, string?) : (boolean, string?)`: Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
+
 ## `Sound`
 
 * A sound
@@ -464,11 +473,11 @@ No members defined
 * If this is `Destroy`'d, the application closes
 
 ### Properties:
-* `SceneCamera: GameObject & Camera & Transform`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin
+* `SceneCamera: GameObject & EcCamera & EcTransform`: The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin
 
 ### Methods:
-* `GetObjectsInAabb (Position: vector, Size: vector, IgnoreList: { GameObject }?) : { GameObject & RigidBody & Transform }`: Get a list of Objects whose bounds are within the AABB
-* `Raycast (Origin: vector, CastVector: vector, FilterList: { GameObject }?, FilterIsIgnoreList: boolean?) : { Object: GameObject & RigidBody & Transform, Position: vector, Normal: vector }?`: Cast a ray. This currently treats collisions as Axis-Aligned Bounding Boxes!
+* `GetObjectsInAabb (Position: vector, Size: vector, IgnoreList: { GameObject }?) : { GameObject & EcRigidBody & EcTransform }`: Get a list of Objects whose bounds are within the AABB
+* `Raycast (Origin: vector, CastVector: vector, FilterList: { GameObject }?, FilterIsIgnoreList: boolean?) : { Object: GameObject & EcRigidBody & EcTransform, Position: vector, Normal: vector }?`: Cast a ray. This currently treats collisions as Axis-Aligned Bounding Boxes!
 * `ScreenPointToVector(vector, number?) : (vector)`: Converts the provided screen coordinates to a world-space direction. `Length` is optional and `1.0` by default
 * `WorldToScreenPoint(vector) : (vector, number)`: Converts the provided world coordinate (`vector`) into its location in screen-space pixel coordinates, additionally returning the depth
 
