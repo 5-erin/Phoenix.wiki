@@ -205,6 +205,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `FogColor: Color`: Color of the fog (Uniform: `Phoenix_FogColor`)
 * `GammaCorrection: number`: Post-processor gamma correction amount (Uniform: `Phoenix_Gamma`)
 * `PostProcess: boolean`: Post-processor enablement (Uniform: `Phoenix_PostFxEnabled`)
+* `Skybox: string`: The skybox asset. May either be a path directly to an equirectangular panorama image, or a directory containing `[right/left/top/bottom/front/back].jpg` (cubemap). Will error when attempting to assign an invalid path. Cubemap directory paths must contain '`Sky`' (case-sensitive) somewhere in them :)
 
 ## `History`
 
@@ -302,6 +303,9 @@ No members defined
 * `Gravity: vector`: The gravitational field strength
 * `Simulating: boolean`: Whether the Physics simulation is running. IMPORTANT: The Editor sets this value to `true` and `false` when starting/stopping playtests
 * `Timescale: number`: Slow-down or speed-up the simulation by changing this value from `1`
+
+### Methods:
+* `SetSimulationForcePaused(boolean) : ()`: If passed `true`, forces the simulation to be paused, regardless of the value of `.Simulating`
 
 ## `PlayerInput`
 
