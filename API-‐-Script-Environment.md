@@ -294,7 +294,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
 #### `imgui.focuskeyboardhere(Offset: number?): `
 * `ImGui::SetKeyboardFocusHere`
-#### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ], DoBilinearSmoothing: boolean? [ true ]): `
+#### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ], LinearlySmooth: boolean? [ true ]): `
 * `ImGui::Image`
 #### `imgui.imagebutton(Name: string, Image: string, Size: vector?): boolean`
 * `ImGui::ImageButton`
@@ -327,6 +327,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `Color` is an array with 4 numbers representing R, G, B, and A
 #### `imgui.sameline(): `
 * `ImGui::SameLine`
+#### `imgui.scalefactor(): number`
+* UI scale factor
 #### `imgui.scrollherey(): `
 * `ImGui::SetScrollHereY`
 #### `imgui.separator(): `

@@ -70,7 +70,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `GetMeshData(string) : MeshAssetData`: Returns the provided mesh data associated with the provided path
 * `ImportModel(string) : GameObject & EcModel`: Imports the glTF 2.0 model at the provided path and returns it as a `Model` GameObject
 * `LoadScene(string) : ({ GameObject }?, string)`: Loads `GameObject`s from the scene file at the provided path, returning a list of the root objects or `nil` and an error message upon failure
-* `QueueLoadTexture(string, boolean, boolean) : ()`: Queues a texture to be loaded
+* `QueueLoadTexture(string, boolean?) : ()`: Queues a texture to be preloaded
 * `SaveMesh(string, string) : ()`: Saves the mesh data at the provided path to a file
 * `SaveScene(self, RootNodes: { GameObject }, Path: string) : (boolean, string?)`: Saves the list of `GameObject`s to the provided path, returning whether the operation succeeded
 * `SetMeshData(self, Id: string, MeshData: MeshAssetData | buffer) : ()`: Associates the provided mesh data with the provided path
@@ -285,10 +285,10 @@ No members defined
 * An emitter of 2D particles
 
 ### Properties:
-* `BilinearFiltering: boolean`: Whether the particle image is smoothened
 * `Emitting: boolean`: Whether the emitter should emit new particles
 * `Image: string`: The path to the image to use for the particles
 * `Lifetime: vector`: The X and Y components act as a range of how long any particle can last, in seconds
+* `LinearlySmoothened: boolean`: Whether the particle image is smoothened
 * `ParticlesAreAttached: boolean`: Whether the particles are attached to and move with the emitter
 * `Rate: number`: An integer indicating how many particles should be emitted per second (must be above or equal to `0`)
 
@@ -349,7 +349,7 @@ No members defined
 * `VSync: boolean`: Whether Vertical Synchronization is enabled
 
 ### Methods:
-* `SetShaderTextureVariable(string, string, string, boolean, boolean) : ()`: Sets a variable in a shader program to a 2D texture sampler for the provided image. The program will be loaded if it is not already in memory
+* `SetShaderTextureVariable(string, string, string, boolean) : ()`: Sets a variable in a shader program to a 2D texture sampler for the provided image. The program will be loaded if it is not already in memory
 * `SetShaderVariable(self, Shader: string, Variable: string, Value: boolean | number | vector | Color | Matrix, Type: EnumValueType?) : ()`: Sets a variable in a shader program (qualified `uniform`). The program will be loaded if it is not already in memory. `Type` is required when passing a `vector`, to differentiate between `Vector2` and `Vector3`. See `Enum.ValueType`
 
 ## `RigidBody`
