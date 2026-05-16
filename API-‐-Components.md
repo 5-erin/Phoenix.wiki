@@ -48,12 +48,11 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Looped: boolean`: Whether the track should loop when it reaches the end
 * `Playing: boolean`: Whether the track is playing
 * `Time: number`: The current time position of the track
-* `Weight: number`: The influence the track has over the rig
+* `Weight: number`: The influence the track has over the rig. Not implemented yet
 
 ## `Animator`
 
 * Animates
-* Not functional currently
 
 ### Properties:
 * `Animating: boolean`: Whether the `Animator` will step its animations
@@ -68,7 +67,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Methods:
 * `GetMeshData(string) : MeshAssetData`: Returns the provided mesh data associated with the provided path
-* `ImportModel(string) : GameObject & EcModel`: Imports the glTF 2.0 model at the provided path and returns it as a `Model` GameObject
+* `ImportModel(string) : GameObject & EcModel & EcTransform`: Imports the glTF 2.0 model at the provided path and returns it as a `Model` GameObject
 * `LoadScene(string) : ({ GameObject }?, string)`: Loads `GameObject`s from the scene file at the provided path, returning a list of the root objects or `nil` and an error message upon failure
 * `QueueLoadTexture(string, boolean?) : ()`: Queues a texture to be preloaded
 * `SaveMesh(string, string) : ()`: Saves the mesh data at the provided path to a file
