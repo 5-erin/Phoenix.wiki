@@ -8,7 +8,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Name: string`: The name of the Object, usually what was passed into `GameObject.new`
 * `read ObjectId: number `: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
 * `Parent: GameObject?`: The hierarchal parent of the Object, or `nil` if it does not have one
-* `Serializes: boolean`: Whether or not the Object should be saved with the scene if it is serialized with `scene.save`, and whether `:Duplicate` will duplicate it (only applies to descendants)
+* `Serializes: boolean`: Whether or not the Object should be saved with the scene if it is serialized with `AssetManager:SaveScene`, and whether `:Duplicate` will duplicate it (only applies to descendants)
 
 ### Methods:
 * `AddComponent(keyof<Creatables>) : ()`: Adds the specified Component to the Object. Will error if it already has it (use `:HasComponent` to check beforehand)
