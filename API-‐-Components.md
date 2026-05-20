@@ -248,7 +248,7 @@ No members defined
 * `Write(self, Message: string, Type: EnumLogType, ExtraTags: string?) : ()`: Log a message
 
 ### Events:
-* `OnMessaged(number, number, string, string, unknown)`: Fires whenever a Log Message is created
+* `OnMessaged(number, EnumLogType, string, string, unknown)`: Fires whenever a Log Message is created
 
 ## `Mesh`
 
@@ -324,9 +324,9 @@ No members defined
 * `SetViewportInputRect(vector, vector) : ()`: Configures the Engine to act as through the Viewport is at the given position with the given size. Does *not* change where the viewport is actually rendered
 
 ### Events:
-* `KeyEvent(InputEvent)`: Fires whenever a key-related event occurs
-* `MouseButtonEvent(InputEvent)`: Fires whenever a mouse-button-related event occurs
-* `ScrollEvent(InputEvent)`: Fires whenever the player scrolls with a scroll device (such as the mouse wheel)
+* `KeyEvent(KeyInputEvent)`: Fires whenever a key-related event occurs
+* `MouseButtonEvent(MouseButtonInputEvent)`: Fires whenever a mouse-button-related event occurs
+* `ScrollEvent(ScrollInputEvent)`: Fires whenever the player scrolls with a scroll device (such as the mouse wheel)
 
 ## `PointLight`
 
