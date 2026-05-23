@@ -375,7 +375,7 @@ No members defined
 
 ### Methods:
 * `CloseVM(string) : ()`: Closes the specified Luau VM, releasing its resources
-* `CompileToBytecode(string) : (buffer)`: Compiles the given Luau source code to Luau bytecode
+* `CompileToBytecode(string, number?, number?) : (buffer)`: Compiles the given Luau source code to Luau bytecode. `OptimizationLevel` and `DebugLevel` may be `0`-`2`, or `-1` for default
 * `CreateVM(string) : ()`: Creates a new Luau VM with the given name. The `workspace` and `game` globals of the VM are taken from the currently-bound DataModel
 * `RunInVM(string, string, string?) : (boolean, string?)`: Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
 
