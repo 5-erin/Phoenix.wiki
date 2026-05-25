@@ -170,12 +170,12 @@ Libraries specific to the Phoenix Engine Luau runtime
 * If a Debugger is not attached (such as in non-developer mode or headless mode), has no effect
 ### `fs`
 * Interacting with the player's filesystem
-#### `fs.copy(From: string, To: string): `
+#### `fs.copy(From: string, To: string)`
 * Copies the file/directory at the given path to a new path
 * If unsuccessfully, throws an error message
 #### `fs.cwd(): string`
 * Returns the Current Working Directory of the Engine
-#### `fs.definealias(Alias: string, For: string): `
+#### `fs.definealias(Alias: string, For: string)`
 * Defines an alias for the filesystem, such that `@<Alias>/` refers to `<For>/` to the Engine
 #### `fs.execute(Command: string): string`
 * Executes a shell command
@@ -194,10 +194,10 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Returns a table of all the entries in the specified directory
 * The keys of the table is the path of the entry, while the values are the type of the entry
 * `f` is file, `d` is directory, and `a` is all
-#### `fs.mkdir(Path: string): `
+#### `fs.mkdir(Path: string)`
 * Creates a directory at the given path
 * Throws an error upon failure
-#### `fs.move(CurrentPath: string, NewPath: string): `
+#### `fs.move(CurrentPath: string, NewPath: string)`
 * Moves a file or folder to a new path
 #### `fs.promptopen(DefaultLocation: string? [ './'  ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ], AllowMultipleFiles: boolean? [ false ]): { string }`
 * Prompts the player to select a file to open
@@ -214,25 +214,25 @@ Libraries specific to the Phoenix Engine Luau runtime
 * If the file could not be read, returns `nil` and an error message
 #### `fs.readsymlink(Path: string): string`
 * Returns what the target of the symlink at the given path is
-#### `fs.remove(Path: string): `
+#### `fs.remove(Path: string)`
 * Removes everything at the given path
 * Throws an error upon failure
-#### `fs.removealias(Alias: string): `
+#### `fs.removealias(Alias: string)`
 * Removes an alias previously defined with `fs.definealias`
-#### `fs.rename(Path: string, NewName: string): `
+#### `fs.rename(Path: string, NewName: string)`
 * Renames the file at the given `Path` to have the `NewName`
 * Throws an error upon failure
 #### fs.resolvepath(Path: string) -> string* Resolves the aliases of the path, converting it into the form `./path` or leaving it as another qualified variant
 #### fs.resolvepathabsolute(Path: string) -> string* Same as`fs.resolvepath`, however converts path in the CWD-relative form (`./path`) to be absolute (relative to system root directory)
-#### `fs.setunqualifiedroot(Alias: string): `
+#### `fs.setunqualifiedroot(Alias: string)`
 * Changes the meaning of non-qualified paths (e.g.: not beginning with `.` or `C:` etc) to act as aliases to the given path + `resources/` instead of referring to the CWD
 * The default is `./`
-#### `fs.symlink(Path: string, Target: string): `
+#### `fs.symlink(Path: string, Target: string)`
 * Creates a symlink at `Path` referring to `Target`
 #### `fs.watch(Path: string, Callback: (Path: string, Event: EnumFileSystemEvent) -> ()): () -> ()`
 * Watch a file or directory for changes
 * Returns a function that, when called, disconnects the listener
-#### `fs.write(Path: string, Contents: string | buffer, CreateDirectories: boolean? [ false ]): `
+#### `fs.write(Path: string, Contents: string | buffer, CreateDirectories: boolean? [ false ])`
 * Overwrites/creates the file at `Path` with the provided `Contents`
 * Throws an error upon failure
 * If `CreateDirectories` is `true`, will automatically create missing intermediate directories to the file
@@ -247,7 +247,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::BeginChild`
 * `ChildFlags` may be a combination of any of the following sequences, optionally separated by ' ' or '|' characters: `b` (borders), `wp` (always use window padding), `rx` (resize X), `ry` (resize Y), `ax` (auto resize X), `ay` (auto resize Y), `f` (frame style)
 * `WindowFlags` may be a combination of any of the following sequences, optionally separated by ' ' or '|' characters: `nt` (no titlebar), `nr` (no resize), `nm` (no move), `nc` (no collapse), `ns` (no saved settings), `ni` (no interact), `h` (horizontal scrolling)
-#### `imgui.beginfullscreen(Name: string, OffsetX: number? [ 0 ], OffsetY: number? [ 0 ]): `
+#### `imgui.beginfullscreen(Name: string, OffsetX: number? [ 0 ], OffsetY: number? [ 0 ])`
 * Creates a Dear ImGui window which takes up the entire screen
 #### `imgui.beginmainmenubar(): boolean`
 * `ImGui::BeginMainMenuBar`
@@ -265,7 +265,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::Button`
 #### `imgui.checkbox(Name: string, Value: boolean): boolean`
 * `ImGui::Checkbox`
-#### `imgui.closecurrentpopup(): `
+#### `imgui.closecurrentpopup()`
 * `ImGui::CloseCurrentPopup`
 #### `imgui.combo(Text: string, Options: { string }, CurrentOption: number): number`
 * `ImGui::Combo`. Returns the selected option index
@@ -276,29 +276,29 @@ Libraries specific to the Phoenix Engine Luau runtime
 * To *set* the cursor position, use `.setcursorposition`
 #### `imgui.demowindow(HasCloseButton: boolean?): boolean`
 * Renders the Dear ImGui demo window (`ImGui::ShowDemoWindow`)
-#### `imgui.dummy(Width: number? [ 0 ], Height: number? [ 0 ]): `
+#### `imgui.dummy(Width: number? [ 0 ], Height: number? [ 0 ])`
 * `ImGui::Dummy`
-#### `imgui.endchild(): `
+#### `imgui.endchild()`
 * `ImGui::EndChild`
-#### `imgui.endmainmenubar(): `
+#### `imgui.endmainmenubar()`
 * `ImGui::EndMainMenuBar`
-#### `imgui.endmenu(): `
+#### `imgui.endmenu()`
 * `ImGui::EndMenu`
-#### `imgui.endmenubar(): `
+#### `imgui.endmenubar()`
 * `ImGui::EndMenuBar`
-#### `imgui.endpopup(): `
+#### `imgui.endpopup()`
 * `ImGui::EndPopup`
-#### `imgui.endtooltip(): `
+#### `imgui.endtooltip()`
 * `ImGui::EndTooltip`
-#### `imgui.endw(): `
+#### `imgui.endw()`
 * `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
-#### `imgui.focuskeyboardhere(Offset: number?): `
+#### `imgui.focuskeyboardhere(Offset: number?)`
 * `ImGui::SetKeyboardFocusHere`
-#### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ], LinearlySmooth: boolean? [ true ]): `
+#### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ], LinearlySmooth: boolean? [ true ])`
 * `ImGui::Image`
 #### `imgui.imagebutton(Name: string, Image: string, Size: vector?): boolean`
 * `ImGui::ImageButton`
-#### `imgui.indent(Indent: number?): `
+#### `imgui.indent(Indent: number?)`
 * `ImGui::Indent`
 #### `imgui.inputnumber(Text: string, Value: number): number`
 * `ImGui::InputDouble`
@@ -312,57 +312,57 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::IsItemHovered`
 #### `imgui.menuitem(Text: string, Enabled: boolean? [ true ]): boolean`
 * `ImGui::MenuItem`
-#### `imgui.newline(): `
+#### `imgui.newline()`
 * `ImGui::Newline`
-#### `imgui.openpopup(Name: string): `
+#### `imgui.openpopup(Name: string)`
 * `ImGui::OpenPopup`
-#### `imgui.popid(): `
+#### `imgui.popid()`
 * `ImGui::PopID`
-#### `imgui.popstylecolor(): `
+#### `imgui.popstylecolor()`
 * `ImGui::PopStyleColor`
-#### `imgui.pushid(Id: string): `
+#### `imgui.pushid(Id: string)`
 * `ImGui::PushID`
-#### `imgui.pushstylecolor(StyleIndex: number, Color: { number }): `
+#### `imgui.pushstylecolor(StyleIndex: number, Color: { number })`
 * `ImGui::PushStyleColor`
 * `Color` is an array with 4 numbers representing R, G, B, and A
-#### `imgui.sameline(): `
+#### `imgui.sameline()`
 * `ImGui::SameLine`
 #### `imgui.scalefactor(): number`
 * UI scale factor
-#### `imgui.scrollherey(): `
+#### `imgui.scrollherey()`
 * `ImGui::SetScrollHereY`
-#### `imgui.separator(): `
+#### `imgui.separator()`
 * `ImGui::Separator`
-#### `imgui.separatortext(Text: string): `
+#### `imgui.separatortext(Text: string)`
 * `ImGui::SeparatorText`
 #### imgui.setcursorposition((Position: vector) -> ()) & ((X: number, Y: number) -> ())* Sets the position of the Dear ImGui element cursor within the current window
-#### `imgui.setitemtooltip(Text: string): `
+#### `imgui.setitemtooltip(Text: string)`
 * `ImGui::SetItemTooltip`
-#### `imgui.setnextitemopen(Open: boolean?): `
+#### `imgui.setnextitemopen(Open: boolean?)`
 * Forces the state of the next item to be open or closed
 * `ImGui::SetNextItemOpen`
-#### `imgui.setnextitemwidth(Width: number): `
+#### `imgui.setnextitemwidth(Width: number)`
 * Sets the width of the next item
 * `ImGui::SetNextItemWidth`
-#### `imgui.setnextwindowfocus(): `
+#### `imgui.setnextwindowfocus()`
 * `ImGui::SetNextWindowFocus`
-#### `imgui.setnextwindowopen(Open: boolean? [ true ]): `
+#### `imgui.setnextwindowopen(Open: boolean? [ true ])`
 * `ImGui::SetNextWindowCollapsed(!Open)`
-#### `imgui.setnextwindowposition(X: number, Y: number): `
+#### `imgui.setnextwindowposition(X: number, Y: number)`
 * `ImGui::SetNextWindowPos
-#### `imgui.setnextwindowsize(Width: number, Height: number): `
+#### `imgui.setnextwindowsize(Width: number, Height: number)`
 * `ImGui::SetNextWindowSize`
-#### `imgui.setstylecolor(StyleIndex: number, Color: { number }): `
+#### `imgui.setstylecolor(StyleIndex: number, Color: { number })`
 * Directly sets a style color. "Colors" are 4-channel RGBA
-#### `imgui.settooltip(Tooltip: string): `
+#### `imgui.settooltip(Tooltip: string)`
 * `ImGui::SetTooltip`
-#### `imgui.setviewportdockspace(PositionX: number, PositionY: number, SizeX: number, SizeY: number): `
+#### `imgui.setviewportdockspace(PositionX: number, PositionY: number, SizeX: number, SizeY: number)`
 * Sets the region of the window in which Dear ImGui windows can be docked
-#### `imgui.setviewportdockspacedefault(): `
+#### `imgui.setviewportdockspacedefault()`
 * Reverts the region of the window in which Dear ImGui windows can be docked to the default settings
-#### `imgui.stylecolors(Theme: 'l' | 'd'): `
+#### `imgui.stylecolors(Theme: 'l' | 'd')`
 * `ImGui::StyleColorsDark`/`ImGui::StyleColorsLight`
-#### `imgui.text(Text: string): `
+#### `imgui.text(Text: string)`
 * `ImGui::Text`
 #### `imgui.textlink(Text: string): boolean`
 * `ImGui::TextLink`
@@ -371,7 +371,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 #### `imgui.treenode(Text: string, Flags: string?): boolean`
 * `ImGui::TreeNode`
 * Accepts flags: `sl` - Selected, `sc` - Span All Columns, `fr` - Framed, `fw` - Span Full Width, `ao` - Allow Overlap, `ar` - Open on Arrow, `aw` - Span Available Width, `np` - No Tree Push On Open, `do` - Default Open, `dc` - Open On Double Click, `dlx` - Draw Lines None, `dln` - Draw Lines to Nodes, `dlf` - Draw Lines Full, `lf` - Leaf, `lw` - Span Label Width, `lsc` - Span All Columns, `b` - Bullet, `p` - Frame Padding, `c` - Collapsing Header. ` ` and `|` are considered whitespace
-#### `imgui.treepop(): `
+#### `imgui.treepop()`
 * `ImGui::TreePop`
 #### `imgui.urllink(Text: string, Url: string? [ Text ]): boolean`
 * Similar to `imgui.textlink`, however, will open the given URL upon being clicked
@@ -394,20 +394,20 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Decodes the JSON string and returns it as a value
 ### `parallel`
 * Parallelization of Luau
-#### `parallel.desynchronize(): `
+#### `parallel.desynchronize()`
 * Yields the thread until the parallel phase
-#### `parallel.spawn(FilePath: string, ...unknown): `
+#### `parallel.spawn(FilePath: string, ...unknown)`
 * Spawns a new parallel routine in a parallel VM
 * Passed arguments will be available to the spawned script through `...` in the top-level scope
-#### `parallel.synchronize(): `
+#### `parallel.synchronize()`
 * Yields the thread until the serial phase
 #### `parallel.synchronized(): boolean`
 * Returns whether the current thread is synchronized with the main thread
 ### `task`
 * Scheduling of tasks (coroutines or functions)
-#### `task.defer<A...>(Task: ((A...) -> ()) | thread, A...): `
+#### `task.defer<A...>(Task: ((A...) -> ()) | thread, A...)`
 * Schedules the given function or coroutine to be resumed at the next scheduler step
-#### `task.delay<A...>(Delay: number, Task: ((A...) -> ()) | thread, A...): `
+#### `task.delay<A...>(Delay: number, Task: ((A...) -> ()) | thread, A...)`
 * Schedules the given function or coroutine to be resumed some number of seconds later
 #### `task.load(Code: string, ChunkName: string?): thread?, string?`
 * Like `loadstring` in *other* runtimes, however does not compromise Global Import optimizations and returns a coroutine instead of a function
