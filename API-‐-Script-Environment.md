@@ -394,9 +394,13 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Decodes the JSON string and returns it as a value
 ### `parallel`
 * Parallelization of Luau
+#### `parallel.desynchronize(): `
+* Yields the thread until the parallel phase
 #### `parallel.spawn(FilePath: string, ...unknown): `
 * Spawns a new parallel routine in a parallel VM
 * Passed arguments will be available to the spawned script through `...` in the top-level scope
+#### `parallel.synchronize(): `
+* Yields the thread until the serial phase
 #### `parallel.synchronized(): boolean`
 * Returns whether the current thread is synchronized with the main thread
 ### `task`
