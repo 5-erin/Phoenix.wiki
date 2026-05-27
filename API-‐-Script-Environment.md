@@ -50,7 +50,7 @@ Additional types with methods and properties
 #### `GameObject.fromComponents(Components: { string }): GameObject`
 * Creates an Object with only the specified Components
 #### `GameObject.fromId(Id: number): GameObject?`
-* Finds an Object by it's internal ID. Do not rely on the ID
+* Finds an Object by its internal ID. Do not rely on the ID
 #### `GameObject.new(MainComponent: string): GameObject`
 * Creates a new Object based on the specified Component, adding additional Components to make it more complete (such as `Mesh` receiving `Mesh`, `RigidBody` and `Transform` to make it fully functional)
 #### `GameObject.validComponents: { string }`

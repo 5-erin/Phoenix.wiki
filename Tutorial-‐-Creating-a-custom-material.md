@@ -140,7 +140,7 @@ That concludes this tutorial.
 
 ## Troubleshooting
 
-* **Cube is purple-and-black:** You have likely entered the wrong value into it's `Material` field
+* **Cube is purple-and-black:** You have likely entered the wrong value into its `Material` field
 * **Purple square in main viewport/Cube not visible:** There is likely an error with the Shader Pipeline. Make sure you have:
     1. Saved your code in the Text Editor
     2. Clicked the `Save & Reload` button in the Pipelines window
