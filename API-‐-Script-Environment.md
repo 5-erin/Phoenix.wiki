@@ -340,6 +340,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::IsItemActive`
 #### `imgui.itemclicked(EnumMouseButton?): boolean`
 * `ImGui::IsItemClicked`
+#### `imgui.itemdeactivatedafteredit(): boolean`
+* `ImGui::IsItemDeactivatedAfterEdit`
 #### `imgui.itemhovered(): boolean`
 * `ImGui::IsItemHovered`
 #### `imgui.menuitem(Text: string, Enabled: boolean? [ true ]): boolean`
