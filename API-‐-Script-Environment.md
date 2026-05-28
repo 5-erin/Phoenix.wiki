@@ -2,6 +2,15 @@
 
 Additional types with methods and properties
 
+### `AtomicInteger`
+
+* An atomic integer, which can be accessed from multiple threads with an ID through `parallel.atomicinteger`
+#### `Get(): number`
+* Fetches the value
+
+#### `Set(Value: number)`
+* Sets the value
+
 ### `Color`
 
 * An RGB color
@@ -64,7 +73,8 @@ Additional types with methods and properties
 #### `Matrix.lookAt(Eye: vector, Target: vector): Matrix`
 * Creates a Matrix at position `Eye` oriented such that the `.Forward` vector moves toward `Target`
 #### `Matrix.new(): Matrix`
-* Returns a new identity matrix
+#### `Matrix.new(C1R1: number, C1R2: number, C1R3: number, C1R4: number, C2R1: number, C2R2: number, C2R3: number, C2R4: number, C3R1: number, C3R2: number, C3R3: number, C3R4: number, C4R1: number, C4R2: number, C4R3: number, C4R4: number): Matrix`
+* Returns a new identity matrix when given no arguments, and a matrix with each individual cell set when given 16 number arguments
 #### `Matrix.rotated(X: number, Y: number, Z: number): Matrix`
 #### `Matrix.rotated(Angles: vector): Matrix`
 * Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order Y-X-Z
@@ -154,6 +164,28 @@ Additional types with methods and properties
 
 #### `.Up: vector`
 * The Up basis vector of the Matrix
+
+### `Mutex`
+
+* A mutex which can be fetched with an ID through `parallel.mutex`
+#### `Lock()`
+
+#### `TryLock(): boolean`
+* Attempts to lock the mutex if it is not already locked by another thread. Returns whether or not the locking succeeded
+
+#### `Unlock()`
+
+### `SharedBuffer`
+
+* A buffer accessible without locking between mulitple parallel threads, which can be fetched through `parallel.sharedbuffer`
+#### `Pull(SharedBuffer, Start: number | --[[integer |]] nil, Length: number | --[[integer |]] nil) -> buffer`
+* Copies a section of the shared buffer into a regular `buffer` object
+
+#### `Push(SharedBuffer, Source: buffer, Start: number | --[[integer |]] nil, Length: number | --[[integer |]] nil) -> ()`
+* Copies a `buffer` into the shared buffer. If no `Length` is provided, then the full length of the source buffer is copied
+
+#### `.Size: number`
+* Size of the buffer, in bytes
 
 ## Libraries
 
@@ -394,8 +426,14 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Decodes the JSON string and returns it as a value
 ### `parallel`
 * Parallelization of Luau
+#### `parallel.atomicinteger(InitialValue: number?): AtomicInteger`
+* Creates/finds an atomic integer with a matching ID
 #### `parallel.desynchronize()`
 * Yields the thread until the parallel phase
+#### `parallel.mutex(Id: string): Mutex`
+* Create/find a mutex
+#### `parallel.sharedbuffer(Id: string, Size: number --[[| integer]]): SharedBuffer`
+* Create/find a shared buffer
 #### `parallel.spawn(FilePath: string, ...unknown)`
 * Spawns a new parallel routine in a parallel VM
 * Passed arguments will be available to the spawned script through `...` in the top-level scope
