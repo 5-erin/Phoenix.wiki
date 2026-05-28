@@ -332,9 +332,9 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::ImageButton`
 #### `imgui.indent(Indent: number?)`
 * `ImGui::Indent`
-#### `imgui.inputnumber(Text: string, Value: number): number`
+#### `imgui.inputnumber(Text: string, Value: number): number, boolean`
 * `ImGui::InputDouble`
-#### `imgui.inputstring(Name: string, Value: string, IsPassword: boolean?): string`
+#### `imgui.inputstring(Name: string, Value: string, IsPassword: boolean?): string, boolean`
 * `ImGui::InputText`
 #### `imgui.itemactive(): boolean`
 * `ImGui::IsItemActive`
