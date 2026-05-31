@@ -194,6 +194,14 @@ Libraries specific to the Phoenix Engine Luau runtime
 ### `Enum`
 * Contains enumerations
 * See the Enums page for details
+### `_RUNTIME`
+* Describes the Luau runtime
+#### `_RUNTIME.name: string`
+* The name of the runtime
+#### `_RUNTIME.url: string?`
+* URL associated with the runtime
+#### `_RUNTIME.version: { read display: string, git: { commit: string, url: string? } }`
+* Version information
 ### `debug`
 * Extensions to the standard Luau `debug` library are documented below
 #### `debug.breakpoint((Line: number): number)) & (() -> ()`
