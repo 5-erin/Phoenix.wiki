@@ -269,6 +269,9 @@ Libraries specific to the Phoenix Engine Luau runtime
 * The default is `./`
 #### `fs.symlink(Path: string, Target: string)`
 * Creates a symlink at `Path` referring to `Target`
+#### `fs.systemopen(Path: string)`
+* Opens the given path with the system's registered handler
+* Can be a path to a folder, a file, or a URL
 #### `fs.watch(Path: string, Callback: (Path: string, Event: EnumFileSystemEvent) -> ()): () -> ()`
 * Watch a file or directory for changes
 * Returns a function that, when called, disconnects the listener
