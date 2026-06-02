@@ -347,6 +347,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::InputDouble`
 #### `imgui.inputstring(Name: string, Value: string, IsPassword: boolean?): string, boolean`
 * `ImGui::InputText`
+#### `imgui.ispopupopen(Name: string): boolean`
+* `ImGui::IsPopupOpen`
 #### `imgui.itemactive(): boolean`
 * `ImGui::IsItemActive`
 #### `imgui.itemclicked(EnumMouseButton?): boolean`
