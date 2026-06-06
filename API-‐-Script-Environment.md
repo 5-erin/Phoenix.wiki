@@ -369,9 +369,11 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::PopStyleColor`
 #### `imgui.pushid(Id: string)`
 * `ImGui::PushID`
-#### `imgui.pushstylecolor(StyleIndex: number, Color: { number })`
+#### `imgui.pushstylecolor(Token: EnumImGuiColor, Color: { number })`
 * `ImGui::PushStyleColor`
 * `Color` is an array with 4 numbers representing R, G, B, and A
+#### `imgui.radiobutton(Label: string, Active: boolean): boolean`
+* `ImGui::RadioButton`
 #### `imgui.sameline()`
 * `ImGui::SameLine`
 #### `imgui.scalefactor(): number`
@@ -399,7 +401,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::SetNextWindowPos
 #### `imgui.setnextwindowsize(Width: number, Height: number)`
 * `ImGui::SetNextWindowSize`
-#### `imgui.setstylecolor(StyleIndex: number, Color: { number })`
+#### `imgui.setstylecolor(Token: EnumImGuiColor, Color: { number })`
 * Directly sets a style color. "Colors" are 4-channel RGBA
 #### `imgui.settooltip(Tooltip: string)`
 * `ImGui::SetTooltip`

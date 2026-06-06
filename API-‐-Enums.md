@@ -63,6 +63,76 @@
 |Renamed_New|When a file or folder is renamed, passing its new path to callback|4|
 
 
+### `ImGuiColor`
+* Dear ImGui color tokens, which can be passed to `imgui.pushstylecolor` or `imgui.setstylecolor`
+
+|Name|Description|Value|
+|---|---|---|
+|Text||0|
+|TextDisabled||1|
+|WindowBg|Background of normal windows|2|
+|ChildBg|Background of child windows|3|
+|PopupBg|Background of popups, menus, tooltips windows|4|
+|Border||5|
+|BorderShadow||6|
+|FrameBg|Background of checkbox, radio button, plot, slider, text input|7|
+|FrameBgHovered||8|
+|FrameBgActive||9|
+|TitleBg|Title bar|10|
+|TitleBgActive|Title bar when focused|11|
+|TitleBgCollapsed|Title bar when collapsed|12|
+|MenuBarBg||13|
+|ScrollbarBg||14|
+|ScrollbarGrab||15|
+|ScrollbarGrabHovered||16|
+|ScrollbarGrabActive||17|
+|CheckMark|Checkbox tick and `radiobutton` circle|18|
+|CheckboxSelectedBg|Checkbox background when Selected, otherwise use `FrameBg`|19|
+|SliderGrab||20|
+|SliderGrabActive||21|
+|Button||22|
+|ButtonHovered||23|
+|ButtonActive||24|
+|Header|// `Header*` colors are used for `collapsingheader`, `treenode`, `menuitem`|25|
+|HeaderHovered||26|
+|HeaderActive||27|
+|Separator||28|
+|SeparatorHovered||29|
+|SeparatorActive||30|
+|ResizeGrip|Resize grip in lower-right and lower-left corners of windows|31|
+|ResizeGripHovered||32|
+|ResizeGripActive||33|
+|InputTextCursor|`inputstring` cursor/caret|34|
+|TabHovered|Tab background, when hovered|35|
+|Tab|Tab background, when tab-bar is focused & tab is unselected|36|
+|TabSelected|Tab background, when tab-bar is focused & tab is selected|37|
+|TabSelectedOverline|Tab horizontal overline, when tab-bar is focused & tab is selected|38|
+|TabDimmed|Tab background, when tab-bar is unfocused & tab is unselected|39|
+|TabDimmedSelected|Tab background, when tab-bar is unfocused & tab is selected|40|
+|TabDimmedSelectedOverline|Horizontal overline, when tab-bar is unfocused & tab is selected|41|
+|DockingPreview|Preview overlay color when about to docking something|42|
+|DockingEmptyBg|Background color for empty node (e.g. CentralNode with no window docked into it)|43|
+|PlotLines||44|
+|PlotLinesHovered||45|
+|PlotHistogram||46|
+|PlotHistogramHovered||47|
+|TableHeaderBg|Table header background|48|
+|TableBorderStrong|Table outer and header borders (prefer using Alpha=1.0 here)|49|
+|TableBorderLight|Table inner borders (prefer using Alpha=1.0 here)|50|
+|TableRowBg|Table row background (even rows)|51|
+|TableRowBgAlt|Table row background (odd rows)|52|
+|TextLink|Hyperlink color|53|
+|TextSelectedBg|Selected text inside an `inputstring`|54|
+|TreeLines|Tree node hierarchy outlines when using `dl`/`dlf`|55|
+|DragDropTarget|Rectangle border highlighting a drop target|56|
+|DragDropTargetBg|Rectangle background highlighting a drop target|57|
+|UnsavedMarker|Unsaved Document marker (in window title and tabs)|58|
+|NavCursor|Color of keyboard/gamepad navigation cursor/rectangle, when visible|59|
+|NavWindowingHighlight|ighlight window when using `Ctrl`+`Tab`|60|
+|NavWindowingDimBg|Darken/colorize entire screen behind the `Ctrl`+`Tab` window list, when active|61|
+|ModalWindowDimBg|Darken/colorize entire screen behind a modal window, when one is active|62|
+
+
 ### `InputAction`
 * The action that caused an Input Event (such as `PlayerInput.KeyEvent`) to fire
 
