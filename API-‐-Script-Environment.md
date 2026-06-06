@@ -409,8 +409,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Sets the region of the window in which Dear ImGui windows can be docked
 #### `imgui.setviewportdockspacedefault()`
 * Reverts the region of the window in which Dear ImGui windows can be docked to the default settings
-#### `imgui.stylecolors(Theme: 'l' | 'd')`
-* `ImGui::StyleColorsDark`/`ImGui::StyleColorsLight`
+#### `imgui.stylecolors(Theme: 'l' | 'd' | 'c')`
+* `ImGui::StyleColorsDark`/`ImGui::StyleColorsLight`/`ImGui::StyleColorsClassic`
 #### `imgui.text(Text: string)`
 * `ImGui::Text`
 #### `imgui.textlink(Text: string): boolean`
