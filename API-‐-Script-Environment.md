@@ -377,6 +377,14 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `Color` is an array with 4 numbers representing R, G, B, and A
 #### `imgui.radiobutton(Label: string, Active: boolean): boolean`
 * `ImGui::RadioButton`
+#### `imgui.rgbaedit(Label: string, Color: { number }): boolean`
+* `ImGui::ColorEdit4`
+* The table should have exactly 4 elements
+* Note that this edits the table in-place
+#### `imgui.rgbedit(Label: string, Color: { number }): boolean`
+* `ImGui::ColorEdit3`
+* The table should have exactly 3 elements
+* Note that this edits the table in-place
 #### `imgui.sameline()`
 * `ImGui::SameLine`
 #### `imgui.scalefactor(): number`
