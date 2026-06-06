@@ -310,6 +310,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::Checkbox`
 #### `imgui.closecurrentpopup()`
 * `ImGui::CloseCurrentPopup`
+#### `imgui.collapsingheader(Label: string): boolean`
+* `ImGui::CollapsingHeader`
 #### `imgui.combo(Text: string, Options: { string }, CurrentOption: number): number, boolean`
 * `ImGui::Combo`
 * Returns the selected option index, as well as whether the option was changed
