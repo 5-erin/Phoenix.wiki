@@ -340,6 +340,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
 #### `imgui.focuskeyboardhere(Offset: number?)`
 * `ImGui::SetKeyboardFocusHere`
+#### `imgui.getstylecolor(Token: EnumImGuiColor): { number }`
+* Gets the current applied style color for a given style token as an array of 4 numbers for RGBA
 #### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ], LinearlySmooth: boolean? [ true ])`
 * `ImGui::Image`
 #### `imgui.imagebutton(Name: string, Image: string, Size: vector?): boolean`
