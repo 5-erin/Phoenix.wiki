@@ -340,6 +340,14 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::End`, `endw` and not `end` because `end` is a Luau keyword
 #### `imgui.focuskeyboardhere(Offset: number?)`
 * `ImGui::SetKeyboardFocusHere`
+#### `imgui.getscrollmaxx(): number`
+* `ImGui::GetScrollMaxX`
+#### `imgui.getscrollmaxy(): number`
+* `ImGui::GetScrollMaxY`
+#### `imgui.getscrollx(): number`
+* `ImGui::GetScrollX`
+#### `imgui.getscrolly(): number`
+* `ImGui::GetScrollY`
 #### `imgui.getstylecolor(Token: EnumImGuiColor): { number }`
 * Gets the current applied style color for a given style token as an array of 4 numbers for RGBA
 #### `imgui.image(ImagePath: string, Size: vector?, FlipVertically: boolean? [ false ], TintColor: { number }? [ { 1, 1, 1, 1 } ], LinearlySmooth: boolean? [ true ])`
@@ -391,6 +399,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::SameLine`
 #### `imgui.scalefactor(): number`
 * UI scale factor
+#### `imgui.scrollherex()`
+* `ImGui::SetScrollHereX`
 #### `imgui.scrollherey()`
 * `ImGui::SetScrollHereY`
 #### `imgui.separator()`
