@@ -377,6 +377,7 @@ No members defined
 * `CloseVM(string) : ()`: Closes the specified Luau VM, releasing its resources
 * `CompileToBytecode(string, number?, number?) : (buffer)`: Compiles the given Luau source code to Luau bytecode. `OptimizationLevel` and `DebugLevel` may be `0`-`2`, or `-1` for default
 * `CreateVM(string) : ()`: Creates a new Luau VM with the given name. The `workspace` and `game` globals of the VM are taken from the currently-bound DataModel
+* `DetachDebuggerFromVM(string) : ()`: Detaches the Developer-mode exclusive debugger from a VM, if it is attached. No effect otherwise
 * `RunInVM(string, string, string?) : (boolean, string?)`: Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
 * `SetVMAllowedExecutionTime(string, number) : ()`: Sets how long script coroutines are allowed to run for, in seconds, before yielding. Scripts that overrun this duration will error
 
