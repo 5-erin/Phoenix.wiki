@@ -108,9 +108,9 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Methods:
 * `GetCollections() : { string }`: Returns a list of all collections that the Collections system has recognized. They may be empty. Order is *not* guaranteed
-* `GetComponentCreatedSignal<T>(self, Component: T & keyof<Components>) : EventSignal<GameObject & index<Components, T>>`: Returns a signal that fires when a given component is created from the world
-* `GetComponentDeletedSignal(self, Component: keyof<Components>) : EventSignal<GameObject>`: Returns a signal that fires when a given component is deleted from the world
-* `GetObjectsWithComponent<T>(self, Component: T & keyof<Components>) : GameObject & index<Components, T>`: Returns a list of all objects with the given component
+* `GetComponentCreatedSignal<T>(self, Component: T & keyof<Components>, DataModel: (GameObject & EcDataModel)?) : EventSignal<GameObject & index<Components, T>>`: Returns a signal that fires when a given component is created from the world
+* `GetComponentDeletedSignal(self, Component: keyof<Components>, DataModel: (GameObject & EcDataModel)?) : EventSignal<GameObject>`: Returns a signal that fires when a given component is deleted from the world
+* `GetObjectsWithComponent<T>(self, Component: T & keyof<Components>, DataModel: (GameObject & EcDataModel)?) : GameObject & index<Components, T>`: Returns a list of all objects with the given component
 * `GetTagAddedSignal(string) : EventSignal<GameObject>`: Returns a signal that fires when the given tag is added to any Objects
 * `GetTagRemovedSignal(string) : EventSignal<GameObject>`: Returns a signal that fires when the given tag is removed from any Objects, including when an Object with a tag is `:Destroy`'d
 * `GetTagged(string) : { GameObject }`: Returns a list containing all Objects with the given tag

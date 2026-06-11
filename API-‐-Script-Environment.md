@@ -47,7 +47,7 @@ Additional types with methods and properties
 #### `Connect((uknown) -> (unknown)): EventConnection`
 * Connect a callback to the Event
 
-#### `WaitUntil(): unknown`
+#### `Wait(): unknown`
 * Yields the thread until the Event is fired
 
 ### `GameObject`
