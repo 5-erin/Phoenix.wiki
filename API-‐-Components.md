@@ -4,7 +4,6 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 ## `GameObject`
 
 ### Properties:
-* `read DataModel: GameObject? `: The DataModel this Object belongs to
 * `Enabled: boolean`: If this is `false`, the Engine will not render, compute physics for or otherwise update this Object and its subtree
 * `Name: string`: The name of the Object, usually what was passed into `GameObject.new`
 * `read ObjectId: number `: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
@@ -35,6 +34,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `OnTagAdded(string)`: Fires when the Object receives a new tag, passing the tag to the callback
 * `OnTagRemoved(string)`: Fires when the Object loses a tag, passing the tag to the callback
 * `OnTreeEnabledChanged(boolean)`: Fires when the value of `.TreeEnabled` changes
+* `OnWorkspaceChanged(GameObject, GameObject)`: Fires when the Object moves between Workspaces
 
 ## `AnimationAsset`
 
