@@ -94,6 +94,6 @@ The Editor has API **Definition** and **Documentation** intended for use with Lu
 
 1. In Luau LSP settings, change **Platform** to `standard`
 2. Turn on the **Enable New Solver** option
-3. Add the file `lsp/api.d.luau`, present in the Editor's installation, _by absolute path_, to the **Definition Files** list with the **Item** being `phoenix`
-4. Add the file `lsp/api-docs.json` to the **Documentation Files** list _by absolute path_
+3. Add the file `lsp/phoenix.d.luau`, present in the Editor's installation, _by absolute path_, to the **Definition Files** list with the **Item** being `phoenix`
+4. Add the file `lsp/phoenix.json` to the **Documentation Files** list _by absolute path_
 5. Use <kbd>CTRL</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and search and use the `Luau: Reload Language Server` action, or use some other method to reload the LSP
