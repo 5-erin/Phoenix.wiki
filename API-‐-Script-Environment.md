@@ -492,6 +492,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * If an error occurs, returns `nil` as the first value and the error message as the second value
 #### `task.loadfile(File: string, ChunkName: string?): thread?, string?`
 * Similar to `loadthread`, however loads from a file instead of from a string directly
+#### `task.setglobal(Coroutine: thread, Global: string, Value: unknown)`
+* Sets a global for a given coroutine
 #### `task.wait(SleepTime: number?): number`
 * Yields the thread for the specified number of seconds. Default is `0`
 ## Globals
