@@ -208,15 +208,13 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Set a breakpoint at the closest possible line to the given target line within the calling function, returning the actual line the breakpoint landed on
 * If a line is not specified, breaks into Debugger immediately, and returns no values
 * If a Debugger is not attached (such as in non-developer mode or headless mode), has no effect
-#### `debug.profilebegin(Name: string?)`
-* Begins a profiling zone for the current function, optionally accepting a name
-#### `debug.profileend()`
-* Ends the last profiling zone
 #### `debug.profilemessage(Message: string)`
 * Generates a profiler log message event
-#### `debug.profilezonename(Name: string)`
-* Set zone name on a per-call basis
-#### `debug.profilezonetext(Text: string)`
+#### `debug.zonebegin(Name: string?)`
+* Begins a profiling zone for the current function, optionally accepting a name
+#### `debug.zoneend()`
+* Ends the last profiling zone
+#### `debug.zonetext(Text: string)`
 * Set additional debug text for the zone
 ### `fs`
 * Interacting with the player's filesystem
