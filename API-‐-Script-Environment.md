@@ -468,9 +468,9 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Returns the size of the current window
 ### `json`
 * Encoding and decoding JSON files
-#### `json.encode(Value: JsonSerializable, Indent: number?): string`
+#### `json.encode(Value: JsonEncodable, Indent: number?): string`
 * Encodes the provided value into a JSON string. The default indentation is 2 spaces
-#### `json.parse(Json: string): JsonSerializable`
+#### `json.parse(Json: string): JsonDecodable`
 * Decodes the JSON string and returns it as a value
 ### `parallel`
 * Parallelization of Luau

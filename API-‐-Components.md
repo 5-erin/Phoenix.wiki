@@ -156,6 +156,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Initialize() : ()`: Initializes the developer tools system if it was not already initialized
 * `IsToolEnabled(string) : (boolean)`: Returns whether the given tool is enabled
 * `OpenTextDocument(string, number?) : ()`: Opens a text file. This requires Developer Mode to be enabled to have any effect
+* `SaveTextDocuments() : ()`: Saves all open text documents
 * `SetExplorerRoot(GameObject) : ()`: Changes the Root of the built-in Explorer's hierarchy view
 * `SetExplorerSelections({ GameObject }) : ()`: Changes the built-in Explorer's Object selections to the specified Objects
 * `SetToolEnabled(string, boolean) : ()`: Enabled/disables the given tool
@@ -195,9 +196,9 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 ### Methods:
 * `BindDataModel(GameObject & EcDataModel) : ()`: Switches Data Models to the specified Object
 * `GetCliArguments() : { string }`: Returns the list of launch arguments given to the Engine. The first item is always a path to the Engine executable
-* `GetConfigValue(self, Key: string) : JsonSerializable`: Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
+* `GetConfigValue(self, Key: string) : JsonDecodable`: Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
 * `SaveConfig() : (boolean, string)`: Saves the Engine's current configuration state to the configuration file (`phoenix.conf`)
-* `SetConfigValue(self, Key: string, Value: JsonSerializable) : ()`: Sets `Key` to `Value` in the Engine's loaded configuration without saving it to file
+* `SetConfigValue(self, Key: string, Value: JsonEncodable) : ()`: Sets `Key` to `Value` in the Engine's loaded configuration without saving it to file
 * `ShowMessageBox(self, Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?) : number`: Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
 
 ## `Environment`
