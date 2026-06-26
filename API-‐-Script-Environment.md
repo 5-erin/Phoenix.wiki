@@ -226,9 +226,8 @@ Libraries specific to the Phoenix Engine Luau runtime
 * - `home`: The player's user profile directory
 * - `plugin`: Only valid in Editor plugins. The directory of the plugin, if it is not a single-file `.luau`
 * These may be used in a manner such as `fs.write("@project/savefile.json", saveData)`
-* Other aliases may also exist, however they are strictly internal and should not be explicitly used
 * Avoid overwriting the `base` alias as this may cause certain default assets to stop loading
-* Aliases beginning with `_` may only be defined or remove by the root Luau VM
+* Aliases beginning with `_` may only be defined or remove by the root Luau VM. In the Editor, these are internal aliases that project scripts cannot modify during playtests
 #### `fs.copy(From: string, To: string)`
 * Copies the file/directory at the given path to a new path
 * If unsuccessfully, throws an error message
