@@ -78,12 +78,9 @@ Additional types with methods and properties
 #### `Matrix.rotated(X: number, Y: number, Z: number): Matrix`
 #### `Matrix.rotated(Angles: vector): Matrix`
 * Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order Y-X-Z
-#### `Matrix.rotatedXYZ(X: number, Y: number, Z: number): Matrix`
-#### `Matrix.rotatedXYZ(Angles: vector): Matrix`
-* Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order X-Y-Z
-#### `Matrix.rotatedYXZ(X: number, Y: number, Z: number): Matrix`
-#### `Matrix.rotatedYXZ(Angles: vector): Matrix`
-* Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order Y-X-Z
+#### `Matrix.scaled(X: number, Y: number, Z: number): Matrix`
+#### `Matrix.scaled(Scale: vector): Matrix`
+* Creates a scaled Matrix
 #### `Matrix.translated(Position: vector): Matrix`
 #### `Matrix.translated(X: number, Y: number, Z: number): Matrix`
 * Creates a Matrix which has been translated to the given coordinates (specified as either a `vector` or the individual X, Y, and Z components)
@@ -95,6 +92,9 @@ Additional types with methods and properties
 
 #### `Lerp(Target: Matrix, Delta: number): Matrix`
 * Linearly interpolates to the given Matrix
+
+#### `ScaleBy(Scale: vector)`
+* Scales the matrix by the given vector
 
 #### `__add(vector): Matrix`
 * Add a `vector` to a Matrix to directly offset its position by world space
@@ -162,6 +162,9 @@ Additional types with methods and properties
 #### `.Right: vector`
 * The Right basis vector of the Matrix
 
+#### `.Scale: vector`
+* The current scale of the Matrix
+
 #### `.Up: vector`
 * The Up basis vector of the Matrix
 
@@ -226,8 +229,9 @@ Libraries specific to the Phoenix Engine Luau runtime
 * - `home`: The player's user profile directory
 * - `plugin`: Only valid in Editor plugins. The directory of the plugin, if it is not a single-file `.luau`
 * These may be used in a manner such as `fs.write("@project/savefile.json", saveData)`
+* Other aliases may also exist, however they are strictly internal and should not be explicitly used
 * Avoid overwriting the `base` alias as this may cause certain default assets to stop loading
-* Aliases beginning with `_` may only be defined or remove by the root Luau VM. In the Editor, these are internal aliases that project scripts cannot modify during playtests
+* Aliases beginning with `_` may only be defined or remove by the root Luau VM
 #### `fs.copy(From: string, To: string)`
 * Copies the file/directory at the given path to a new path
 * If unsuccessfully, throws an error message

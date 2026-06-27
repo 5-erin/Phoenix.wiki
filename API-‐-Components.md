@@ -6,10 +6,10 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 ### Properties:
 * `Enabled: boolean`: If this is `false`, the Engine will not render, compute physics for or otherwise update this Object and its subtree
 * `Name: string`: The name of the Object, usually what was passed into `GameObject.new`
-* `read ObjectId: number `: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
+* `read ObjectId: number`: The ID of the Object, an integer. Remains the same throughout the session, but not guaranteed between sessions
 * `Parent: GameObject?`: The hierarchal parent of the Object, or `nil` if it does not have one
 * `Serializes: boolean`: Whether or not the Object should be saved with the scene if it is serialized with `AssetManager:SaveScene`, and whether `:Duplicate` will duplicate it (only applies to descendants)
-* `read TreeEnabled: boolean `: Whether this object and all of its ancestors are enabled
+* `read TreeEnabled: boolean`: Whether this object and all of its ancestors are enabled
 
 ### Methods:
 * `AddComponent(keyof<Creatables>) : ()`: Adds the specified Component to the Object. Will error if it already has it (use `:HasComponent` to check beforehand)
@@ -86,9 +86,9 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * Created automatically when the asset of a `Mesh` component finishes loading
 
 ### Properties:
-* `read IsActive: boolean `: Whether or not the Bone Object is actively affecting a `Mesh`
-* `read SkeletalBoneId: number `: The internal ID of the bone, valid range is 0-255
-* `read TargetMesh: GameObject `: The `Mesh` component containing Object the Bone is currently targeting. Note that this property is read-only, and will only either be equal to the Mesh that created the Bone, or `nil`
+* `read IsActive: boolean`: Whether or not the Bone Object is actively affecting a `Mesh`
+* `read SkeletalBoneId: number`: The internal ID of the bone, valid range is 0-255
+* `read TargetMesh: GameObject`: The `Mesh` component containing Object the Bone is currently targeting. Note that this property is read-only, and will only either be equal to the Mesh that created the Bone, or `nil`
 * `Transform: Matrix`: The transformation of the Bone
 
 ## `Camera`
@@ -120,9 +120,9 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * The root of the scene
 
 ### Properties:
-* `read AreScriptsBound: boolean `: If this is `true`, attempting to change `.LiveScripts` will throw an error
+* `read AreScriptsBound: boolean`: If this is `true`, attempting to change `.LiveScripts` will throw an error
 * `LiveScripts: string`: May either refer to a directory of Scripts, or a single Script, to run when the DataModel is bound
-* `read Time: number `: Number of seconds since the Engine started running
+* `read Time: number`: Number of seconds since the Engine started running
 * `VM: string`: The Luau Virtual Machine that Scripts bound to this Data Model will run in
 
 ### Methods:
@@ -142,7 +142,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `DocumentationShown: boolean`: Whether the Documentation tool is enabled
 * `ExplorerShown: boolean`: Whether the Explorer tool is enabled
 * `InfoShown: boolean`: Whether the Info tool is enabled
-* `read Initialized: boolean `: Whether developer tools were ever initialized
+* `read Initialized: boolean`: Whether developer tools were ever initialized
 * `MaterialsShown: boolean`: Whether the Materials tool is enabled
 * `PropertiesShown: boolean`: Whether the Properties tool is enabled
 * `RendererShown: boolean`: Whether the Renderer tool is enabled
@@ -151,6 +151,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `ShadersShown: boolean`: Whether the Shaders tool is enabled
 
 ### Methods:
+* `CloseTextDocuments() : ()`: Saves and closes all open text documents
 * `GetExplorerSelections() : { GameObject }`: Returns what is currently selected in the Explorer
 * `GetToolNames() : { string }`: Returns a list of valid Engine tools
 * `Initialize() : ()`: Initializes the developer tools system if it was not already initialized
@@ -184,14 +185,14 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * Inspect and manipulate various parts of the Engine
 
 ### Properties:
-* `read BoundDataModel: GameObject `: The DataModel object that is currently bound
-* `read CommitHash: string `: The Git commit that was used to produce this Engine build
-* `read CommitTag: string `: The relationship between the Engine's commit at the nearest Release tag
-* `read Framerate: number `: The Engine's current framerate
+* `read BoundDataModel: GameObject`: The DataModel object that is currently bound
+* `read CommitHash: string`: The Git commit that was used to produce this Engine build
+* `read CommitTag: string`: The relationship between the Engine's commit at the nearest Release tag
+* `read Framerate: number`: The Engine's current framerate
 * `FramerateCap: number`: The maximum framerate the Engine will reach before attempting to self-limit
-* `read IsHeadless: boolean `: Whether the Engine is currently running in headless mode
-* `read TargetPlatform: string `: The target platform the Engine was compiled for (Windows or Linux, usually)
-* `read Version: string `: The version of the Engine build
+* `read IsHeadless: boolean`: Whether the Engine is currently running in headless mode
+* `read TargetPlatform: string`: The target platform the Engine was compiled for (Windows or Linux, usually)
+* `read Version: string`: The version of the Engine build
 
 ### Methods:
 * `BindDataModel(GameObject & EcDataModel) : ()`: Switches Data Models to the specified Object
@@ -218,12 +219,12 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * Service for implementing Undo/Redo systems
 
 ### Properties:
-* `read ActionHistorySize: number `: The total number of Actions that have finished being recorded
-* `read CanRedo: boolean `: Whether `:Redo` will succeed
-* `read CanUndo: boolean `: Whether `:Undo` will succeed
-* `read CurrentActionName: string? `: The name of the Action currently being recorded, or `nil` if no recording is in progress
-* `read CurrentWaypoint: number `: The ID of the Action that was last finished
-* `read IsRecordingAction: boolean `: Whether an Action is currently being recorded by History
+* `read ActionHistorySize: number`: The total number of Actions that have finished being recorded
+* `read CanRedo: boolean`: Whether `:Redo` will succeed
+* `read CanUndo: boolean`: Whether `:Undo` will succeed
+* `read CurrentActionName: string?`: The name of the Action currently being recorded, or `nil` if no recording is in progress
+* `read CurrentWaypoint: number`: The ID of the Action that was last finished
+* `read IsRecordingAction: boolean`: Whether an Action is currently being recorded by History
 * `TargetDataModel: GameObject`: The DataModel that History will track
 
 ### Methods:
@@ -320,8 +321,8 @@ No members defined
 ### Properties:
 * `Cursor: EnumCursor`: The look of the cursor. See `Enum.Cursor`. Setting this property is *slow* as it needs to poll the OS, avoid placing it in hot loops
 * `CursorMode: EnumCursorMode`: The current mode/behaviour of the cursor. Refer to the `Enum.CursorMode` enumeration
-* `read IsKeyboardSunk: boolean `: Whether the Engine is currently using keyboard input (such as for Dear ImGui). Do not process keyboard input if this is `true`
-* `read IsMouseSunk: boolean `: Whether the Engine is currently using mouse input (such as for Dear ImGui). Do not process mouse input if this is `true`
+* `read IsKeyboardSunk: boolean`: Whether the Engine is currently using keyboard input (such as for Dear ImGui). Do not process keyboard input if this is `true`
+* `read IsMouseSunk: boolean`: Whether the Engine is currently using mouse input (such as for Dear ImGui). Do not process mouse input if this is `true`
 
 ### Methods:
 * `GetCursorPosition() : (vector)`: Returns the current position of the mouse cursor relative to the window as a `vector`
@@ -393,9 +394,9 @@ No members defined
 * A sound
 
 ### Properties:
-* `read FinishedLoading: boolean `: Whether the Sound has finished loading the `SoundFile`
-* `read Length: number `: The length of the sound in seconds
-* `read LoadSucceeded: boolean `: Whether or not the sound loaded successfully
+* `read FinishedLoading: boolean`: Whether the Sound has finished loading the `SoundFile`
+* `read Length: number`: The length of the sound in seconds
+* `read LoadSucceeded: boolean`: Whether or not the sound loaded successfully
 * `Looped: boolean`: Whether playback should loop once it reaches the end
 * `Playing: boolean`: Whether the Sound is currently playing (or requested to play, if `.Playing` is set to `true` by a `Script` before it has finished loading)
 * `Position: number`: The time-position of playback in number of seconds from the beginning of the file
@@ -426,8 +427,8 @@ No members defined
 ### Properties:
 * `LocalSize: vector`: The Object's scale factor, relative to its parent Transform ancestor or the world origin
 * `LocalTransform: Matrix`: The Object's transformation, relative to its parent Transform ancestor or the world origin
-* `Size: vector `: The Object's world-space scale factor
-* `Transform: Matrix `: The Object's world-space transformation
+* `Size: vector`: The Object's world-space scale factor
+* `Transform: Matrix`: The Object's world-space transformation
 
 ### Events:
 * `OnScriptMoved(Matrix, Matrix)`: Fires when a script moves the object
