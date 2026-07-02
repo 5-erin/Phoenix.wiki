@@ -14,7 +14,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 ### Methods:
 * `AddComponent(keyof<Creatables>) : ()`: Adds the specified Component to the Object. Will error if it already has it (use `:HasComponent` to check beforehand)
 * `AddTag(string) : ()`: Adds a `Collections` tag to the Object. Has no effect if the Object already has the tag
-* `AsComponent<T>(self: GameObject, Component: T & keyof<Components>) : (GameObject & index<Components, T>)?`: Returns `nil` if the component does not exist on the object, and, in Luau, a narrowed type if it does
+* `AsComponent<T>(self, Component: T & keyof<Components>) : (GameObject & index<Components, T>)?`: Returns `nil` if the component does not exist on the object, and, in Luau, a narrowed type if it does
 * `Destroy() : ()`: Marks the Object as "pending for destruction". This may or may not remove the Object from memory immediately, depending on whether the Engine is keeping a internal reference to it
 * `Duplicate<T>(self & T) : GameObject & T`: Creates a duplicate of the Object
 * `FindChild(string) : (GameObject?)`: Returns a child Object with the given name, or `nil` if one doesn't exist
