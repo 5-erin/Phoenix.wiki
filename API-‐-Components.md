@@ -19,8 +19,6 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Duplicate<T>(self & T) : GameObject & T`: Creates a duplicate of the Object
 * `FindChild(string) : (GameObject?)`: Returns a child Object with the given name, or `nil` if one doesn't exist
 * `FindChildWithComponent<T>(self, T & keyof<Components>) : GameObject & index<Components, T>`: Returns a child Object which has the given component, or `nil` if one doesn't exist
-* `ForEachChild(self, Callback: (Object: GameObject) -> boolean?) : ()`: For all children of the Object, invokes the callback. If the callback explicitly returns `false`, iteration ends early. Callback cannot yield
-* `ForEachDescendant(self, Callback: (Object: GameObject) -> boolean?) : ()`: For all descendants of the Object, invokes the callback. If the callback explicitly returns `false`, iteration ends early. Callback cannot yield
 * `GetChildren() : { GameObject }`: Returns a list of the Object's direct children
 * `GetComponents() : keyof<Creatables>`: Returns a list of the names of all Components that the Object currently has
 * `GetDescendants() : { GameObject }`: Returns all descendants of the Object (i.e. its children, and their children, etc)
