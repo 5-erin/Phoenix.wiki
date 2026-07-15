@@ -14,6 +14,11 @@ Additional types with methods and properties
 ### `Color`
 
 * An RGB color
+#### `Color.new(R: number, G: number, B: number): Color`
+#### `Color.new(Color: vector): Color`
+* Returns a Color with the provided R, G, and B values
+* Values are expected to be in the range 0 to 1
+* This datatype is not hash consed! Two separate value-identical colors are not `rawequal` and will not behave as expected when used as table keys
 #### `.B: number`
 * The Blue channel
 
@@ -54,6 +59,14 @@ Additional types with methods and properties
 * Game Objects have a "base" API (properties, methods, and events) that can be extended by giving them Components
 * The base API will be documented on the Component APIs page
 * This datatype is hash consed, `t[game]` and `t[workspace.Parent]` are guaranteed to access the same value as `game` and `workspace.Parent` are `rawequal`
+#### `GameObject.fromComponents(Components: { string }): GameObject`
+* Creates an Object with only the specified Components
+#### `GameObject.fromId(Id: number): GameObject?`
+* Finds an Object by its internal ID. Do not rely on the ID
+#### `GameObject.new(MainComponent: string): GameObject`
+* Creates a new Object based on the specified Component, adding additional Components to make it more complete (such as `Mesh` receiving `Mesh`, `RigidBody` and `Transform` to make it fully functional)
+#### `GameObject.validComponents: { string }`
+* A list of all valid component names which can be passed into `.new`
 ### `InputEvent`
 
 * This is a union of `KeyInputEvent`, `MouseInputEvent`, and `ScrollInputEvent`
@@ -61,6 +74,22 @@ Additional types with methods and properties
 
 * A 4x4 transformation matrix
 * This datatype is not hash consed! Two separate value-identical matrices are not `rawequal` and will not behave as expected when used as table keys
+#### `Matrix.identity: Matrix`
+* An identity matrix, the same value as what gets returned with `.new()` with no arguments
+#### `Matrix.lookAt(Eye: vector, Target: vector, Up: vector?): Matrix`
+* Creates a Matrix at position `Eye` oriented such that the `.Forward` vector moves toward `Target`
+#### `Matrix.new(): Matrix`
+#### `Matrix.new(C1R1: number, C2R1: number, C3R1: number, C4R1: number, C1R2: number, C2R2: number, C3R2: number, C4R2: number, C1R3: number, C2R3: number, C3R3: number, C4R3: number, C1R4: number, C2R4: number, C3R4: number, C4R4: number): Matrix`
+* Returns a new identity matrix when given no arguments, and a matrix with each individual cell set when given 16 number arguments
+#### `Matrix.rotated(X: number, Y: number, Z: number): Matrix`
+#### `Matrix.rotated(Angles: vector): Matrix`
+* Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order Y-X-Z
+#### `Matrix.scaled(X: number, Y: number, Z: number): Matrix`
+#### `Matrix.scaled(Scale: vector): Matrix`
+* Creates a scaled Matrix
+#### `Matrix.translated(Position: vector): Matrix`
+#### `Matrix.translated(X: number, Y: number, Z: number): Matrix`
+* Creates a Matrix which has been translated to the given coordinates (specified as either a `vector` or the individual X, Y, and Z components)
 #### `ExtractAngles(): vector`
 * Extracts the orientation of the Matrix as euler angles in the YXZ rotation order
 
@@ -177,44 +206,9 @@ Additional types with methods and properties
 
 Libraries specific to the Phoenix Engine Luau runtime
 
-### `Color`
-
-#### `Color.new(R: number, G: number, B: number): Color`
-#### `Color.new(Color: vector): Color`
-* Returns a Color with the provided R, G, and B values
-* Values are expected to be in the range 0 to 1
-* This datatype is not hash consed! Two separate value-identical colors are not `rawequal` and will not behave as expected when used as table keys
 ### `Enum`
 * Contains enumerations
 * See the Enums page for details
-### `GameObject`
-
-#### `GameObject.fromComponents(Components: { string }): GameObject`
-* Creates an Object with only the specified Components
-#### `GameObject.fromId(Id: number): GameObject?`
-* Finds an Object by its internal ID. Do not rely on the ID
-#### `GameObject.new(MainComponent: string): GameObject`
-* Creates a new Object based on the specified Component, adding additional Components to make it more complete (such as `Mesh` receiving `Mesh`, `RigidBody` and `Transform` to make it fully functional)
-#### `GameObject.validComponents: { string }`
-* A list of all valid component names which can be passed into `.new`
-### `Matrix`
-
-#### `Matrix.identity: Matrix`
-* An identity matrix, the same value as what gets returned with `.new()` with no arguments
-#### `Matrix.lookAt(Eye: vector, Target: vector): Matrix`
-* Creates a Matrix at position `Eye` oriented such that the `.Forward` vector moves toward `Target`
-#### `Matrix.new(): Matrix`
-#### `Matrix.new(C1R1: number, C1R2: number, C1R3: number, C1R4: number, C2R1: number, C2R2: number, C2R3: number, C2R4: number, C3R1: number, C3R2: number, C3R3: number, C3R4: number, C4R1: number, C4R2: number, C4R3: number, C4R4: number): Matrix`
-* Returns a new identity matrix when given no arguments, and a matrix with each individual cell set when given 16 number arguments
-#### `Matrix.rotated(X: number, Y: number, Z: number): Matrix`
-#### `Matrix.rotated(Angles: vector): Matrix`
-* Creates a Matrix which has been rotated by the given Euler angles (in radians) with the rotation order Y-X-Z
-#### `Matrix.scaled(X: number, Y: number, Z: number): Matrix`
-#### `Matrix.scaled(Scale: vector): Matrix`
-* Creates a scaled Matrix
-#### `Matrix.translated(Position: vector): Matrix`
-#### `Matrix.translated(X: number, Y: number, Z: number): Matrix`
-* Creates a Matrix which has been translated to the given coordinates (specified as either a `vector` or the individual X, Y, and Z components)
 ### `_RUNTIME`
 * Describes the Luau runtime
 #### `_RUNTIME.name: string`
@@ -506,7 +500,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 * Decodes the JSON string and returns it as a value
 ### `parallel`
 * Parallelization of Luau
-#### `parallel.atomicinteger(InitialValue: number?): AtomicInteger`
+#### `parallel.atomicinteger(Id: string, InitialValue: number?): AtomicInteger`
 * Creates/finds an atomic integer with a matching ID
 #### `parallel.desynchronize()`
 * Yields the thread until the parallel phase
