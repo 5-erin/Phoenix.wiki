@@ -424,9 +424,7 @@ No members defined
 * Gives a physical position and size to an Object
 
 ### Properties:
-* `LocalSize: vector`: The Object's scale factor, relative to its parent Transform ancestor or the world origin
 * `LocalTransform: Matrix`: The Object's transformation, relative to its parent Transform ancestor or the world origin
-* `Size: vector`: The Object's world-space scale factor
 * `Transform: Matrix`: The Object's world-space transformation
 
 ### Events:
