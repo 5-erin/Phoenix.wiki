@@ -99,8 +99,14 @@ Additional types with methods and properties
 #### `Lerp(Target: Matrix, Delta: number): Matrix`
 * Linearly interpolates to the given Matrix
 
-#### `ScaleBy(Scale: vector)`
-* Scales the matrix by the given vector
+#### `WithRotation(Rotation: vector): Matrix`
+* Constructs a new Matrix with the current Matrix's Translation and Scale, and with the provided Rotation
+
+#### `WithScale(Scale: vector): Matrix`
+* Constructs a new Matrix with the current Matrix's Translation and Rotation, and with the provided Scale
+
+#### `WithTranslation(Translation: vector): Matrix`
+* Constructs a new Matrix with the current Matrix's Rotation and Scale, and with the provided Translation
 
 #### `__add(vector): Matrix`
 * Add a `vector` to a Matrix to directly offset its position by world space
@@ -162,14 +168,14 @@ Additional types with methods and properties
 #### `.Forward: vector`
 * The Forward basis vector of the Matrix
 
-#### `.Position: vector`
-* The position of the Matrix in world-space
-
 #### `.Right: vector`
 * The Right basis vector of the Matrix
 
 #### `.Scale: vector`
 * The current scale of the Matrix
+
+#### `.Translation: vector`
+* The translation of the Matrix
 
 #### `.Up: vector`
 * The Up basis vector of the Matrix
