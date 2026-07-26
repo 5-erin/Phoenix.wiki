@@ -26,6 +26,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `GetTags() : { string }`: Returns a list of all tags the Object has
 * `HasComponent(keyof<Creatables>) : boolean`: Returns whether or not the Object has the given Component
 * `HasTag(string) : (boolean)`: Returns whether or not the Object has the given `Collections` tag
+* `IsDescendantOf(GameObject) : (boolean)`: Returns whether or not the Object is a descendant (child or indirect child) of the given object
 * `RemoveComponent(keyof<Creatables>) : ()`: Removes the specified Component from the Object. Will error if does not have it (use `:HasComponent` to check beforehand)
 * `RemoveTag(string) : ()`: Removes the given `Collections` tag from the Object. Has no effect if the Object does not have the tag
 
@@ -224,12 +225,12 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `read CurrentActionName: string?`: The name of the Action currently being recorded, or `nil` if no recording is in progress
 * `read CurrentWaypoint: number`: The ID of the Action that was last finished
 * `read IsRecordingAction: boolean`: Whether an Action is currently being recorded by History
+* `RecordingEnabled: boolean`: Whether events will be recorded
 * `TargetDataModel: GameObject`: The DataModel that History will track
 
 ### Methods:
 * `ClearHistory() : ()`: Clears all recorded history
 * `DiscardAction(number) : ()`: Discards the Action by its ID
-* `EnableRecording() : ()`: Enables the main functionality of this service
 * `FinishAction(number) : ()`: Finishes the Action by its ID. Only one Action may be active at a time
 * `GetActionData(number) : HistoryAction`: Retrives information about a previously-recorded Action by its Index (Indexes, separate from IDs, are in the range 0 <= Index < `ActionHistorySize`)
 * `GetCannotRedoReason() : (string)`: Returns a message explaining why `.CanRedo` is `false`
@@ -398,13 +399,13 @@ No members defined
 * `read LoadSucceeded: boolean`: Whether or not the sound loaded successfully
 * `Looped: boolean`: Whether playback should loop once it reaches the end
 * `Playing: boolean`: Whether the Sound is currently playing (or requested to play, if `.Playing` is set to `true` by a `Script` before it has finished loading)
-* `Position: number`: The time-position of playback in number of seconds from the beginning of the file
 * `SoundFile: string`: The sound file to be played
 * `Speed: number`: The speed at which the sound plays, within the range of 0.01 to 100
+* `TimePosition: number`: The playback position of playback in number of seconds from the beginning of the file
 * `Volume: number`: The volume at which the sound plays. Must be positive
 
 ### Methods:
-* `Play() : ()`: Plays the Sound from the beginning
+* `Play() : ()`: Play the Sound from the beginning
 
 ### Events:
 * `OnLoaded(boolean)`: Fires when the Sound finishes loading, and whether it loaded successfully or not
