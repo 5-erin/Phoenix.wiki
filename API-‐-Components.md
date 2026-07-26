@@ -326,6 +326,7 @@ No members defined
 
 ### Methods:
 * `GetCursorPosition() : (vector)`: Returns the current position of the mouse cursor relative to the window as a `vector`
+* `GetViewportInputRect() : (vector, vector)`: Gets the input rectangle area, returning its position and size
 * `IsKeyPressed(self, Key: EnumKey) : boolean`: Returns whether the specified key (e.g. `Enum.Key.A`, `Enum.Key.One`) is currently being pressed
 * `IsMouseButtonPressed(self, Button: EnumMouseButton) : boolean`: Returns whether the specified mouse button (`Enum.MouseButton.Left/Middle/Right`) is currently being pressed
 * `ResetViewportInputRect() : ()`: Resets the Engine's understanding of where the viewport is on screen back to the default (occupying the entire window)
