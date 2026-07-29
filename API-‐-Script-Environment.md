@@ -59,12 +59,12 @@ Additional types with methods and properties
 * Game Objects have a "base" API (properties, methods, and events) that can be extended by giving them Components
 * The base API will be documented on the Component APIs page
 * This datatype is hash consed, `t[game]` and `t[workspace.Parent]` are guaranteed to access the same value as `game` and `workspace.Parent` are `rawequal`
-#### `GameObject.fromComponents(Components: { string }?): GameObject`
-* Creates an Object with only the specified Components
 #### `GameObject.fromId(Id: number): GameObject?`
 * Finds an Object by its internal ID. Do not rely on the ID
-#### `GameObject.new(MainComponent: string?): GameObject`
+#### `GameObject.fromTemplate(Template: string): GameObject`
 * Creates a new Object based on the specified Component, adding additional Components to make it more complete (such as `Mesh` receiving `Mesh`, `RigidBody` and `Transform` to make it fully functional)
+#### `GameObject.new(Components: { string }?): GameObject`
+* Creates an Object with only the specified Components, or a blank Object if no table is given
 #### `GameObject.validComponents: { string }`
 * A list of all valid component names which can be passed into `.new`
 ### `InputEvent`
