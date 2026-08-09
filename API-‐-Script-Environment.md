@@ -447,6 +447,7 @@ Libraries specific to the Phoenix Engine Luau runtime
 * `ImGui::Separator`
 #### `imgui.separatortext(Text: string)`
 * `ImGui::SeparatorText`
+#### imgui.setclipboardtext(Text: string) -> ()* Sets clipboard text
 #### imgui.setcursorposition((Position: vector) -> ()) & ((X: number, Y: number) -> ())* Sets the position of the Dear ImGui element cursor within the current window
 #### `imgui.setitemtooltip(Text: string)`
 * `ImGui::SetItemTooltip`

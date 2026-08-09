@@ -152,15 +152,23 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Methods:
 * `CloseTextDocuments() : ()`: Saves and closes all open text documents
+* `GetDocumentBreakpoints(self, File: string) : { DebugBreakpointInfo }`: Gets a list of all breakpoints associated with a text document. If it is not open, returns an empty table
 * `GetExplorerSelections() : { GameObject }`: Returns what is currently selected in the Explorer
+* `GetOpenTextDocuments() : { string }`: Gets a list of all open text documents
 * `GetToolNames() : { string }`: Returns a list of valid Engine tools
 * `Initialize() : ()`: Initializes the developer tools system if it was not already initialized
 * `IsToolEnabled(string) : (boolean)`: Returns whether the given tool is enabled
-* `OpenTextDocument(string, number?) : ()`: Opens a text file. This requires Developer Mode to be enabled to have any effect
+* `OpenTextDocument(string, number?, boolean?) : ()`: Opens a text file. This requires Developer Mode to be enabled to have any effect
 * `SaveTextDocuments() : ()`: Saves all open text documents
+* `SetDocumentBreakpoints(self, File: string, Breakpoints: { read DebugBreakpointInfo }) : ()`: Sets the breakpoints of a text document. This will queue if the document is not open at the time of the call
 * `SetExplorerRoot(GameObject) : ()`: Changes the Root of the built-in Explorer's hierarchy view
 * `SetExplorerSelections({ GameObject }) : ()`: Changes the built-in Explorer's Object selections to the specified Objects
 * `SetToolEnabled(string, boolean) : ()`: Enabled/disables the given tool
+
+### Events:
+* `BreakpointRemoved(string, number)`: nil
+* `BreakpointUpdated(string, DebugBreakpointInfo)`: Fires when a breakpoint is added or modified
+* `DebuggerRequestedStop()`: nil
 
 ## `DirectionalLight`
 
@@ -388,6 +396,7 @@ No members defined
 * `CreateVM(string) : ()`: Creates a new Luau VM with the given name. The `workspace` and `game` globals of the VM are taken from the currently-bound DataModel
 * `DetachDebuggerFromVM(string) : ()`: Detaches the Developer-mode exclusive debugger from a VM, if it is attached. No effect otherwise
 * `RunInVM (VmName: string, Code: string, ChunkName: string) : (boolean, string?)`: Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
+* `SetScriptBreakpoint (VM: string, ScriptPath: string, Line: number, Enabled: boolean) : number`: Sets the breakpoint for a given script
 * `SetVMAllowedExecutionTime(string, number) : ()`: Sets how long script coroutines are allowed to run for, in seconds, before yielding. Scripts that overrun this duration will error
 
 ## `Sound`
