@@ -166,9 +166,9 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `SetToolEnabled(string, boolean) : ()`: Enabled/disables the given tool
 
 ### Events:
-* `BreakpointRemoved(string, number)`: nil
+* `BreakpointRemoved(string, number)`: Fires when a breakpoint is removed, providing the file and line number
 * `BreakpointUpdated(string, DebugBreakpointInfo)`: Fires when a breakpoint is added or modified
-* `DebuggerRequestedStop()`: nil
+* `DebuggerRequestedStop()`: Fires when the developer clicks 'Stop' in the debugger
 
 ## `DirectionalLight`
 
@@ -396,8 +396,11 @@ No members defined
 * `CreateVM(string) : ()`: Creates a new Luau VM with the given name. The `workspace` and `game` globals of the VM are taken from the currently-bound DataModel
 * `DetachDebuggerFromVM(string) : ()`: Detaches the Developer-mode exclusive debugger from a VM, if it is attached. No effect otherwise
 * `RunInVM (VmName: string, Code: string, ChunkName: string) : (boolean, string?)`: Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
-* `SetScriptBreakpoint (VM: string, ScriptPath: string, Line: number, Enabled: boolean) : number`: Sets the breakpoint for a given script
+* `SetScriptBreakpoint (VM: string, ScriptPath: string, Line: number, Enabled: boolean) : number`: Sets the breakpoint for a given script, returning the line number it was applied to. If the script has not loaded yet, it will queue the breakpoint and return the requested line number. The line number may be different than what was requested. Changes for queued breakpoints are signaled by `.BreakpointMoved`
 * `SetVMAllowedExecutionTime(string, number) : ()`: Sets how long script coroutines are allowed to run for, in seconds, before yielding. Scripts that overrun this duration will error
+
+### Events:
+* `BreakpointMoved(string, number, number)`: Fires when a breakpoint queued by `:SetScriptBreakpoint` is applied to a different line number than originally requested
 
 ## `Sound`
 
@@ -455,7 +458,7 @@ No members defined
 
 
 ### Events:
-* `OnClicked()`: nil
+* `OnClicked()`: Fires when the button is clicked
 
 ## `UIFrame`
 
