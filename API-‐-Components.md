@@ -262,7 +262,7 @@ No members defined
 * `Write(self, Message: string, Type: EnumLogType, ExtraTags: string?) : ()`: Log a message
 
 ### Events:
-* `OnMessaged(number, EnumLogType, string, string, unknown)`: Fires whenever a Log Message is created
+* `OnMessaged(number, EnumLogType, string, string, { LoggingLogValue })`: Fires whenever a Log Message is created
 
 ## `Mesh`
 
