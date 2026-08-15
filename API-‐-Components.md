@@ -20,7 +20,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `FindChild(string) : (GameObject?)`: Returns a child Object with the given name, or `nil` if one doesn't exist
 * `FindChildWithComponent<T>(self, T & keyof<Components>) : GameObject & index<Components, T>`: Returns a child Object which has the given component, or `nil` if one doesn't exist
 * `GetChildren() : { GameObject }`: Returns a list of the Object's direct children
-* `GetComponents() : keyof<Creatables>`: Returns a list of the names of all Components that the Object currently has
+* `GetComponents() : { keyof<Creatables> }`: Returns a list of the names of all Components that the Object currently has
 * `GetDescendants() : { GameObject }`: Returns all descendants of the Object (i.e. its children, and their children, etc)
 * `GetFullName() : (string)`: Returns the full, hierarchal path of the Object
 * `GetTags() : { string }`: Returns a list of all tags the Object has
