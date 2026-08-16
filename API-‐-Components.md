@@ -42,7 +42,6 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Properties:
 * `Animation: string`: The animation file
-* `read Loaded: boolean`: Whether the animation has been loaded into an `Animator` and can be played
 * `Looped: boolean`: Whether the track should loop when it reaches the end
 * `Playing: boolean`: Whether the track is playing
 * `Time: number`: The current time position of the track
