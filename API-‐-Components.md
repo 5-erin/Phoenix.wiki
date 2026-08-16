@@ -187,7 +187,6 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * Inspect and manipulate various parts of the Engine
 
 ### Properties:
-* `read BoundDataModel: GameObject`: The DataModel object that is currently bound
 * `read CommitHash: string`: The Git commit that was used to produce this Engine build
 * `read CommitTag: string`: The relationship between the Engine's commit at the nearest Release tag
 * `read Framerate: number`: The Engine's current framerate
@@ -197,10 +196,12 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `read Version: string`: The version of the Engine build
 
 ### Methods:
-* `BindDataModel(GameObject & EcDataModel) : ()`: Switches Data Models to the specified Object
+* `BindDataModel(self, DataModel: GameObject & EcDataModel) : ()`: Binds the datamodel provided. Bound datamodels fire their `OnFrameBegin` events
 * `GetCliArguments() : { string }`: Returns the list of launch arguments given to the Engine. The first item is always a path to the Engine executable
 * `GetConfigValue(self, Key: string) : JsonDecodable`: Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
+* `SetForegroundDataModel(self, DataModel: GameObject & EcDataModel) : ()`: Switches the foreground datamodel to the one provided. Foreground datamodels are what are rendered on screen
 * `ShowMessageBox(self, Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?) : number`: Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
+* `UnbindDataModel(self, DataModel: GameObject & EcDataModel) : ()`: Unbinds a previously bound datamodel
 
 ## `Environment`
 
