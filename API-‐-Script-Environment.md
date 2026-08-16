@@ -549,5 +549,3 @@ Additional global variables
 * The GameObject acting as the Data Model of the Engine
 #### `warn<T...>(...: T...): ()`
 * Same as `print`, except generates a Warning message
-#### `workspace: GameObject & EcWorkspace`
-* Shorthand for `game.Workspace`

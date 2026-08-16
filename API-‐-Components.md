@@ -36,18 +36,12 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `OnTreeEnabledChanged(boolean)`: Fires when the value of `.TreeEnabled` changes
 * `OnWorkspaceChanged(GameObject, GameObject)`: Fires when the Object moves between Workspaces
 
-## `AnimationAsset`
+## `Animation`
 
-* A reference to a specific animation asset file
+* An animation, loaded in an `Animator`
 
 ### Properties:
 * `Animation: string`: The animation file
-
-## `AnimationState`
-
-* The playback state of a specific animation asset that is loaded in an `Animator`
-
-### Properties:
 * `Looped: boolean`: Whether the track should loop when it reaches the end
 * `Playing: boolean`: Whether the track is playing
 * `Time: number`: The current time position of the track
@@ -61,7 +55,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Animating: boolean`: Whether the `Animator` will step its animations
 
 ### Methods:
-* `LoadAnimation (EcAnimationAsset) : EcAnimationState`: Load an animation asset into the `Animator` to prepare it for playback
+* `LoadAnimation (EcAnimation) : EcAnimation`: Load an animation asset into the `Animator` to prepare it for playback
 
 ## `AssetManager`
 
