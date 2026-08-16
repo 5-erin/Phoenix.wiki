@@ -38,10 +38,11 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ## `Animation`
 
-* An animation, loaded in an `Animator`
+* An animation
 
 ### Properties:
 * `Animation: string`: The animation file
+* `read Loaded: boolean`: Whether the animation has been loaded into an `Animator` and can be played
 * `Looped: boolean`: Whether the track should loop when it reaches the end
 * `Playing: boolean`: Whether the track is playing
 * `Time: number`: The current time position of the track
@@ -55,7 +56,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `Animating: boolean`: Whether the `Animator` will step its animations
 
 ### Methods:
-* `LoadAnimation (EcAnimation) : EcAnimation`: Load an animation asset into the `Animator` to prepare it for playback
+* `LoadAnimation (EcAnimation) : ()`: Loads an animation asset into the `Animator` to prepare it for playback
 
 ## `AssetManager`
 
