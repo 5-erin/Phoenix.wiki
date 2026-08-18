@@ -54,9 +54,6 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 ### Properties:
 * `Animating: boolean`: Whether the `Animator` will step its animations
 
-### Methods:
-* `LoadAnimation (EcAnimation) : ()`: Loads an animation asset into the `Animator` to prepare it for playback
-
 ## `AssetManager`
 
 * Used to manipulate assets within the Engine
