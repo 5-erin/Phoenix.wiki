@@ -469,10 +469,13 @@ No members defined
 
 ## `UIText`
 
-* Text (not functional)
+* Text
+* The scale depends on the minimum of the two axes of Size
 
 ### Properties:
 * `Text: string`: The text string to be displayed
+* `TextColor: Color`: The color of the text
+* `TextTransparency: number`: The transparency of the text
 
 ## `UITransform`
 
