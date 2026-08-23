@@ -451,8 +451,8 @@ No members defined
 * `IsHovering: boolean`: Whether the cursor is currently hovering over the button
 
 ### Events:
-* `ClickChanged()`: Fires when the button click state is changed, providing whether it is currently held or released
-* `HoverChanged()`: Fires when the button hover state is changed, providing whether or not it is currently being hovered
+* `ClickChanged(boolean)`: Fires when the button click state is changed, providing whether it is currently held or released
+* `HoverChanged(boolean)`: Fires when the button hover state is changed, providing whether or not it is currently being hovered
 
 ## `UIFrame`
 
