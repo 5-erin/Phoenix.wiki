@@ -446,9 +446,13 @@ No members defined
 
 * Button behaviour
 
+### Properties:
+* `IsClicking: boolean`: Whether the cursor is currently holding the button down
+* `IsHovering: boolean`: Whether the cursor is currently hovering over the button
 
 ### Events:
-* `OnClicked()`: Fires when the button is clicked
+* `ClickChanged()`: Fires when the button click state is changed, providing whether it is currently held or released
+* `HoverChanged()`: Fires when the button hover state is changed, providing whether or not it is currently being hovered
 
 ## `UIFrame`
 
