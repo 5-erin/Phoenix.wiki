@@ -197,6 +197,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `GetCliArguments() : { string }`: Returns the list of launch arguments given to the Engine. The first item is always a path to the Engine executable
 * `GetConfigValue(self, Key: string) : JsonDecodable`: Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
 * `SetForegroundDataModel(self, DataModel: GameObject & EcDataModel) : ()`: Switches the foreground datamodel to the one provided. Foreground datamodels are what are rendered on screen
+* `SetWindowTitle(string) : ()`: Sets the title of the game window
 * `ShowMessageBox(self, Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?) : number`: Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
 * `UnbindDataModel(self, DataModel: GameObject & EcDataModel) : ()`: Unbinds a previously bound datamodel
 
