@@ -31,10 +31,10 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `RemoveTag(string) : ()`: Removes the given `Collections` tag from the Object. Has no effect if the Object does not have the tag
 
 ### Events:
-* `OnTagAdded(string)`: Fires when the Object receives a new tag, passing the tag to the callback
-* `OnTagRemoved(string)`: Fires when the Object loses a tag, passing the tag to the callback
-* `OnTreeEnabledChanged(boolean)`: Fires when the value of `.TreeEnabled` changes
-* `OnWorkspaceChanged(GameObject, GameObject)`: Fires when the Object moves between Workspaces
+* `OnTagAdded(Tag: string)`: Fires when the Object receives a new tag, passing the tag to the callback
+* `OnTagRemoved(Tag: string)`: Fires when the Object loses a tag, passing the tag to the callback
+* `OnTreeEnabledChanged(TreeEnabled: boolean)`: Fires when the value of `.TreeEnabled` changes
+* `OnWorkspaceChanged(Previous: GameObject, Current: GameObject)`: Fires when the Object moves between Workspaces
 
 ## `Animation`
 
@@ -99,11 +99,11 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Methods:
 * `GetCollections() : { string }`: Returns a list of all collections that the Collections system has recognized. They may be empty. Order is *not* guaranteed
-* `GetComponentCreatedSignal<T>(self, Component: T & keyof<Components>, DataModel: (GameObject & EcDataModel)?) : EventSignal<GameObject & index<Components, T>>`: Returns a signal that fires when a given component is created from the world
-* `GetComponentDeletedSignal(self, Component: keyof<Components>, DataModel: (GameObject & EcDataModel)?) : EventSignal<GameObject>`: Returns a signal that fires when a given component is deleted from the world
+* `GetComponentCreatedSignal<T>(self, Component: T & keyof<Components>, DataModel: (GameObject & EcDataModel)?) : EventSignal<(Object: GameObject & index<Components, T>) -> (), GameObject & index<Components, T>>`: Returns a signal that fires when a given component is created from the world
+* `GetComponentDeletedSignal(self, Component: keyof<Components>, DataModel: (GameObject & EcDataModel)?) : EventSignal<(Object: GameObject) -> (), GameObject>`: Returns a signal that fires when a given component is deleted from the world
 * `GetObjectsWithComponent<T>(self, Component: T & keyof<Components>, DataModel: (GameObject & EcDataModel)?) : GameObject & index<Components, T>`: Returns a list of all objects with the given component
-* `GetTagAddedSignal(string) : EventSignal<GameObject>`: Returns a signal that fires when the given tag is added to any Objects
-* `GetTagRemovedSignal(string) : EventSignal<GameObject>`: Returns a signal that fires when the given tag is removed from any Objects, including when an Object with a tag is `:Destroy`'d
+* `GetTagAddedSignal(string) : EventSignal<(Object: GameObject) -> (), GameObject>`: Returns a signal that fires when the given tag is added to any Objects
+* `GetTagRemovedSignal(string) : EventSignal<(Object: GameObject) -> (), GameObject>`: Returns a signal that fires when the given tag is removed from any Objects, including when an Object with a tag is `:Destroy`'d
 * `GetTagged(string) : { GameObject }`: Returns a list containing all Objects with the given tag
 
 ## `DataModel`
@@ -123,7 +123,7 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 
 ### Events:
 * `Closing()`: This event fires when the datamodel is closing. Do not yield within the callback as the thread may never be resumed again
-* `OnFrameBegin(number)`: Fires at the beginning of a frame, passing in the time elapsed since the last frame (delta time)
+* `OnFrameBegin(DeltaTime: number)`: Fires at the beginning of a frame, passing in the time elapsed since the last frame (delta time)
 
 ## `DeveloperTools`
 
@@ -157,8 +157,8 @@ The Engine has a compositional object system. `GameObject`s have "base" APIs (pr
 * `SetToolEnabled(string, boolean) : ()`: Enabled/disables the given tool
 
 ### Events:
-* `BreakpointRemoved(string, number)`: Fires when a breakpoint is removed, providing the file and line number
-* `BreakpointUpdated(string, DebugBreakpointInfo)`: Fires when a breakpoint is added or modified
+* `BreakpointRemoved(File: string, Line: number)`: Fires when a breakpoint is removed
+* `BreakpointUpdated(File: string, Breakpoint: DebugBreakpointInfo)`: Fires when a breakpoint is added or modified
 * `DebuggerRequestedStop()`: Fires when the developer clicks 'Stop' in the debugger
 
 ## `DirectionalLight`
@@ -255,7 +255,7 @@ No members defined
 * `Write(self, Message: string, Type: EnumLogType, ExtraTags: string?) : ()`: Log a message
 
 ### Events:
-* `OnMessaged(number, EnumLogType, string, string, { LoggingLogValue })`: Fires whenever a Log Message is created
+* `OnMessaged(Time: number, Type: EnumLogType, Message: string, ExtraTags: string, Values: { LoggingLogValue })`: Fires whenever a Log Message is created
 
 ## `Mesh`
 
@@ -332,9 +332,9 @@ No members defined
 * `SetViewportInputRect(vector, vector) : ()`: Configures the Engine to act as through the Viewport is at the given position with the given size. Does *not* change where the viewport is actually rendered
 
 ### Events:
-* `KeyEvent(KeyInputEvent)`: Fires whenever a key-related event occurs
-* `MouseButtonEvent(MouseButtonInputEvent)`: Fires whenever a mouse-button-related event occurs
-* `ScrollEvent(ScrollInputEvent)`: Fires whenever the player scrolls with a scroll device (such as the mouse wheel)
+* `KeyEvent(Event: KeyInputEvent)`: Fires whenever a key-related event occurs
+* `MouseButtonEvent(Event: MouseButtonInputEvent)`: Fires whenever a mouse-button-related event occurs
+* `ScrollEvent(Event: ScrollInputEvent)`: Fires whenever the player scrolls with a scroll device (such as the mouse wheel)
 
 ## `PointLight`
 
@@ -391,7 +391,7 @@ No members defined
 * `SetVMAllowedExecutionTime(string, number) : ()`: Sets how long script coroutines are allowed to run for, in seconds, before yielding. Scripts that overrun this duration will error
 
 ### Events:
-* `BreakpointMoved(string, number, number)`: Fires when a breakpoint queued by `:SetScriptBreakpoint` is applied to a different line number than originally requested
+* `BreakpointMoved(File: string, RequestedLine: number, ActualLine: number)`: Fires when a breakpoint queued by `:SetScriptBreakpoint` is applied to a different line number than originally requested
 
 ## `Sound`
 
@@ -430,7 +430,7 @@ No members defined
 * `Transform: Matrix`: The Object's world-space transformation
 
 ### Events:
-* `OnScriptMoved(Matrix, Matrix)`: Fires when a script moves the object
+* `OnScriptMoved(Previous: Matrix, Current: Matrix)`: Fires when a script moves the object
 
 ## `TreeLink`
 
@@ -449,8 +449,8 @@ No members defined
 * `IsHovering: boolean`: Whether the cursor is currently hovering over the button
 
 ### Events:
-* `ClickChanged(boolean)`: Fires when the button click state is changed, providing whether it is currently held or released
-* `HoverChanged(boolean)`: Fires when the button hover state is changed, providing whether or not it is currently being hovered
+* `ClickChanged(IsHolding: boolean)`: Fires when the button click state changes
+* `HoverChanged(IsHovering: boolean)`: Fires when the button hover state changes
 
 ## `UIFrame`
 
