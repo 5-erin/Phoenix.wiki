@@ -410,9 +410,6 @@ No members defined
 ### Methods:
 * `Play() : ()`: Play the Sound from the beginning
 
-### Events:
-* `OnLoaded(boolean)`: Fires when the Sound finishes loading, and whether it loaded successfully or not
-
 ## `SpotLight`
 
 * A light which emits in a conical shape
