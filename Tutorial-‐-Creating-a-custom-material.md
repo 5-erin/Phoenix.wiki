@@ -90,7 +90,7 @@ To create your Material, type the desired name into the box labelled "New blank 
 
 ![Material configuration with purple-and-black checkerboard cube](https://github.com/user-attachments/assets/7b04435f-e8a4-42ff-9a3b-f8b7464efdec)
 
-Uh oh! Looks like the Material Editor has assigned an invalid default texture. Instead of `textures/materials/plastic.jpg`, it has assigned `textures/materials/plastic.png`. To fix this, scroll down to the "Color Map" input box, and change the value to the correct version. Then, scroll to the bottom, and `Save changes`:
+To change the texture, if desired, scroll down to the "Color Map" input box, and change the value to the correct version. Then, scroll to the bottom, and `Save changes`:
 
 ![Change file](https://github.com/user-attachments/assets/8c498714-0b1d-4043-af6b-8ec822f72585)
 
@@ -102,7 +102,7 @@ Uh oh! Looks like the Material Editor has assigned an invalid default texture. I
 
 ![Fixed cube view, no checkerboard](https://github.com/user-attachments/assets/659d96a9-9337-4dec-8e61-14da64088a2a)
 
-Now it looks like the default `plastic` material, but we want to apply a custom shader to it.
+We want to apply a custom shader to it.
 
 Scroll back up to the `Shader` input box, and enter in the file name of your shader, without the extension:
 

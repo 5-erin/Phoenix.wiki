@@ -41,131 +41,131 @@ read TreeEnabled: boolean
 Whether this object and all of its ancestors are enabled
 
 
-### Methods:
+### Methods
 ```luau
-AddComponent(keyof<Creatables>) : ()
+function AddComponent(Component: keyof<Creatables>)
 ```
 
 Adds the specified Component to the Object. Will error if it already has it (use `:HasComponent` to check beforehand)
 
 ```luau
-AddTag(string) : ()
+function AddTag(Tag: string)
 ```
 
 Adds a `Collections` tag to the Object. Has no effect if the Object already has the tag
 
 ```luau
-AsComponent<T>(self, Component: T & keyof<Components>) : (GameObject & index<Components, T>)?
+function AsComponent<T>(Component: T & keyof<Components>): (GameObject & index<Components, T>)?
 ```
 
 Returns `nil` if the component does not exist on the object, and, in Luau, a narrowed type if it does
 
 ```luau
-Destroy() : ()
+function Destroy()
 ```
 
 Marks the Object as "pending for destruction". This may or may not remove the Object from memory immediately, depending on whether the Engine is keeping a internal reference to it
 
 ```luau
-Duplicate<T>(self & T) : GameObject & T
+function Duplicate<T>( & T): GameObject & T
 ```
 
 Creates a duplicate of the Object
 
 ```luau
-FindChild(string) : (GameObject?)
+function FindChild(ChildName: string): GameObject?
 ```
 
 Returns a child Object with the given name, or `nil` if one doesn't exist
 
 ```luau
-FindChildWithComponent<T>(self, T & keyof<Components>) : GameObject & index<Components, T>
+function FindChildWithComponent<T>(T & keyof<Components>): GameObject & index<Components, T>
 ```
 
 Returns a child Object which has the given component, or `nil` if one doesn't exist
 
 ```luau
-GetChildren() : { GameObject }
+function GetChildren(): { GameObject }
 ```
 
 Returns a list of the Object's direct children
 
 ```luau
-GetComponents() : { keyof<Creatables> }
+function GetComponents(): { keyof<Creatables> }
 ```
 
 Returns a list of the names of all Components that the Object currently has
 
 ```luau
-GetDescendants() : { GameObject }
+function GetDescendants(): { GameObject }
 ```
 
 Returns all descendants of the Object (i.e. its children, and their children, etc)
 
 ```luau
-GetFullName() : (string)
+function GetFullName(): string
 ```
 
 Returns the full, hierarchal path of the Object
 
 ```luau
-GetTags() : { string }
+function GetTags(): { string }
 ```
 
 Returns a list of all tags the Object has
 
 ```luau
-HasComponent(keyof<Creatables>) : boolean
+function HasComponent(Component: keyof<Creatables>): boolean
 ```
 
 Returns whether or not the Object has the given Component
 
 ```luau
-HasTag(string) : (boolean)
+function HasTag(Tag: string): boolean
 ```
 
 Returns whether or not the Object has the given `Collections` tag
 
 ```luau
-IsDescendantOf(GameObject) : (boolean)
+function IsDescendantOf(Ancestor: GameObject): boolean
 ```
 
 Returns whether or not the Object is a descendant (child or indirect child) of the given object
 
 ```luau
-RemoveComponent(keyof<Creatables>) : ()
+function RemoveComponent(Component: keyof<Creatables>)
 ```
 
 Removes the specified Component from the Object. Will error if does not have it (use `:HasComponent` to check beforehand)
 
 ```luau
-RemoveTag(string) : ()
+function RemoveTag(Tag: string)
 ```
 
 Removes the given `Collections` tag from the Object. Has no effect if the Object does not have the tag
 
 
-### Events:
+### Events
 ```luau
-OnTagAdded(Tag: string)
+OnTagAdded:Connect(function(Tag: string)
 ```
 
 Fires when the Object receives a new tag, passing the tag to the callback
 
 ```luau
-OnTagRemoved(Tag: string)
+OnTagRemoved:Connect(function(Tag: string)
 ```
 
 Fires when the Object loses a tag, passing the tag to the callback
 
 ```luau
-OnTreeEnabledChanged(TreeEnabled: boolean)
+OnTreeEnabledChanged:Connect(function(TreeEnabled: boolean)
 ```
 
 Fires when the value of `.TreeEnabled` changes
 
 ```luau
-OnWorkspaceChanged(Previous: GameObject, Current: GameObject)
+OnWorkspaceChanged:Connect(function(Previous: GameObject, Current: GameObject)
 ```
 
 Fires when the Object moves between Workspaces
@@ -224,63 +224,63 @@ Whether the `Animator` will step its animations
 * Used to manipulate assets within the Engine
 
 
-### Methods:
+### Methods
 ```luau
-GetMeshData(string) : MeshAssetData
+function GetMeshData(Id: string): MeshAssetData
 ```
 
 Returns the provided mesh data associated with the provided path
 
 ```luau
-ImportModel(string) : GameObject & EcModel & EcTransform
+function ImportModel(Path: string): GameObject & EcModel & EcTransform
 ```
 
 Imports the glTF 2.0 model at the provided path and returns it as a `Model` GameObject
 
 ```luau
-LoadScene(string) : ({ GameObject }?, string)
+function LoadScene(Path: string): ({ GameObject }?, string)
 ```
 
 Loads `GameObject`s from the scene file at the provided path, returning a list of the root objects or `nil` and an error message upon failure
 
 ```luau
-QueueLoadTexture(string, boolean?) : ()
+function QueueLoadTexture(Path: string, LoadInLinearSpace: boolean?)
 ```
 
 Queues a texture to be preloaded
 
 ```luau
-SaveMesh(string, string) : ()
+function SaveMesh(Id: string, Path: string)
 ```
 
 Saves the mesh data at the provided path to a file
 
 ```luau
-SaveScene(self, RootNodes: { GameObject }, Path: string) : (boolean, string?)
+function SaveScene(RootNodes: { GameObject }, Path: string): (boolean, string?)
 ```
 
 Saves the list of `GameObject`s to the provided path, returning whether the operation succeeded
 
 ```luau
-SetMeshData(self, Id: string, MeshData: MeshAssetData | buffer) : ()
+function SetMeshData(Id: string, MeshData: MeshAssetData | buffer)
 ```
 
 Associates the provided mesh data with the provided path
 
 ```luau
-UnloadMaterial(string) : ()
+function UnloadMaterial(Material: string)
 ```
 
 Removes the given Material path from the Engine's cache
 
 ```luau
-UnloadMesh(string) : ()
+function UnloadMesh(Mesh: string)
 ```
 
 Removes the given Mesh path from the Engine's cache
 
 ```luau
-UnloadTexture(string) : ()
+function UnloadTexture(Texture: string)
 ```
 
 Removes the given texture from the Engine's cache, forcing it to be reloaded upon next use
@@ -342,45 +342,45 @@ Whether it is affected by the built-in controller (`W`/`A`/`S`/`D` horizontal mo
 * Tags can be added to Objects with `Object:AddTag`, removed with `Object:RemoveTag`, and checked with `Object:HasTag`
 
 
-### Methods:
+### Methods
 ```luau
-GetCollections() : { string }
+function GetCollections(): { string }
 ```
 
 Returns a list of all collections that the Collections system has recognized. They may be empty. Order is *not* guaranteed
 
 ```luau
-GetComponentCreatedSignal<T>(self, Component: T & keyof<Components>, DataModel: (GameObject & EcDataModel)?) : EventSignal<(Object: GameObject & index<Components, T>) -> (), GameObject & index<Components, T>>
+function GetComponentCreatedSignal<T>(Component: T & keyof<Components>, DataModel: (GameObject & EcDataModel)?): EventSignal<(Object: GameObject & index<Components, T>) -> (), GameObject & index<Components, T>>
 ```
 
 Returns a signal that fires when a given component is created from the world
 
 ```luau
-GetComponentDeletedSignal(self, Component: keyof<Components>, DataModel: (GameObject & EcDataModel)?) : EventSignal<(Object: GameObject) -> (), GameObject>
+function GetComponentDeletedSignal(Component: keyof<Components>, DataModel: (GameObject & EcDataModel)?): EventSignal<(Object: GameObject) -> (), GameObject>
 ```
 
 Returns a signal that fires when a given component is deleted from the world
 
 ```luau
-GetObjectsWithComponent<T>(self, Component: T & keyof<Components>, DataModel: (GameObject & EcDataModel)?) : GameObject & index<Components, T>
+function GetObjectsWithComponent<T>(Component: T & keyof<Components>, DataModel: (GameObject & EcDataModel)?): GameObject & index<Components, T>
 ```
 
 Returns a list of all objects with the given component
 
 ```luau
-GetTagAddedSignal(string) : EventSignal<(Object: GameObject) -> (), GameObject>
+function GetTagAddedSignal(Tag: string): EventSignal<(Object: GameObject) -> (), GameObject>
 ```
 
 Returns a signal that fires when the given tag is added to any Objects
 
 ```luau
-GetTagRemovedSignal(string) : EventSignal<(Object: GameObject) -> (), GameObject>
+function GetTagRemovedSignal(Tag: string): EventSignal<(Object: GameObject) -> (), GameObject>
 ```
 
 Returns a signal that fires when the given tag is removed from any Objects, including when an Object with a tag is `:Destroy`'d
 
 ```luau
-GetTagged(string) : { GameObject }
+function GetTagged(Tag: string): { GameObject }
 ```
 
 Returns a list containing all Objects with the given tag
@@ -416,35 +416,35 @@ VM: string
 The Luau Virtual Machine that Scripts bound to this Data Model will run in
 
 
-### Methods:
+### Methods
 ```luau
-BindToClose(self, Callback: () -> ()) : ()
+function BindToClose(Callback: () -> ())
 ```
 
 Sets a callback that is invoked when the datamodel is being destroyed. May only be called once. Callback cannot yield
 
 ```luau
-Close(number?) : ()
+function Close(ExitCode: number?)
 ```
 
 Closes the application with the specified exit code integer or 0
 
 ```luau
-GetService<T>(self, Service: keyof<Services> & T) : GameObject & index<Services, T>
+function GetService<T>(Service: keyof<Services> & T): GameObject & index<Services, T>
 ```
 
 Gets the Object representing the specified Service. If it does not exist yet in the Data Model, it is created
 
 
-### Events:
+### Events
 ```luau
-Closing()
+Closing:Connect(function()
 ```
 
 This event fires when the datamodel is closing. Do not yield within the callback as the thread may never be resumed again
 
 ```luau
-OnFrameBegin(DeltaTime: number)
+OnFrameBegin:Connect(function(DeltaTime: number)
 ```
 
 Fires at the beginning of a frame, passing in the time elapsed since the last frame (delta time)
@@ -516,101 +516,101 @@ ShadersShown: boolean
 Whether the Shaders tool is enabled
 
 
-### Methods:
+### Methods
 ```luau
-CloseTextDocuments() : ()
+function CloseTextDocuments()
 ```
 
 Saves and closes all open text documents
 
 ```luau
-GetDocumentBreakpoints(self, File: string) : { DebugBreakpointInfo }
+function GetDocumentBreakpoints(File: string): { DebugBreakpointInfo }
 ```
 
 Gets a list of all breakpoints associated with a text document. If it is not open, returns an empty table
 
 ```luau
-GetExplorerSelections() : { GameObject }
+function GetExplorerSelections(): { GameObject }
 ```
 
 Returns what is currently selected in the Explorer
 
 ```luau
-GetOpenTextDocuments() : { string }
+function GetOpenTextDocuments(): { string }
 ```
 
 Gets a list of all open text documents
 
 ```luau
-GetToolNames() : { string }
+function GetToolNames(): { string }
 ```
 
 Returns a list of valid Engine tools
 
 ```luau
-Initialize() : ()
+function Initialize()
 ```
 
 Initializes the developer tools system if it was not already initialized
 
 ```luau
-IsToolEnabled(string) : (boolean)
+function IsToolEnabled(ToolName: string): boolean
 ```
 
 Returns whether the given tool is enabled
 
 ```luau
-OpenTextDocument(string, number?, boolean?) : ()
+function OpenTextDocument(Path: string, Line: number?, TakeFocus: boolean?)
 ```
 
 Opens a text file. This requires Developer Mode to be enabled to have any effect
 
 ```luau
-SaveTextDocuments() : ()
+function SaveTextDocuments()
 ```
 
 Saves all open text documents
 
 ```luau
-SetDocumentBreakpoints(self, File: string, Breakpoints: { read DebugBreakpointInfo }) : ()
+function SetDocumentBreakpoints(File: string, Breakpoints: { read DebugBreakpointInfo })
 ```
 
 Sets the breakpoints of a text document. This will queue if the document is not open at the time of the call
 
 ```luau
-SetExplorerRoot(GameObject) : ()
+function SetExplorerRoot(Root: GameObject)
 ```
 
 Changes the Root of the built-in Explorer's hierarchy view
 
 ```luau
-SetExplorerSelections({ GameObject }) : ()
+function SetExplorerSelections(Selections: { GameObject })
 ```
 
 Changes the built-in Explorer's Object selections to the specified Objects
 
 ```luau
-SetToolEnabled(string, boolean) : ()
+function SetToolEnabled(ToolName: string, Enabled: boolean)
 ```
 
 Enabled/disables the given tool
 
 
-### Events:
+### Events
 ```luau
-BreakpointRemoved(File: string, Line: number)
+BreakpointRemoved:Connect(function(File: string, Line: number)
 ```
 
 Fires when a breakpoint is removed
 
 ```luau
-BreakpointUpdated(File: string, Breakpoint: DebugBreakpointInfo)
+BreakpointUpdated:Connect(function(File: string, Breakpoint: DebugBreakpointInfo)
 ```
 
 Fires when a breakpoint is added or modified
 
 ```luau
-DebuggerRequestedStop()
+DebuggerRequestedStop:Connect(function()
 ```
 
 Fires when the developer clicks 'Stop' in the debugger
@@ -742,45 +742,45 @@ read Version: string
 The version of the Engine build
 
 
-### Methods:
+### Methods
 ```luau
-BindDataModel(self, DataModel: GameObject & EcDataModel) : ()
+function BindDataModel(DataModel: GameObject & EcDataModel)
 ```
 
 Binds the datamodel provided. Bound datamodels fire their `OnFrameBegin` events
 
 ```luau
-GetCliArguments() : { string }
+function GetCliArguments(): { string }
 ```
 
 Returns the list of launch arguments given to the Engine. The first item is always a path to the Engine executable
 
 ```luau
-GetConfigValue(self, Key: string) : JsonDecodable
+function GetConfigValue(Key: string): JsonDecodable
 ```
 
 Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
 
 ```luau
-SetForegroundDataModel(self, DataModel: GameObject & EcDataModel) : ()
+function SetForegroundDataModel(DataModel: GameObject & EcDataModel)
 ```
 
 Switches the foreground datamodel to the one provided. Foreground datamodels are what are rendered on screen
 
 ```luau
-SetWindowTitle(string) : ()
+function SetWindowTitle(Title: string)
 ```
 
 Sets the title of the game window
 
 ```luau
-ShowMessageBox(self, Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?) : number
+function ShowMessageBox(Title: string, Message: string, Buttons: 'ok' | 'okcancel' | 'yesno' | 'yesnocancel' | nil, Icon: 'info' | 'warning' | 'error' | 'question' | nil, DefaultButton: number?): number
 ```
 
 Shows a message box to the player with the given specification. The returned number with be the selected option: `0` for Cancel/No, `1` for Ok/Yes, `2` for No in `yesnocancel`. This is a blocking operation and no scripts or other parts of the Engine run until the message is dismissed. Avoid using quotes and backticks in the message
 
 ```luau
-UnbindDataModel(self, DataModel: GameObject & EcDataModel) : ()
+function UnbindDataModel(DataModel: GameObject & EcDataModel)
 ```
 
 Unbinds a previously bound datamodel
@@ -882,63 +882,63 @@ TargetDataModel: GameObject
 The DataModel that History will track
 
 
-### Methods:
+### Methods
 ```luau
-ClearHistory() : ()
+function ClearHistory()
 ```
 
 Clears all recorded history
 
 ```luau
-DiscardAction(number) : ()
+function DiscardAction(Id: number)
 ```
 
 Discards the Action by its ID
 
 ```luau
-FinishAction(number) : ()
+function FinishAction(Id: number)
 ```
 
 Finishes the Action by its ID. Only one Action may be active at a time
 
 ```luau
-GetActionData(number) : HistoryAction
+function GetActionData(Index: number): HistoryAction
 ```
 
 Retrives information about a previously-recorded Action by its Index (Indexes, separate from IDs, are in the range 0 <= Index < `ActionHistorySize`)
 
 ```luau
-GetCannotRedoReason() : (string)
+function GetCannotRedoReason(): string
 ```
 
 Returns a message explaining why `.CanRedo` is `false`
 
 ```luau
-GetCannotUndoReason() : (string)
+function GetCannotUndoReason(): string
 ```
 
 Returns a message explaining why `.CanUndo` is `false`
 
 ```luau
-GetCurrentActionData() : HistoryAction?
+function GetCurrentActionData(): HistoryAction?
 ```
 
 Retrieves information about the current Action being recorded
 
 ```luau
-Redo() : ()
+function Redo()
 ```
 
 Forwards the state of the scene to how it was before the last Undo. If `.CanRedo` is `false`, will throw an error
 
 ```luau
-TryBeginAction(string) : (number?)
+function TryBeginAction(Name: string): number?
 ```
 
 Attempts to begin an "Action." Returns the ID of the action. May fail and return `nil`. Only one Action may be active at a time
 
 ```luau
-Undo() : ()
+function Undo()
 ```
 
 Reverses the state of the scene to how it was before the last Action began. If `.CanUndo` is `false`, will throw an error
@@ -956,17 +956,17 @@ No members defined
 * Engine logging
 
 
-### Methods:
+### Methods
 ```luau
-Write(self, Message: string, Type: EnumLogType, ExtraTags: string?) : ()
+function Write(Message: string, Type: EnumLogType, ExtraTags: string?)
 ```
 
 Log a message
 
 
-### Events:
+### Events
 ```luau
-OnMessaged(Time: number, Type: EnumLogType, Message: string, ExtraTags: string, Values: { LoggingLogValue })
+OnMessaged:Connect(function(Time: number, Type: EnumLogType, Message: string, ExtraTags: string, Values: { LoggingLogValue })
 ```
 
 Fires whenever a Log Message is created
@@ -1043,9 +1043,9 @@ The original file a model was imported from
 * Networking
 
 
-### Methods:
+### Methods
 ```luau
-MakeHttpRequestAsync(self, { Url: string, Method: nil | 'GET' | 'HEAD' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', Headers: { [string]: string }?, Body: string? }) : { Ok: boolean, Status: number, Headers: { [string]: string }, Body: string }
+function MakeHttpRequestAsync({ Url: string, Method: nil | 'GET' | 'HEAD' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', Headers: { [string]: string }?, Body: string? }): { Ok: boolean, Status: number, Headers: { [string]: string }, Body: string }
 ```
 
 Makes an HTTP request to the provided URL. `Ok` will be false upon failure, and `Body` will contain the error message
@@ -1135,9 +1135,9 @@ Timescale: number
 Slow-down or speed-up the simulation by changing this value from `1`
 
 
-### Methods:
+### Methods
 ```luau
-SetSimulationForcePaused(boolean) : ()
+function SetSimulationForcePaused(Paused: boolean)
 ```
 
 If passed `true`, forces the simulation to be paused, regardless of the value of `.Simulating`
@@ -1173,59 +1173,59 @@ read IsMouseSunk: boolean
 Whether the Engine is currently using mouse input (such as for Dear ImGui). Do not process mouse input if this is `true`
 
 
-### Methods:
+### Methods
 ```luau
-GetCursorPosition() : (vector)
+function GetCursorPosition(): vector
 ```
 
 Returns the current position of the mouse cursor relative to the window as a `vector`
 
 ```luau
-GetViewportInputRect() : (vector, vector)
+function GetViewportInputRect(): (vector, vector)
 ```
 
 Gets the input rectangle area, returning its position and size
 
 ```luau
-IsKeyPressed(self, Key: EnumKey) : boolean
+function IsKeyPressed(Key: EnumKey): boolean
 ```
 
 Returns whether the specified key (e.g. `Enum.Key.A`, `Enum.Key.One`) is currently being pressed
 
 ```luau
-IsMouseButtonPressed(self, Button: EnumMouseButton) : boolean
+function IsMouseButtonPressed(Button: EnumMouseButton): boolean
 ```
 
 Returns whether the specified mouse button (`Enum.MouseButton.Left/Middle/Right`) is currently being pressed
 
 ```luau
-ResetViewportInputRect() : ()
+function ResetViewportInputRect()
 ```
 
 Resets the Engine's understanding of where the viewport is on screen back to the default (occupying the entire window)
 
 ```luau
-SetViewportInputRect(vector, vector) : ()
+function SetViewportInputRect(Position: vector, Size: vector)
 ```
 
 Configures the Engine to act as through the Viewport is at the given position with the given size. Does *not* change where the viewport is actually rendered
 
 
-### Events:
+### Events
 ```luau
-KeyEvent(Event: KeyInputEvent)
+KeyEvent:Connect(function(Event: KeyInputEvent)
 ```
 
 Fires whenever a key-related event occurs
 
 ```luau
-MouseButtonEvent(Event: MouseButtonInputEvent)
+MouseButtonEvent:Connect(function(Event: MouseButtonInputEvent)
 ```
 
 Fires whenever a mouse-button-related event occurs
 
 ```luau
-ScrollEvent(Event: ScrollInputEvent)
+ScrollEvent:Connect(function(Event: ScrollInputEvent)
 ```
 
 Fires whenever the player scrolls with a scroll device (such as the mouse wheel)
@@ -1285,15 +1285,15 @@ VSync: boolean
 Whether Vertical Synchronization is enabled
 
 
-### Methods:
+### Methods
 ```luau
-SetShaderTextureVariable(string, string, string, boolean) : ()
+function SetShaderTextureVariable(Shader: string, Variable: string, TexturePath: string, InLinearColorSpace: boolean)
 ```
 
 Sets a variable in a shader program to a 2D texture sampler for the provided image. The program will be loaded if it is not already in memory
 
 ```luau
-SetShaderVariable(self, Shader: string, Variable: string, Value: boolean | number | vector | Color | Matrix, Type: EnumValueType?) : ()
+function SetShaderVariable(Shader: string, Variable: string, Value: boolean | number | vector | Color | Matrix, Type: EnumValueType?)
 ```
 
 Sets a variable in a shader program (qualified `uniform`). The program will be loaded if it is not already in memory. `Type` is required when passing a `vector`, to differentiate between `Vector2` and `Vector3`. See `Enum.ValueType`
@@ -1376,53 +1376,53 @@ Restitution
 * Managing Luau
 
 
-### Methods:
+### Methods
 ```luau
-CloseVM(string) : ()
+function CloseVM(VmName: string)
 ```
 
 Closes the specified Luau VM, releasing its resources
 
 ```luau
-CompileToBytecode(string, number?, number?) : (buffer)
+function CompileToBytecode(Source: string, OptimizationLevel: number?, DebugLevel: number?): buffer
 ```
 
 Compiles the given Luau source code to Luau bytecode. `OptimizationLevel` and `DebugLevel` may be `0`-`2`, or `-1` for default
 
 ```luau
-CreateVM(string) : ()
+function CreateVM(VmName: string)
 ```
 
 Creates a new Luau VM with the given name. The `workspace` and `game` globals of the VM are taken from the currently-bound DataModel
 
 ```luau
-DetachDebuggerFromVM(string) : ()
+function DetachDebuggerFromVM(VM: string)
 ```
 
 Detaches the Developer-mode exclusive debugger from a VM, if it is attached. No effect otherwise
 
 ```luau
-RunInVM (VmName: string, Code: string, ChunkName: string) : (boolean, string?)
+function RunInVM(VmName: string, Code: string, ChunkName: string): (boolean, string?)
 ```
 
 Runs the given code in the specified VM. Returns `false` and an error message upon failure or if the code does not finish executing (yield or break)
 
 ```luau
-SetScriptBreakpoint (VM: string, ScriptPath: string, Line: number, Enabled: boolean) : number
+function SetScriptBreakpoint(VM: string, ScriptPath: string, Line: number, Enabled: boolean): number
 ```
 
 Sets the breakpoint for a given script, returning the line number it was applied to. If the script has not loaded yet, it will queue the breakpoint and return the requested line number. The line number may be different than what was requested. Changes for queued breakpoints are signaled by `.BreakpointMoved`
 
 ```luau
-SetVMAllowedExecutionTime(string, number) : ()
+function SetVMAllowedExecutionTime(VmName: string, Length: number)
 ```
 
 Sets how long script coroutines are allowed to run for, in seconds, before yielding. Scripts that overrun this duration will error
 
 
-### Events:
+### Events
 ```luau
-BreakpointMoved(File: string, RequestedLine: number, ActualLine: number)
+BreakpointMoved:Connect(function(File: string, RequestedLine: number, ActualLine: number)
 ```
 
 Fires when a breakpoint queued by `:SetScriptBreakpoint` is applied to a different line number than originally requested
@@ -1488,9 +1488,9 @@ Volume: number
 The volume at which the sound plays. Must be positive
 
 
-### Methods:
+### Methods
 ```luau
-Play() : ()
+function Play()
 ```
 
 Play the Sound from the beginning
@@ -1544,9 +1544,9 @@ Transform: Matrix
 The Object's world-space transformation
 
 
-### Events:
+### Events
 ```luau
-OnScriptMoved(Previous: Matrix, Current: Matrix)
+OnScriptMoved:Connect(function(Previous: Matrix, Current: Matrix)
 ```
 
 Fires when a script moves the object
@@ -1583,15 +1583,15 @@ IsHovering: boolean
 Whether the cursor is currently hovering over the button
 
 
-### Events:
+### Events
 ```luau
-ClickChanged(IsHolding: boolean)
+ClickChanged:Connect(function(IsHolding: boolean)
 ```
 
 Fires when the button click state changes
 
 ```luau
-HoverChanged(IsHovering: boolean)
+HoverChanged:Connect(function(IsHovering: boolean)
 ```
 
 Fires when the button hover state changes
@@ -1707,27 +1707,27 @@ SceneCamera: GameObject & EcCamera & EcTransform
 The `Camera` the Player sees the world through. If set to `nil`, a *fallback* is created at the origin
 
 
-### Methods:
+### Methods
 ```luau
-GetObjectsInAabb (Position: vector, Size: vector, IgnoreList: { GameObject }?) : { GameObject & EcRigidBody & EcTransform }
+function GetObjectsInAabb(Position: vector, Size: vector, IgnoreList: { GameObject }?): { GameObject & EcRigidBody & EcTransform }
 ```
 
 Get a list of Objects whose bounds are within the AABB
 
 ```luau
-Raycast (Origin: vector, CastVector: vector, FilterList: { GameObject }?, FilterIsIgnoreList: boolean?) : { Object: GameObject & EcRigidBody & EcTransform, Position: vector, Normal: vector }?
+function Raycast(Origin: vector, CastVector: vector, FilterList: { GameObject }?, FilterIsIgnoreList: boolean?): { Object: GameObject & EcRigidBody & EcTransform, Position: vector, Normal: vector }?
 ```
 
 Cast a ray. This currently treats collisions as Axis-Aligned Bounding Boxes!
 
 ```luau
-ScreenPointToVector(vector, number?) : (vector)
+function ScreenPointToVector(ScreenPoint: vector, Length: number?): vector
 ```
 
 Converts the provided screen coordinates to a world-space direction. `Length` is optional and `1.0` by default
 
 ```luau
-WorldToScreenPoint(vector) : (vector, number)
+function WorldToScreenPoint(WorldPoint: vector): (vector, number)
 ```
 
 Converts the provided world coordinate (`vector`) into its location in screen-space pixel coordinates, additionally returning the depth
