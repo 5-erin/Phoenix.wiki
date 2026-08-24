@@ -938,7 +938,7 @@ _VMNAME: string
 ```
 * A non-unique identifier for the current Luau VM
 ```luau
-appendlog<T...>(...: T...): ()
+function appendlog<T...>(...: T...): ()
 ```
 * Same as `print`, but does not prefix the log message with `[INFO]`
 ```luau
@@ -946,6 +946,6 @@ game: GameObject & EcDataModel
 ```
 * The GameObject acting as the Data Model of the Engine
 ```luau
-warn<T...>(...: T...): ()
+function warn<T...>(...: T...): ()
 ```
 * Same as `print`, except generates a Warning message
