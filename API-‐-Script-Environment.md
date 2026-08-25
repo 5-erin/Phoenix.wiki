@@ -377,144 +377,6 @@ function debug.zoneend()
 function debug.zonetext(Text: string)
 ```
 * Set additional debug text for the zone
-### `fs`
-* Interacting with the player's filesystem
-* Several aliases may be used with functions in this library, these are unrelated to `require` aliases although the same syntax is used
-* The following aliases are provided as part of the API:
-* - `self`: The current script file
-* - `selfdir`: The containing directory of the current script file
-* - `project`: Path to the current project folder
-* - `home`: The player's user profile directory
-* - `plugin`: Only valid in Editor plugins. The directory of the plugin, if it is not a single-file `.luau`
-* These may be used in a manner such as `fs.write("@project/savefile.json", saveData)`
-* Other aliases may also exist, however they are strictly internal and should not be explicitly used
-* Avoid overwriting the `base` alias as this may cause certain default assets to stop loading
-* Aliases beginning with `_` may only be defined or remove by the root Luau VM
-```luau
-function fs.copy(From: string, To: string)
-```
-* Copies the file/directory at the given path to a new path
-* If unsuccessfully, throws an error message
-```luau
-function fs.cwd(): string
-```
-* Returns the Current Working Directory of the Engine
-```luau
-function fs.definealias(Alias: string, For: string)
-```
-* Defines an alias for the filesystem, such that `@<Alias>/` refers to `<For>/` to the Engine
-```luau
-function fs.execute(Command: string): string
-```
-* Executes a shell command
-```luau
-function fs.home(): string
-```
-* Fetches the user's 'home' or profile directory
-* Returns the Current Working Directory if it cannot be determined
-```luau
-function fs.isdirectory(string): boolean
-```
-* Returns whether the specified Path refers to a directory
-```luau
-function fs.isfile(string): boolean
-```
-* Returns whether the specified Path refers to a file
-```luau
-function fs.issymlink(Path: string): boolean
-```
-* Returns whether the node at the specified path is a symbolic link
-```luau
-function fs.lastwritten(Path: string): number
-```
-* Returns the timestamp for when the file was last modified, in seconds since epoch
-```luau
-function fs.listdir(Path: string, Filter: ('a' | 'f' | 'd')? [ 'a' ]): { [string]: 'f' | 'd' }
-```
-* Returns a table of all the entries in the specified directory
-* The keys of the table is the path of the entry, while the values are the type of the entry
-* `f` is file, `d` is directory, and `a` is all
-```luau
-function fs.mkdir(Path: string)
-```
-* Creates a directory at the given path
-* Throws an error upon failure
-```luau
-function fs.move(CurrentPath: string, NewPath: string)
-```
-* Moves a file or folder to a new path
-```luau
-function fs.promptopen(DefaultLocation: string? [ './'  ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ], AllowMultipleFiles: boolean? [ false ]): { string }
-```
-* Prompts the player to select a file to open
-* Returns the list of files the player selected, or an empty list if the player cancelled the dialog
-* If the operation fails, returns `nil` instead
-```luau
-function fs.promptopenfolder(Title: string, DefaultDirectory: string?): string?
-```
-* Prompts the user to select a folder
-* Returns `nil` if no selection was made
-```luau
-function fs.promptsave(DefaultLocation: string? [ './' ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ]): string?
-```
-* Prompts the player to select a path to save a file to
-* Returns the path the player selected, or `nil` if they cancelled the dialog
-```luau
-function fs.read(Path: string): string?, string?
-```
-* Reads the file at the given address, and returns the contents
-* If the file could not be read, returns `nil` and an error message
-```luau
-function fs.readsymlink(Path: string): string
-```
-* Returns what the target of the symlink at the given path is
-```luau
-function fs.remove(Path: string)
-```
-* Removes everything at the given path
-* Throws an error upon failure
-```luau
-function fs.removealias(Alias: string)
-```
-* Removes an alias previously defined with `fs.definealias`
-```luau
-function fs.rename(Path: string, NewName: string)
-```
-* Renames the file at the given `Path` to have the `NewName`
-* Throws an error upon failure
-```luau
-fs.resolvepath(Path: string) -> string
-```
-* Resolves the aliases of the path, converting it into the form `./path` or leaving it as another qualified variant
-```luau
-fs.resolvepathabsolute(Path: string) -> string
-```
-* Same as`fs.resolvepath`, however converts path in the CWD-relative form (`./path`) to be absolute (relative to system root directory)
-```luau
-function fs.setunqualifiedroot(Alias: string)
-```
-* Changes the meaning of non-qualified paths (e.g.: not beginning with `.` or `C:` etc) to act as aliases to the given path + `resources/` instead of referring to the CWD
-* The default is `./`
-```luau
-function fs.symlink(Path: string, Target: string)
-```
-* Creates a symlink at `Path` referring to `Target`
-```luau
-function fs.systemopen(Path: string)
-```
-* Opens the given path with the system's registered handler
-* Can be a path to a folder, a file, or a URL
-```luau
-function fs.watch(Path: string, Callback: (Path: string, Event: EnumFileSystemEvent) -> ()): () -> ()
-```
-* Watch a file or directory for changes
-* Returns a function that, when called, disconnects the listener
-```luau
-function fs.write(Path: string, Contents: string | buffer, CreateDirectories: boolean? [ false ])
-```
-* Overwrites/creates the file at `Path` with the provided `Contents`
-* Throws an error upon failure
-* If `CreateDirectories` is `true`, will automatically create missing intermediate directories to the file
 ### `imgui`
 * UI with Dear ImGui
 ```luau
@@ -861,6 +723,144 @@ function imgui.windowposition(): vector
 function imgui.windowsize(): vector
 ```
 * Returns the size of the current window
+### `fs`
+* Interacting with the player's filesystem
+* Several aliases may be used with functions in this library, these are unrelated to `require` aliases although the same syntax is used
+* The following aliases are provided as part of the API:
+* - `self`: The current script file
+* - `selfdir`: The containing directory of the current script file
+* - `project`: Path to the current project folder
+* - `home`: The player's user profile directory
+* - `plugin`: Only valid in Editor plugins. The directory of the plugin, if it is not a single-file `.luau`
+* These may be used in a manner such as `fs.write("@project/savefile.json", saveData)`
+* Other aliases may also exist, however they are strictly internal and should not be explicitly used
+* Avoid overwriting the `base` alias as this may cause certain default assets to stop loading
+* Aliases beginning with `_` may only be defined or remove by the root Luau VM
+```luau
+function fs.copy(From: string, To: string)
+```
+* Copies the file/directory at the given path to a new path
+* If unsuccessfully, throws an error message
+```luau
+function fs.cwd(): string
+```
+* Returns the Current Working Directory of the Engine
+```luau
+function fs.definealias(Alias: string, For: string)
+```
+* Defines an alias for the filesystem, such that `@<Alias>/` refers to `<For>/` to the Engine
+```luau
+function fs.execute(Command: string): string
+```
+* Executes a shell command
+```luau
+function fs.home(): string
+```
+* Fetches the user's 'home' or profile directory
+* Returns the Current Working Directory if it cannot be determined
+```luau
+function fs.isdirectory(string): boolean
+```
+* Returns whether the specified Path refers to a directory
+```luau
+function fs.isfile(string): boolean
+```
+* Returns whether the specified Path refers to a file
+```luau
+function fs.issymlink(Path: string): boolean
+```
+* Returns whether the node at the specified path is a symbolic link
+```luau
+function fs.lastwritten(Path: string): number
+```
+* Returns the timestamp for when the file was last modified, in seconds since epoch
+```luau
+function fs.listdir(Path: string, Filter: ('a' | 'f' | 'd')? [ 'a' ]): { [string]: 'f' | 'd' }
+```
+* Returns a table of all the entries in the specified directory
+* The keys of the table is the path of the entry, while the values are the type of the entry
+* `f` is file, `d` is directory, and `a` is all
+```luau
+function fs.mkdir(Path: string)
+```
+* Creates a directory at the given path
+* Throws an error upon failure
+```luau
+function fs.move(CurrentPath: string, NewPath: string)
+```
+* Moves a file or folder to a new path
+```luau
+function fs.promptopen(DefaultLocation: string? [ './'  ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ], AllowMultipleFiles: boolean? [ false ]): { string }
+```
+* Prompts the player to select a file to open
+* Returns the list of files the player selected, or an empty list if the player cancelled the dialog
+* If the operation fails, returns `nil` instead
+```luau
+function fs.promptopenfolder(Title: string, DefaultDirectory: string?): string?
+```
+* Prompts the user to select a folder
+* Returns `nil` if no selection was made
+```luau
+function fs.promptsave(DefaultLocation: string? [ './' ], Filter: ( { string } | string)? [ '*.*' ], FilterName: string? [ 'All files' ]): string?
+```
+* Prompts the player to select a path to save a file to
+* Returns the path the player selected, or `nil` if they cancelled the dialog
+```luau
+function fs.read(Path: string): string?, string?
+```
+* Reads the file at the given address, and returns the contents
+* If the file could not be read, returns `nil` and an error message
+```luau
+function fs.readsymlink(Path: string): string
+```
+* Returns what the target of the symlink at the given path is
+```luau
+function fs.remove(Path: string)
+```
+* Removes everything at the given path
+* Throws an error upon failure
+```luau
+function fs.removealias(Alias: string)
+```
+* Removes an alias previously defined with `fs.definealias`
+```luau
+function fs.rename(Path: string, NewName: string)
+```
+* Renames the file at the given `Path` to have the `NewName`
+* Throws an error upon failure
+```luau
+fs.resolvepath(Path: string) -> string
+```
+* Resolves the aliases of the path, converting it into the form `./path` or leaving it as another qualified variant
+```luau
+fs.resolvepathabsolute(Path: string) -> string
+```
+* Same as`fs.resolvepath`, however converts path in the CWD-relative form (`./path`) to be absolute (relative to system root directory)
+```luau
+function fs.setunqualifiedroot(Alias: string)
+```
+* Changes the meaning of non-qualified paths (e.g.: not beginning with `.` or `C:` etc) to act as aliases to the given path + `resources/` instead of referring to the CWD
+* The default is `./`
+```luau
+function fs.symlink(Path: string, Target: string)
+```
+* Creates a symlink at `Path` referring to `Target`
+```luau
+function fs.systemopen(Path: string)
+```
+* Opens the given path with the system's registered handler
+* Can be a path to a folder, a file, or a URL
+```luau
+function fs.watch(Path: string, Callback: (Path: string, Event: EnumFileSystemEvent) -> ()): () -> ()
+```
+* Watch a file or directory for changes
+* Returns a function that, when called, disconnects the listener
+```luau
+function fs.write(Path: string, Contents: string | buffer, CreateDirectories: boolean? [ false ])
+```
+* Overwrites/creates the file at `Path` with the provided `Contents`
+* Throws an error upon failure
+* If `CreateDirectories` is `true`, will automatically create missing intermediate directories to the file
 ### `json`
 * Encoding and decoding JSON files
 ```luau
@@ -871,6 +871,33 @@ function json.encode(Value: JsonEncodable, Indent: number?): string
 function json.parse(Json: string): JsonDecodable
 ```
 * Decodes the JSON string and returns it as a value
+### `task`
+* Scheduling of tasks (coroutines or functions)
+```luau
+function task.defer<A...>(Task: ((A...) -> ()) | thread, A...)
+```
+* Schedules the given function or coroutine to be resumed at the next scheduler step
+```luau
+function task.delay<A...>(Delay: number, Task: ((A...) -> ()) | thread, A...)
+```
+* Schedules the given function or coroutine to be resumed some number of seconds later
+```luau
+function task.load(Code: string, ChunkName: string?): thread?, string?
+```
+* Like `loadstring` in *other* runtimes, however does not compromise Global Import optimizations and returns a coroutine instead of a function
+* If an error occurs, returns `nil` as the first value and the error message as the second value
+```luau
+function task.loadfile(File: string, ChunkName: string?): thread?, string?
+```
+* Similar to `loadthread`, however loads from a file instead of from a string directly
+```luau
+function task.setglobal(Coroutine: thread, Global: string, Value: unknown)
+```
+* Sets a global for a given coroutine
+```luau
+function task.wait(SleepTime: number?): number
+```
+* Yields the thread for the specified number of seconds. Default is `0`
 ### `parallel`
 * Parallelization of Luau
 ```luau
@@ -902,33 +929,6 @@ function parallel.synchronize()
 function parallel.synchronized(): boolean
 ```
 * Returns whether the current thread is synchronized with the main thread
-### `task`
-* Scheduling of tasks (coroutines or functions)
-```luau
-function task.defer<A...>(Task: ((A...) -> ()) | thread, A...)
-```
-* Schedules the given function or coroutine to be resumed at the next scheduler step
-```luau
-function task.delay<A...>(Delay: number, Task: ((A...) -> ()) | thread, A...)
-```
-* Schedules the given function or coroutine to be resumed some number of seconds later
-```luau
-function task.load(Code: string, ChunkName: string?): thread?, string?
-```
-* Like `loadstring` in *other* runtimes, however does not compromise Global Import optimizations and returns a coroutine instead of a function
-* If an error occurs, returns `nil` as the first value and the error message as the second value
-```luau
-function task.loadfile(File: string, ChunkName: string?): thread?, string?
-```
-* Similar to `loadthread`, however loads from a file instead of from a string directly
-```luau
-function task.setglobal(Coroutine: thread, Global: string, Value: unknown)
-```
-* Sets a global for a given coroutine
-```luau
-function task.wait(SleepTime: number?): number
-```
-* Yields the thread for the specified number of seconds. Default is `0`
 ## Globals
 
 Additional global variables
