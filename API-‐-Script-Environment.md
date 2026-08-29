@@ -334,7 +334,8 @@ Push(SharedBuffer, Source: buffer, Start: number | --[[integer |]] nil, Length: 
 * Not implemented
 ## Libraries
 
-Libraries specific to the Phoenix Engine Luau runtime
+Libraries specific to the Phoenix Engine Luau runtime.
+It is recommended that you use the modules under the `@std` alias instead.
 
 ### `Enum`
 * Contains enumerations
@@ -754,6 +755,10 @@ function fs.execute(Command: string): string
 ```
 * Executes a shell command
 ```luau
+function fs.exists(Path: string): boolean
+```
+* Whether a filesystem entry exists at the provided path
+```luau
 function fs.home(): string
 ```
 * Fetches the user's 'home' or profile directory
@@ -851,6 +856,10 @@ function fs.systemopen(Path: string)
 * Opens the given path with the system's registered handler
 * Can be a path to a folder, a file, or a URL
 ```luau
+function fs.tempdir(): string
+```
+* Returns a path to the system's temporary directory (such as `/tmp` or `%TEMP%`)
+```luau
 function fs.watch(Path: string, Callback: (Path: string, Event: EnumFileSystemEvent) -> ()): () -> ()
 ```
 * Watch a file or directory for changes
@@ -861,43 +870,6 @@ function fs.write(Path: string, Contents: string | buffer, CreateDirectories: bo
 * Overwrites/creates the file at `Path` with the provided `Contents`
 * Throws an error upon failure
 * If `CreateDirectories` is `true`, will automatically create missing intermediate directories to the file
-### `json`
-* Encoding and decoding JSON files
-```luau
-function json.encode(Value: JsonEncodable, Indent: number?): string
-```
-* Encodes the provided value into a JSON string. The default indentation is 2 spaces
-```luau
-function json.parse(Json: string): JsonDecodable
-```
-* Decodes the JSON string and returns it as a value
-### `task`
-* Scheduling of tasks (coroutines or functions)
-```luau
-function task.defer<A...>(Task: ((A...) -> ()) | thread, A...)
-```
-* Schedules the given function or coroutine to be resumed at the next scheduler step
-```luau
-function task.delay<A...>(Delay: number, Task: ((A...) -> ()) | thread, A...)
-```
-* Schedules the given function or coroutine to be resumed some number of seconds later
-```luau
-function task.load(Code: string, ChunkName: string?): thread?, string?
-```
-* Like `loadstring` in *other* runtimes, however does not compromise Global Import optimizations and returns a coroutine instead of a function
-* If an error occurs, returns `nil` as the first value and the error message as the second value
-```luau
-function task.loadfile(File: string, ChunkName: string?): thread?, string?
-```
-* Similar to `loadthread`, however loads from a file instead of from a string directly
-```luau
-function task.setglobal(Coroutine: thread, Global: string, Value: unknown)
-```
-* Sets a global for a given coroutine
-```luau
-function task.wait(SleepTime: number?): number
-```
-* Yields the thread for the specified number of seconds. Default is `0`
 ### `parallel`
 * Parallelization of Luau
 ```luau
@@ -929,6 +901,65 @@ function parallel.synchronize()
 function parallel.synchronized(): boolean
 ```
 * Returns whether the current thread is synchronized with the main thread
+### `json`
+* Encoding and decoding JSON files
+```luau
+function json.encode(Value: JsonEncodable, Indent: number?): string
+```
+* Encodes the provided value into a JSON string. The default indentation is 2 spaces
+```luau
+function json.parse(Json: string): JsonDecodable
+```
+* Decodes the JSON string and returns it as a value
+### `task`
+* Scheduling of tasks (coroutines or functions)
+```luau
+function task.defer<A..., R...>(Task: ((A...) -> R...) | thread, A...): thread
+```
+* Schedules the given function or coroutine to be resumed at the next scheduler step
+```luau
+function task.delay<A..., R...>(Delay: number, Task: ((A...) -> R...) | thread, A...): thread
+```
+* Schedules the given function or coroutine to be resumed some number of seconds later
+```luau
+function task.load(Code: string, ChunkName: string?): thread?, string?
+```
+* Like `loadstring` in *other* runtimes, however does not compromise Global Import optimizations and returns a coroutine instead of a function
+* If an error occurs, returns `nil` as the first value and the error message as the second value
+```luau
+function task.loadfile(File: string, ChunkName: string?): thread?, string?
+```
+* Similar to `loadthread`, however loads from a file instead of from a string directly
+```luau
+function task.setglobal(Coroutine: thread, Global: string, Value: unknown)
+```
+* Sets a global for a given coroutine
+```luau
+function task.spawn<A..., R...>(Task: ((A...) -> R...) | thread, A...): thread
+```
+* Runs the given function or coroutine immediately. If it yields, the calling thread continues running
+```luau
+function task.wait(SleepTime: number?): number
+```
+* Yields the thread for the specified number of seconds. Default is `0`
+### `system`
+* Information about the player's system
+```luau
+function system.freememory(): number
+```
+* The amount of free memory the system has, in bytes
+```luau
+function system.hostname(): string
+```
+* The name of the system
+```luau
+function system.threadcount(): number
+```
+* The number of CPU threads the system has available
+```luau
+function system.totalmemory(): number
+```
+* The total amount of memory the system has, including memory in use, in bytes
 ## Globals
 
 Additional global variables
