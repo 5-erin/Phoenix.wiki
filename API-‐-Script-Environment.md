@@ -4,7 +4,7 @@ Additional types with methods and properties
 
 ### `AtomicInteger`
 
-* An atomic integer, which can be accessed from multiple threads with an ID through `parallel.atomicinteger`
+An atomic integer, which can be accessed from multiple threads with an ID through `parallel.atomicinteger`
 ```luau
 function Get(): number
 ```
@@ -17,7 +17,7 @@ function Set(Value: number)
 
 ### `Color`
 
-* An RGB color
+An RGB color
 ```luau
 function Color.new(R: number, G: number, B: number): Color
 ```
@@ -44,10 +44,10 @@ function Color.new(Color: vector): Color
 
 ### `ColorGradient`
 
-* Not implemented
+Not implemented
 ### `EventConnection`
 
-* A connection to an Event
+A connection to an Event
 ```luau
 function Disconnect()
 ```
@@ -84,9 +84,14 @@ function Wait(): unknown
 * The base API will be documented on the Component APIs page
 * This datatype is hash consed, `t[game]` and `t[workspace.Parent]` are guaranteed to access the same value as `game` and `workspace.Parent` are `rawequal`
 ```luau
-function GameObject.fromId(Id: number): GameObject?
+GameObject.clearAllComponentDefinitions() -> ()
 ```
-* Finds an Object by its internal ID. Do not rely on the ID
+* Clears all previously defined component data
+```luau
+function GameObject.component()
+```
+* Defines a custom component
+* Throws an error if one with this name was already defined
 ```luau
 function GameObject.fromTemplate(Template: string): GameObject
 ```
@@ -101,7 +106,7 @@ GameObject.validComponents: { string }
 * A list of all valid component names which can be passed into `.new`
 ### `InputEvent`
 
-* This is a union of `KeyInputEvent`, `MouseInputEvent`, and `ScrollInputEvent`
+This is a union of `KeyInputEvent`, `MouseInputEvent`, and `ScrollInputEvent`
 ### `Matrix`
 
 * A 4x4 transformation matrix
@@ -294,7 +299,7 @@ function __sub(vector): Matrix
 
 ### `Mutex`
 
-* A mutex which can be fetched with an ID through `parallel.mutex`
+A mutex which can be fetched with an ID through `parallel.mutex`
 ```luau
 function Lock()
 ```
@@ -310,10 +315,10 @@ function Unlock()
 
 ### `NumberGradient`
 
-* Not implemented
+Not implemented
 ### `SharedBuffer`
 
-* A buffer accessible without locking between mulitple parallel threads, which can be fetched through `parallel.sharedbuffer`
+A buffer accessible without locking between mulitple parallel threads, which can be fetched through `parallel.sharedbuffer`
 ```luau
 Pull(SharedBuffer, Start: number | --[[integer |]] nil, Length: number | --[[integer |]] nil) -> buffer
 ```
@@ -331,7 +336,7 @@ Push(SharedBuffer, Source: buffer, Start: number | --[[integer |]] nil, Length: 
 
 ### `VectorGradient`
 
-* Not implemented
+Not implemented
 ## Libraries
 
 Libraries specific to the Phoenix Engine Luau runtime.

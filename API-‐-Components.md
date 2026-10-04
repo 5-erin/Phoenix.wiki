@@ -173,7 +173,7 @@ Fires when the Object moves between Workspaces
 
 ## `Animation`
 
-* An animation
+An animation
 
 ### Properties
 ```luau
@@ -221,7 +221,7 @@ Whether the `Animator` will step its animations
 
 ## `AssetManager`
 
-* Used to manipulate assets within the Engine
+Used to manipulate assets within the Engine
 
 
 ### Methods
@@ -319,7 +319,7 @@ The transformation of the Bone
 
 ## `Camera`
 
-* A 3D camera
+A 3D camera
 
 ### Properties
 ```luau
@@ -385,10 +385,16 @@ function GetTagged(Tag: string): { GameObject }
 
 Returns a list containing all Objects with the given tag
 
+```luau
+function Query<C>({ read ComponentDefinition & C }): { GameObject & C }
+```
+
+Returns a list of all objects with the specified Luau components
+
 
 ## `DataModel`
 
-* The root of the scene
+The root of the scene
 
 ### Properties
 ```luau
@@ -452,7 +458,7 @@ Fires at the beginning of a frame, passing in the time elapsed since the last fr
 
 ## `DeveloperTools`
 
-* Built-in development tools
+Built-in development tools
 
 ### Properties
 ```luau
@@ -618,7 +624,7 @@ Fires when the developer clicks 'Stop' in the debugger
 
 ## `DirectionalLight`
 
-* Intended to model a large light source infinitely far away, like the Sun
+Intended to model a large light source infinitely far away, like the Sun
 
 ### Properties
 ```luau
@@ -696,7 +702,7 @@ Whether the Light can render shadows
 
 ## `Engine`
 
-* Inspect and manipulate various parts of the Engine
+Inspect and manipulate various parts of the Engine
 
 ### Properties
 ```luau
@@ -788,7 +794,7 @@ Unbinds a previously bound datamodel
 
 ## `Environment`
 
-* World lighting and ambiance
+World lighting and ambiance
 
 ### Properties
 ```luau
@@ -830,7 +836,7 @@ The skybox asset. May either be a path directly to an equirectangular panorama i
 
 ## `History`
 
-* Service for implementing Undo/Redo systems
+Service for implementing Undo/Redo systems
 
 ### Properties
 ```luau
@@ -953,7 +959,7 @@ No members defined
 
 ## `Logging`
 
-* Engine logging
+Engine logging
 
 
 ### Methods
@@ -972,9 +978,15 @@ OnMessaged:Connect(function(Time: number, Type: EnumLogType, Message: string, Ex
 Fires whenever a Log Message is created
 
 
+## `LuauData`
+
+Internally stores what Luau components attached to the object.
+
+No members defined
+
 ## `Mesh`
 
-* A mesh composed of triangles
+A mesh composed of triangles
 
 ### Properties
 ```luau
@@ -1028,7 +1040,7 @@ Its transparency/translucency
 
 ## `Model`
 
-* A container
+A container
 
 ### Properties
 ```luau
@@ -1040,7 +1052,7 @@ The original file a model was imported from
 
 ## `Network`
 
-* Networking
+Networking
 
 
 ### Methods
@@ -1053,7 +1065,7 @@ Makes an HTTP request to the provided URL. `Ok` will be false upon failure, and 
 
 ## `ParticleEmitter`
 
-* An emitter of 2D particles
+An emitter of 2D particles
 
 ### Properties
 ```luau
@@ -1095,7 +1107,7 @@ An integer indicating how many particles should be emitted per second (must be a
 
 ## `Physics`
 
-* Manipulate the Physics simulation of the Engine
+Manipulate the Physics simulation of the Engine
 
 ### Properties
 ```luau
@@ -1145,7 +1157,7 @@ If passed `true`, forces the simulation to be paused, regardless of the value of
 
 ## `PlayerInput`
 
-* Checking player inputs
+Checking player inputs
 
 ### Properties
 ```luau
@@ -1233,7 +1245,7 @@ Fires whenever the player scrolls with a scroll device (such as the mouse wheel)
 
 ## `PointLight`
 
-* A light source emitting light omnidirectionally from its `Transform`
+A light source emitting light omnidirectionally from its `Transform`
 
 ### Properties
 ```luau
@@ -1257,7 +1269,7 @@ How far light is emitted. If `>= 0`, the Range is used and attenuation is linear
 
 ## `Renderer`
 
-* Interfacing with the Engine's rendering systems
+Interfacing with the Engine's rendering systems
 
 ### Properties
 ```luau
@@ -1301,7 +1313,7 @@ Sets a variable in a shader program (qualified `uniform`). The program will be l
 
 ## `RigidBody`
 
-* Something rigid that participates in the Physics simulation
+Something rigid that participates in the Physics simulation
 
 ### Properties
 ```luau
@@ -1373,7 +1385,7 @@ Restitution
 
 ## `ScriptEngine`
 
-* Managing Luau
+Managing Luau
 
 
 ### Methods
@@ -1430,7 +1442,7 @@ Fires when a breakpoint queued by `:SetScriptBreakpoint` is applied to a differe
 
 ## `Sound`
 
-* A sound
+A sound
 
 ### Properties
 ```luau
@@ -1498,7 +1510,7 @@ Play the Sound from the beginning
 
 ## `SpotLight`
 
-* A light which emits in a conical shape
+A light which emits in a conical shape
 
 ### Properties
 ```luau
@@ -1528,7 +1540,7 @@ How far light is emitted
 
 ## `Transform`
 
-* Gives a physical position and size to an Object
+Gives a physical position and size to an Object
 
 ### Properties
 ```luau
@@ -1567,7 +1579,7 @@ The target to link
 
 ## `UIButton`
 
-* Button behaviour
+Button behaviour
 
 ### Properties
 ```luau
@@ -1599,7 +1611,7 @@ Fires when the button hover state changes
 
 ## `UIFrame`
 
-* A frame
+A frame
 
 ### Properties
 ```luau
@@ -1617,7 +1629,7 @@ Its transparency
 
 ## `UIImage`
 
-* An image element
+An image element
 
 ### Properties
 ```luau
@@ -1666,7 +1678,7 @@ The transparency of the text
 
 ## `UITransform`
 
-* Offsets the element tree
+Offsets the element tree
 
 ### Properties
 ```luau
