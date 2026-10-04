@@ -88,7 +88,7 @@ GameObject.clearAllComponentDefinitions() -> ()
 ```
 * Clears all previously defined component data
 ```luau
-function GameObject.component(Definition: { Name: string })
+GameObject.component<C>({ read Name: string }) -> ComponentDefinition & C
 ```
 * Defines a custom component
 * Throws an error if one with this name was already defined
