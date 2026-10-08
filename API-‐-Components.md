@@ -804,6 +804,30 @@ AmbientLight: Color
 Base environment ambient light color (Uniform: `Phoenix_LightAmbient`)
 
 ```luau
+BloomEnabled: boolean
+```
+
+Whether bloom is enabled
+
+```luau
+BloomScale: number
+```
+
+The sample size for the bloom relative to the screen
+
+```luau
+BloomStdDeviation: number
+```
+
+The standard deviation for the gaussian function used for the bloom, affecting the "width"
+
+```luau
+BloomThreshold: number
+```
+
+The threshold luminance at which pixels should bloom
+
+```luau
 Fog: boolean
 ```
 
