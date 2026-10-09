@@ -750,7 +750,7 @@ The version of the Engine build
 
 ### Methods
 ```luau
-function BindDataModel(DataModel: GameObject & EcDataModel)
+function BindDataModel(DataModel: GameObject & EcDataModel, State: { read Rendered: boolean, read Simulated: boolean })
 ```
 
 Binds the datamodel provided. Bound datamodels fire their `OnFrameBegin` events
@@ -1586,19 +1586,6 @@ OnScriptMoved:Connect(function(Previous: Matrix, Current: Matrix)
 ```
 
 Fires when a script moves the object
-
-
-## `TreeLink`
-
-* The Engine, for rendering and physics, will pretend the children of this Object's `Target` are the children of the node
-* This is *not* intended to act like a transparent proxy
-
-### Properties
-```luau
-Target: GameObject?
-```
-
-The target to link
 
 
 ## `UIButton`
