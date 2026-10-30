@@ -765,7 +765,7 @@ Returns the list of launch arguments given to the Engine. The first item is alwa
 function GetConfigValue(Key: string): JsonDecodable
 ```
 
-Returns the value associated with the given Key in the Engine's loaded configuration (`phoenix.conf`)
+Returns the value associated with the given Key in the Engine's loaded configuration (`@phoenix/conf`)
 
 ```luau
 function SetForegroundDataModel(DataModel: GameObject & EcDataModel)
