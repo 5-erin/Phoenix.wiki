@@ -339,7 +339,7 @@ Push(SharedBuffer, Source: buffer, Start: number | --[[integer |]] nil, Length: 
 Not implemented
 ## Libraries
 
-Libraries specific to the Phoenix Engine Luau runtime.
+Libraries specific to the Phoenix Luau runtime.
 It is recommended that you use the modules under the [`@std`](https://lute.luau.org/std/) alias instead.
 
 ### `@phoenix/fs`

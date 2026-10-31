@@ -90,7 +90,7 @@ For more information on the Scripting API, see:
 
 ### Integration with [Luau LSP](https://github.com/JohnnyMorganz/luau-lsp)
 
-The Editor has API **Definition** and **Documentation** intended for use with Luau LSP. Usage of Definition files (which describe the types and globals available in the Phoenix Engine Luau runtime) requires enabling the **New Solver** option in Luau LSP settings.
+The Editor has API **Definition** and **Documentation** intended for use with Luau LSP. Usage of Definition files (which describe the types and globals available in Phoenix) requires enabling the **New Solver** option in Luau LSP settings.
 
 1. In Luau LSP settings, change **Platform** to `standard`
 2. Turn on the **Enable New Solver** option
