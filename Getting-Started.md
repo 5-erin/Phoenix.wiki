@@ -85,8 +85,8 @@ Double-clicking `Main.luau` in the Scripts window will open it in the built-in S
 
 For more information on the Scripting API, see:
 * https://luau.org/library
-* [API - Script Environment](https://github.com/PhoenixWhitefire/PhoenixEngine/wiki/API-%E2%80%90-Script-Environment)
-* [API - Components](https://github.com/PhoenixWhitefire/PhoenixEngine/wiki/API-%E2%80%90-Components)
+* [API - Script Environment](https://github.com/5-erin/Phoenix/wiki/API-%E2%80%90-Script-Environment)
+* [API - Components](https://github.com/5-erin/Phoenix/wiki/API-%E2%80%90-Components)
 
 ### Integration with [Luau LSP](https://github.com/JohnnyMorganz/luau-lsp)
 

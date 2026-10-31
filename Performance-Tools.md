@@ -4,7 +4,7 @@ Depending on whether you are on a `Release` build or not, you will have differen
 
 <img width="292" height="534" alt="image" src="https://github.com/user-attachments/assets/6b57be80-d184-49b9-9ac5-9521a03c3929" />
 
-* The "Start Profiling" button relates to [Tracy](https://github.com/PhoenixWhitefire/PhoenixEngine/wiki/Performance-Tools#tracy)
+* The "Start Profiling" button relates to [Tracy](https://github.com/5-erin/Phoenix/wiki/Performance-Tools#tracy)
 
 <h2>Invariant Tools</h2>
 
